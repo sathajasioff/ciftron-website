@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import Nav from './components/Nav'
 import { Hero, Ticker } from './components/Hero'
-import { Services, PlexAi, Results, AdsWall, Sites, Testimonials, Steps, FinalCta, Footer } from './components/Sections'
+import { Services, GrowthEngine, Industries, PlexAi, Results, AdsWall, Sites, Testimonials, Steps, FinalCta, Footer } from './components/Sections'
 
 export default function App() {
   useEffect(() => {
@@ -28,6 +28,8 @@ export default function App() {
         <Hero />
         <Ticker />
         <Services />
+        <GrowthEngine />
+        <Industries />
         <PlexAi />
         <Results />
         <AdsWall />

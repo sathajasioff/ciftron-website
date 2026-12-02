@@ -13,9 +13,9 @@ export const NAV = [
   { label: 'Marketing', href: '#marketing' },
   { label: 'AI', href: '#ai' },
   { label: 'Design', href: '#design' },
+  { label: 'Growth Engine', href: '#engine' },
   { label: 'PlexAi', href: '#plexai' },
   { label: 'Results', href: '#results' },
-  { label: 'Work', href: '#work' },
 ]
 
 export const CALENDAR_EMBED =
@@ -199,4 +199,33 @@ export const CALL_GETS = [
   { title: 'Ads and funnel review', text: 'Where your ads, pages and follow-up are losing leads.' },
   { title: 'Realistic numbers', text: 'Cost per lead and sales you can expect in your market.' },
   { title: 'A 90-day plan', text: 'What we would build first, whether you hire us or not.' },
+]
+
+// Ciftron Growth Engine: four connected stages
+export const ENGINE = [
+  { stage: 'Attract', kicker: '01 · Get attention', title: 'Reach the right people', text: 'Meta and Google campaigns with creative that makes your offer clear, tested until it brings in qualified traffic.', tags: ['Meta & Google ads', 'Audience strategy', 'AI video creative'] },
+  { stage: 'Convert', kicker: '02 · Make it easy', title: 'Give every click a next step', text: 'Fast, mobile-first pages that match the ad, answer objections and make enquiring simple.', tags: ['Landing pages', 'Websites', 'Conversion tracking'] },
+  { stage: 'Nurture', kicker: '03 · Keep it moving', title: 'Follow up without forgetting', text: 'New leads go straight into your CRM with email, SMS and reminders, so no enquiry goes cold.', tags: ['CRM setup', 'Email & SMS', 'AI automations'] },
+  { stage: 'Improve', kicker: '04 · Learn and scale', title: 'Grow what actually works', text: 'Ad results and sales feedback in one view, so budget moves to the messages that close.', tags: ['Weekly reporting', 'Creative testing', 'Sales feedback'], hot: true },
+]
+
+export const ENGINE_STATS = [
+  { figure: '5,000+', label: 'Leads generated for clients' },
+  { figure: '1,500+', label: 'Event tickets sold', accent: true },
+  { figure: '8', label: 'Lending deals closed' },
+  { figure: '34.5%', label: 'Event show-up rate' },
+]
+
+export const INDUSTRIES = [
+  { name: 'Events', text: 'Ticket sales, webinar registrations and full rooms, from first ad to doors opening.', proof: '1,500+ tickets sold for ELEV8', img: `${I}/elev8-02.webp`, tags: ['Conferences', 'Webinars', 'Live events'] },
+  { name: 'Real estate & mortgage brokers', text: 'Bilingual Québec campaigns that turn homeowners and investors into booked calls and closed deals.', proof: '11.08× return on private lending ads', img: `${I}/pl-01.webp`, tags: ['Brokers', 'Private lending', 'Real estate education'] },
+  { name: 'Contractor business owners', text: 'Ads, quote funnels and follow-up for trades that want a steady flow of booked estimates.', proof: '~1,000 sign-ups for a contractor marketing webinar', img: `${I}/fmm-funnel-1.webp`, tags: ['Painting', 'Home services', 'Trades'] },
+  { name: 'Personal branding', text: 'Websites, content and creative that make founders and experts the obvious choice in their market.', proof: 'Serujan.com, a founder and speaker brand', img: `${I}/serujan-site.webp`, tags: ['Founders', 'Speakers', 'Coaches'] },
+]
+
+export const SNAPSHOT = [
+  { figure: 'CAD 66,000', label: 'from one real estate conference' },
+  { figure: '11.08×', label: 'return on private lending ads' },
+  { figure: '1,500+', label: 'tickets sold for ELEV8 2025' },
+  { figure: 'PlexAi', label: 'our own AI product, live in Québec' },
 ]

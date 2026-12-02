@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } fr
 import {
   DISCIPLINES, INCLUDED, FEATURED_RESULTS, MORE_RESULTS, RESULT_FILTERS, ADS, AI_VIDEOS, SITES,
   LANDING_PAGES, CLIENT_LOGOS, TESTIMONIALS, STEPS, CALL_GETS, PLEXAI, PLEXAI_URL,
-  BOOKING_URL, CALENDAR_EMBED, EMAIL, PHONE, PHONE_HREF, NAV,
+  BOOKING_URL, CALENDAR_EMBED, EMAIL, PHONE, PHONE_HREF, NAV, ENGINE, ENGINE_STATS, INDUSTRIES, SNAPSHOT,
 } from '../data'
 import { SplitHeading, Reveal, Eyebrow, Icon } from './Motion'
 import Logo from './Logo'
@@ -89,8 +89,107 @@ export function Services() {
           </Reveal>
         </div>
         <aside className="services-aside">
-          <Calendar height={560} />
+          <Reveal className="snap">
+            <p className="snap-meta"><span className="live-dot" aria-hidden="true" /> Track record</p>
+            <p className="snap-title">Results we’ve delivered</p>
+            <ul className="snap-list">
+              {SNAPSHOT.map((x) => (
+                <li key={x.label}><strong>{x.figure}</strong><span>{x.label}</span></li>
+              ))}
+            </ul>
+            <blockquote className="snap-quote">
+              <p>“Ciftron didn’t just market Elev8, they sold it out.”</p>
+              <footer>Serujan K., Founder, ELEV8 Event</footer>
+            </blockquote>
+            <a className="btn btn-grad btn-block" href="#contact">Book a free strategy call <Icon name="arrow" /></a>
+            <a className="snap-link" href="#results">See all results</a>
+          </Reveal>
         </aside>
+      </div>
+    </section>
+  )
+}
+
+
+/* ---------- Ciftron Growth Engine ---------- */
+export function GrowthEngine() {
+  return (
+    <section className="engine light" id="engine" aria-label="The Ciftron Growth Engine">
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <Eyebrow>The Ciftron Growth Engine</Eyebrow>
+            <SplitHeading className="h2 engine-title" parts={['Four moving parts.', { text: 'One connected system.', accent: true }]} />
+          </div>
+          <Reveal as="p" className="section-aside">
+            Most businesses have ads, a website and follow-up that don’t talk to each other. We
+            connect them, so more of the attention you pay for turns into customers.
+          </Reveal>
+        </div>
+
+        <ol className="engine-row">
+          {ENGINE.map((e, i) => (
+            <Reveal as="li" key={e.stage} delay={i * 0.1} className={`engine-card ${e.hot ? 'is-hot' : ''}`}>
+              <span className="engine-kicker">{e.kicker}</span>
+              <span className="engine-stage">{e.stage}</span>
+              <h3>{e.title}</h3>
+              <p>{e.text}</p>
+              <ul className="engine-tags">{e.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+              {i < ENGINE.length - 1 && <span className="engine-arrow" aria-hidden="true"><Icon name="arrow" /></span>}
+            </Reveal>
+          ))}
+        </ol>
+
+        <Reveal className="want-in">
+          <div>
+            <p className="want-title">Want this running for your business?</p>
+            <p>Start with the piece you’re missing, or let us connect the whole engine.</p>
+            <p className="want-meta"><span className="live-dot" aria-hidden="true" /> AI speeds up the work. Strategy and people make the decisions.</p>
+          </div>
+          <a className="btn btn-grad" href="#contact">Map my growth engine <Icon name="arrow" /></a>
+        </Reveal>
+
+        <Reveal as="dl" className="engine-stats">
+          {ENGINE_STATS.map((x) => (
+            <div key={x.label}>
+              <dt>{x.label}</dt>
+              <dd className={x.accent ? 'grad-text' : ''}>{x.figure}</dd>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Industries ---------- */
+export function Industries() {
+  return (
+    <section className="industries" id="industries" aria-label="Industries we serve">
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <Eyebrow>Industries we serve</Eyebrow>
+            <SplitHeading className="h2" parts={['Built for businesses that', { text: 'sell trust.', accent: true }]} />
+          </div>
+          <Reveal as="p" className="section-aside">
+            We go deep in a few markets, so we already know the buyers, the objections and the
+            offers that work.
+          </Reveal>
+        </div>
+        <div className="ind-grid">
+          {INDUSTRIES.map((x, i) => (
+            <Reveal as="article" key={x.name} delay={i * 0.08} className="ind">
+              <div className="ind-img"><img src={x.img} alt="" loading="lazy" /></div>
+              <div className="ind-body">
+                <h3>{x.name}</h3>
+                <p>{x.text}</p>
+                <ul className="ind-tags">{x.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                <p className="ind-proof"><span className="tick"><Icon name="check" /></span>{x.proof}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -132,12 +231,12 @@ export function PlexAi() {
           </Reveal>
         </div>
 
-        <div className="plexai-stage" ref={ref}>
+        <Reveal className="plexai-stage" ref={ref}>
           <motion.figure className="plexai-shot" style={reduce ? undefined : { rotateX: rotate, scale }}>
             <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>plexai.ca/properties</span></div>
             <img src={PLEXAI.shot} alt="PlexAi smart search: describe a property in plain language and analyse it" loading="lazy" />
           </motion.figure>
-        </div>
+        </Reveal>
 
         <div className="plexai-features">
           {PLEXAI.features.map((f, i) => (
@@ -159,7 +258,7 @@ export function Results() {
   const [filter, setFilter] = useState('all')
   const show = (r) => filter === 'all' || r.cat === filter
   return (
-    <section className="results" id="results" aria-label="Client results">
+    <section className="results light" id="results" aria-label="Client results">
       <div className="container">
         <div className="section-head">
           <div>
@@ -183,7 +282,7 @@ export function Results() {
         <motion.div layout className="results-list">
           <AnimatePresence mode="popLayout">
             {FEATURED_RESULTS.filter(show).map((r) => (
-              <motion.article layout key={r.title} className="r-feature" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.45 }}>
+              <motion.article layout key={r.title} className="r-feature" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-8% 0px' }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
                 <header className="r-head">
                   <span className="r-logo"><img src={r.logo} alt="" /></span>
                   <div>
@@ -213,7 +312,7 @@ export function Results() {
           <div className="r-grid">
             <AnimatePresence mode="popLayout">
               {MORE_RESULTS.filter(show).map((r) => (
-                <motion.article layout key={r.title} className="r-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.45 }}>
+                <motion.article layout key={r.title} className="r-card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-8% 0px' }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
                   <span className="r-logo"><img src={r.logo} alt="" /></span>
                   <p className="r-meta">{r.meta}</p>
                   <h3>{r.title}</h3>
@@ -281,25 +380,25 @@ export function AdsWall() {
           <p className="vid-hint">Tap a video to play</p>
         </div>
         <div className="vid-row">
-          {AI_VIDEOS.map((v) => <VideoCard key={v.id} v={v} />)}
+          {AI_VIDEOS.map((v, i) => <Reveal key={v.id} delay={i * 0.07}><VideoCard v={v} /></Reveal>)}
         </div>
       </div>
 
       {[rowA, rowB].map((row, r) => (
-        <div className="ads-row" key={r}>
+        <Reveal className="ads-row" key={r} delay={r * 0.1}>
           <div className={`ads-track ${r ? 'is-reverse' : ''}`}>
             {[...row, ...row].map((src, i) => (
               <img key={i} src={src} alt={i < row.length ? 'Ad creative by Ciftron' : ''} loading="lazy" />
             ))}
           </div>
-        </div>
+        </Reveal>
       ))}
 
       <div className="container brands">
         <p className="brands-label">Brands we’ve worked with</p>
         <ul className="brands-grid">
-          {CLIENT_LOGOS.map((l) => (
-            <li key={l.src}><img src={l.src} alt={l.name} loading="lazy" /></li>
+          {CLIENT_LOGOS.map((l, i) => (
+            <Reveal as="li" key={l.src} delay={i * 0.05}><img src={l.src} alt={l.name} loading="lazy" /></Reveal>
           ))}
         </ul>
       </div>
@@ -336,11 +435,11 @@ export function Sites() {
           </Reveal>
         ))}
       </div>
-      <div className="lp-strip" ref={ref} aria-hidden="true">
+      <Reveal className="lp-strip" ref={ref} aria-hidden="true">
         <motion.div className="lp-track" style={{ x: reduce ? 0 : x }}>
           {LANDING_PAGES.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}
         </motion.div>
-      </div>
+      </Reveal>
     </section>
   )
 }
