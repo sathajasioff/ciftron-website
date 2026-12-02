@@ -234,7 +234,7 @@ export const SNAPSHOT = [
 export const FOUNDER = {
   name: 'Jasinthan Ukaananthan',
   role: 'Founder, Ciftron',
-  photo: `${I}/founder.jpg`, // add the photo to public/images/founder.jpg
+  photo: `${I}/founder.jpg`,
   bio: [
     'Jasinthan started Ciftron to give growing businesses one team for everything between the ad and the sale. He has built more than five webinar systems, from capital raising to AI and low-ticket offers, and runs the Meta ad accounts behind them.',
     'Today he leads a team in Jaffna, Sri Lanka, that plans the campaigns, designs the creative, builds the funnels and automations, and ships AI products like PlexAi for clients in Canada and beyond.',
