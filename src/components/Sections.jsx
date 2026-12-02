@@ -139,9 +139,11 @@ export function GrowthEngine() {
               <p>{e.text}</p>
               <ul className="engine-tags">{e.tags.map((t) => <li key={t}>{t}</li>)}</ul>
               {i < ENGINE.length - 1 && (
-                <span className="flow" aria-hidden="true" style={{ '--d': `${i * 0.35}s` }}>
-                  <i /><i /><i />
-                  <svg viewBox="0 0 12 12"><path d="M2 1.5 8 6l-6 4.5" /></svg>
+                <span className="link" aria-hidden="true" style={{ '--d': `${i * 0.9}s` }}>
+                  <span className="link-beam" />
+                  <span className="link-node">
+                    <svg viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
+                  </span>
                 </span>
               )}
             </Reveal>

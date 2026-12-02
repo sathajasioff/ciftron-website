@@ -464,7 +464,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ================= Growth Engine (light) ================= */
 .engine { padding: 130px 0; scroll-margin-top: 60px; }
 .engine-title { max-width: 14ch; }
-.engine-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; counter-reset: none; }
+.engine-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; }
 .engine-card {
   position: relative; display: flex; flex-direction: column; padding: 26px 24px 24px;
   background: #fff; border-radius: 22px; border: 1px solid var(--paper2);
@@ -488,19 +488,31 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .engine-card.is-hot .engine-tags { border-top-color: rgba(4, 19, 15, 0.2); }
 .engine-card.is-hot .engine-tags li { background: rgba(4, 19, 15, 0.1); color: #04130f; }
 
-/* animated connector: dots travel along a line into an arrow head */
-.flow { position: absolute; z-index: 2; top: 50%; right: -52px; width: 48px; height: 12px; transform: translateY(-50%); pointer-events: none; }
-.flow::before { content: ''; position: absolute; left: 0; right: 4px; top: 50%; height: 2px; transform: translateY(-50%); background: linear-gradient(90deg, rgba(15, 157, 143, 0.15), var(--teal)); border-radius: 2px; }
-.flow i { position: absolute; top: 50%; left: 0; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); opacity: 0; animation: flow-dot 1.8s linear infinite; animation-delay: calc(var(--d) + var(--i, 0) * 0.6s); }
-.flow i:nth-child(2) { --i: 1; }
-.flow i:nth-child(3) { --i: 2; }
-.flow svg { position: absolute; right: -2px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%); fill: none; stroke: var(--teal); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes flow-dot {
-  0% { left: 0; opacity: 0; transform: scale(0.6); }
-  15% { opacity: 1; transform: scale(1); }
-  80% { opacity: 1; }
-  100% { left: calc(100% - 12px); opacity: 0; transform: scale(0.6); }
+/* connector: a light beam runs along the line through a pulsing node, stage by stage */
+.link { position: absolute; z-index: 2; top: 50%; right: -56px; width: 56px; height: 30px; transform: translateY(-50%); pointer-events: none; }
+.link::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(15, 157, 143, 0.3); }
+.link-beam { position: absolute; top: 50%; left: 0; width: 100%; height: 2px; margin-top: -1px; overflow: hidden; }
+.link-beam::after {
+  content: ''; position: absolute; top: 0; left: -60%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--mint), transparent);
+  animation: beam 3.6s var(--ease) infinite; animation-delay: var(--d);
 }
+.link-node {
+  position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; transform: translate(-50%, -50%);
+  display: grid; place-items: center; border-radius: 50%;
+  background: #fff; border: 1px solid rgba(15, 157, 143, 0.35); color: var(--teal-deep);
+  box-shadow: 0 6px 16px -6px rgba(15, 157, 143, 0.5);
+  animation: node 3.6s var(--ease) infinite; animation-delay: var(--d);
+}
+.link-node::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--mint); opacity: 0; animation: ring 3.6s ease-out infinite; animation-delay: var(--d); }
+.link-node svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes beam { 0% { left: -60%; } 45%, 100% { left: 100%; } }
+@keyframes node {
+  0%, 15% { background: #fff; color: var(--teal-deep); }
+  25%, 40% { background: var(--mint); color: #04130f; border-color: var(--mint); }
+  60%, 100% { background: #fff; color: var(--teal-deep); }
+}
+@keyframes ring { 0%, 18% { opacity: 0; transform: scale(0.8); } 25% { opacity: 0.9; } 55%, 100% { opacity: 0; transform: scale(1.7); } }
 .engine .want-in { margin-top: 28px; }
 .want-meta { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute) !important; }
 .want-meta .live-dot { color: var(--mint); }
@@ -513,7 +525,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .engine-stats dt { font-size: 14px; color: var(--text-mute); }
 @media (max-width: 980px) {
   .engine-row { grid-template-columns: 1fr 1fr; gap: 16px; }
-  .flow { display: none; }
+  .link { display: none; }
   .engine-stats { grid-template-columns: 1fr 1fr; }
   .engine-stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
 }
