@@ -69,9 +69,7 @@ export function Services() {
                   {d.services.map((s) => (
                     <li key={s}><span className="tick"><Icon name="check" /></span>{s}</li>
                   ))}
-                  {d.id === 'ai' && (
-                    <li><a className="core-link" href="#plexai">See PlexAi, our AI product <Icon name="arrow" /></a></li>
-                  )}
+                  <li><Link className="core-link" to={`/${d.id}`}>Explore {d.id === 'ai' ? 'AI' : d.name.toLowerCase()} <Icon name="arrow" /></Link></li>
                 </ul>
               </Reveal>
             ))}
@@ -112,6 +110,34 @@ export function Services() {
 }
 
 
+/* ---------- Flow of connected cards (used by Growth Engine and service pages) ---------- */
+export function FlowRow({ steps }) {
+  return (
+    <ol className="engine-row">
+      {steps.map((e, i) => (
+        <Reveal as="li" key={e.stage} delay={i * 0.12} className={`engine-card ${e.hot ? 'is-hot' : ''}`}>
+          <div className="engine-top">
+            <span className="engine-icon"><Icon name={e.icon} /></span>
+            <span className="engine-kicker">{e.kicker}</span>
+          </div>
+          <span className="engine-stage">{e.stage}</span>
+          <h3>{e.title}</h3>
+          <p>{e.text}</p>
+          {e.tags && <ul className="engine-tags">{e.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
+          {i < steps.length - 1 && (
+            <span className="link" aria-hidden="true" style={{ '--d': `${i * 0.9}s` }}>
+              <span className="link-beam" />
+              <span className="link-node">
+                <svg viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
+              </span>
+            </span>
+          )}
+        </Reveal>
+      ))}
+    </ol>
+  )
+}
+
 /* ---------- Ciftron Growth Engine ---------- */
 export function GrowthEngine() {
   return (
@@ -128,28 +154,7 @@ export function GrowthEngine() {
           </Reveal>
         </div>
 
-        <ol className="engine-row">
-          {ENGINE.map((e, i) => (
-            <Reveal as="li" key={e.stage} delay={i * 0.12} className={`engine-card ${e.hot ? 'is-hot' : ''}`}>
-              <div className="engine-top">
-                <span className="engine-icon"><Icon name={e.icon} /></span>
-                <span className="engine-kicker">{e.kicker}</span>
-              </div>
-              <span className="engine-stage">{e.stage}</span>
-              <h3>{e.title}</h3>
-              <p>{e.text}</p>
-              <ul className="engine-tags">{e.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-              {i < ENGINE.length - 1 && (
-                <span className="link" aria-hidden="true" style={{ '--d': `${i * 0.9}s` }}>
-                  <span className="link-beam" />
-                  <span className="link-node">
-                    <svg viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
-                  </span>
-                </span>
-              )}
-            </Reveal>
-          ))}
-        </ol>
+        <FlowRow steps={ENGINE} />
 
         <Reveal className="want-in">
           <div>
@@ -267,8 +272,8 @@ export function PlexAi() {
 }
 
 /* ---------- Results (work.ciftron.com style) ---------- */
-export function Results() {
-  const [filter, setFilter] = useState('all')
+export function Results({ initial = 'all' }) {
+  const [filter, setFilter] = useState(initial)
   const show = (r) => filter === 'all' || r.cat === filter
   return (
     <section className="results" id="results" aria-label="Client results">
@@ -382,23 +387,26 @@ function VideoCard({ v }) {
   )
 }
 
-export function AdsWall() {
+export function AdsWall({
+  videos = true,
+  brands = true,
+  eyebrow = 'Ad creative · AI video',
+  title = ['The ads behind', { text: 'the results.', accent: true }],
+  aside = 'English and Québec French creative and AI storytelling videos we wrote, designed and ran for real estate, lending, events and education brands. Hover to see them in colour.',
+}) {
   const rowA = [...ADS.batisseur, ...ADS.fmm]
   const rowB = [...ADS.elev8, ...ADS.lending]
   return (
     <section className="ads" id="creative" aria-label="Ad creative and AI videos">
       <div className="container section-head">
         <div>
-          <Eyebrow>Ad creative · AI video</Eyebrow>
-          <SplitHeading className="h2" parts={['The ads behind', { text: 'the results.', accent: true }]} />
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <SplitHeading className="h2" parts={title} />
         </div>
-        <Reveal as="p" className="section-aside">
-          English and Québec French creative and AI storytelling videos we wrote, designed and ran
-          for real estate, lending, events and education brands. Hover to see them in colour.
-        </Reveal>
+        <Reveal as="p" className="section-aside">{aside}</Reveal>
       </div>
 
-      <div className="container">
+      {videos && <div className="container">
         <div className="vid-head">
           <p className="vid-label">AI storytelling videos</p>
           <p className="vid-hint">Tap a video to play</p>
@@ -406,7 +414,7 @@ export function AdsWall() {
         <div className="vid-row">
           {AI_VIDEOS.map((v, i) => <Reveal key={v.id} delay={i * 0.07}><VideoCard v={v} /></Reveal>)}
         </div>
-      </div>
+      </div>}
 
       {[rowA, rowB].map((row, r) => (
         <Reveal className="ads-row" key={r} delay={r * 0.1}>
@@ -418,10 +426,12 @@ export function AdsWall() {
         </Reveal>
       ))}
 
-      <div className="container brands">
-        <p className="brands-label">Brands we’ve worked with</p>
-        <BrandsGrid />
-      </div>
+      {brands && (
+        <div className="container brands">
+          <p className="brands-label">Brands we’ve worked with</p>
+          <BrandsGrid />
+        </div>
+      )}
     </section>
   )
 }

@@ -10,9 +10,9 @@ export const LOGO_DARK = `${I}/logo-ciftron-dark.png`
 export const LOGO_LIGHT = `${I}/logo-ciftron-light.png`
 
 export const NAV = [
-  { label: 'Marketing', href: '/#marketing' },
-  { label: 'AI', href: '/#ai' },
-  { label: 'Design', href: '/#design' },
+  { label: 'Marketing', href: '/marketing' },
+  { label: 'AI', href: '/ai' },
+  { label: 'Design', href: '/design' },
   { label: 'Growth Engine', href: '/#engine' },
   { label: 'Results', href: '/#results' },
   { label: 'About', href: '/about' },
@@ -286,3 +286,91 @@ export const FAQ = [
   { q: 'Do you guarantee results?', a: 'No honest agency can guarantee results, because they depend on your offer, market and follow-up. We do guarantee clear reporting and fast changes when something is not working.' },
   { q: 'Do you work in French?', a: 'Yes. We write and run campaigns in English and Québec French.' },
 ]
+
+/* ---------------- Service pages ---------------- */
+export const MARKETING_PAGE = {
+  hero: {
+    eyebrow: 'Marketing',
+    title: [{ text: 'Marketing that fills seats,', br: true }, { text: 'calendars and pipelines.', accent: true }],
+    sub: 'Meta and Google ads, websites and automated follow-up, built as one system and measured in leads, bookings and sales, not likes.',
+    tiles: [...n('ai'), ...n('pl'), ...n('elev8')],
+    stats: [
+      { figure: 'CAD 130K+', label: 'Client revenue' },
+      { figure: '11.08×', label: 'Best return on ad spend' },
+      { figure: '5,000+', label: 'Leads generated' },
+      { figure: '1,500+', label: 'Event tickets sold' },
+    ],
+  },
+  services: [
+    { icon: 'target', tag: 'Meta', title: 'Meta ads', text: 'Facebook and Instagram campaigns that put your offer in front of the people most likely to buy.', includes: ['Audience and offer strategy', 'Ad copy and creative testing', 'Lead forms that filter out tire-kickers', 'Retargeting and ticket-sales campaigns'], proof: '11.08× return on private lending ads' },
+    { icon: 'chart', tag: 'Google', title: 'Google ads', text: 'Show up when people are already searching for what you do, the highest-intent traffic there is.', includes: ['Search and local campaigns', 'Keyword and location targeting', 'Call and form tracking', 'Budget moved to what converts'] },
+    { icon: 'cursor', tag: 'Web', title: 'Websites and landing pages', text: 'Fast, mobile-first pages that match the ad, answer objections and make enquiring simple.', includes: ['Event and webinar registration pages', 'Video sales pages', 'Multi-step lead forms', 'Conversion tracking'], proof: '507 leads for one conference page' },
+    { icon: 'loop', tag: 'CRM', title: 'Marketing automation', text: 'Every lead lands in your CRM and gets followed up on time, without anyone having to remember.', includes: ['CRM pipelines and lead routing', 'Email and SMS follow-up', 'Reminders that lift show-up rates', 'Booked-call notifications'], proof: '34.5% of leads showed up to a live event' },
+  ],
+  faq: [
+    { q: 'What ad budget do I need?', a: 'It depends on your market and goal. On the strategy call we look at your offer and numbers and recommend a starting budget we believe can produce a clear result.' },
+    { q: 'Do you make the ad creative too?', a: 'Yes. Copy, images and AI videos are made in-house by our design team, in English and Québec French.' },
+    { q: 'Can you work with my existing website and CRM?', a: 'Usually, yes. We only rebuild what is holding your results back.' },
+    { q: 'How do I know it is working?', a: 'You get weekly reports on spend, leads, cost per lead and sales, and we review them with you.' },
+    { q: 'How fast can we launch?', a: 'Most campaigns go live within a few weeks of the strategy call, once creative, pages and tracking are approved.' },
+  ],
+}
+
+export const AI_PAGE = {
+  hero: {
+    eyebrow: 'AI',
+    title: [{ text: 'AI that works for your business.', br: true }, { text: 'Not just a buzzword.', accent: true }],
+    sub: 'We build AI products people pay for, like our own PlexAi, and AI automations that answer, qualify and follow up with your leads around the clock.',
+    tiles: [`${I}/plexai-landing.webp`, `${I}/plexai-smart-search.webp`, `${I}/plexai-deep-analysis.webp`, `${I}/plexai-brrrr.webp`, `${I}/plexai-ai-verdict.webp`, `${I}/plexai-search-results.webp`, ...n('ai').slice(0, 6), `${I}/plexai-landing.webp`, `${I}/plexai-deep-analysis.webp`, `${I}/plexai-ai-verdict.webp`, `${I}/plexai-smart-search.webp`, `${I}/plexai-brrrr.webp`, `${I}/plexai-search-results.webp`],
+    stats: [
+      { figure: '1', label: 'AI product live, PlexAi' },
+      { figure: '24/7', label: 'AI lead follow-up' },
+      { figure: 'EN + FR', label: 'Bilingual AI experiences' },
+      { figure: '4', label: 'Core PlexAi features' },
+    ],
+  },
+  services: [
+    { icon: 'spark', tag: 'Build', title: 'AI products and SaaS', text: 'From idea to a working product people sign up for, the same way we built PlexAi.', includes: ['Product strategy and user flows', 'UI and UX design', 'Web app development', 'AI features and a marketing site'], proof: 'PlexAi, live in Québec' },
+    { icon: 'loop', tag: 'Automate', title: 'AI automations and agents', text: 'AI that takes the repetitive work off your team: qualifying leads, updating the CRM and following up.', includes: ['Lead qualification and scoring', 'CRM updates and routing', 'AI follow-up by email and SMS', 'Reports that write themselves'] },
+    { icon: 'cursor', tag: 'Chat', title: 'AI chat and lead capture', text: 'An assistant on your site and social inboxes that answers questions and books calls, day or night.', includes: ['Trained on your offer and FAQs', 'Website and Messenger chat', 'Books calls into your calendar', 'Hands off to a person when needed'] },
+  ],
+  flow: [
+    { stage: 'Capture', icon: 'target', kicker: '01 · New lead', title: 'Someone enquires', text: 'A form, ad or chat message comes in at any hour.' },
+    { stage: 'Qualify', icon: 'spark', kicker: '02 · AI asks', title: 'AI asks the right questions', text: 'Budget, timing and needs, in English or French, in seconds.' },
+    { stage: 'Book', icon: 'cursor', kicker: '03 · Calendar', title: 'Good fits book a call', text: 'Qualified leads pick a time straight into your calendar.' },
+    { stage: 'Follow up', icon: 'loop', kicker: '04 · Always on', title: 'Nobody goes cold', text: 'Reminders and follow-ups go out until they show up or say no.', hot: true },
+  ],
+  faq: [
+    { q: 'Do I need to be technical to use AI automations?', a: 'No. We set everything up, connect it to the tools you already use and show your team how it works.' },
+    { q: 'Will the AI say the wrong thing to my customers?', a: 'We train it on your offer and FAQs, set clear limits, and hand conversations to a person when a question is outside what it should answer.' },
+    { q: 'Can you build an AI product like PlexAi for us?', a: 'Yes. We take products from idea to launch: strategy, design, development, AI features and the marketing site.' },
+    { q: 'Does it work in French?', a: 'Yes. We build AI experiences in English and Québec French.' },
+  ],
+}
+
+export const DESIGN_PAGE = {
+  hero: {
+    eyebrow: 'Design',
+    title: [{ text: 'Design that makes people', br: true }, { text: 'stop, trust and act.', accent: true }],
+    sub: 'Brand identity, ad creatives and AI storytelling videos in English and Québec French, made for the feed and built to sell.',
+    tiles: [...n('elev8'), ...n('ad'), ...n('pl')],
+    stats: [
+      { figure: '11+', label: 'Landing pages shipped' },
+      { figure: '5', label: 'AI story videos in our reel' },
+      { figure: 'EN + FR', label: 'Bilingual creative' },
+      { figure: '4', label: 'Industries we design for' },
+    ],
+  },
+  services: [
+    { icon: 'pen', tag: 'Brand', title: 'Brand identity', text: 'A look and voice that makes you recognisable and trusted before anyone reads a word.', includes: ['Logo and visual identity', 'Colours, type and brand guide', 'Social and ad templates', 'Personal brand design'] },
+    { icon: 'target', tag: 'Creative', title: 'Ad creatives and social content', text: 'Scroll-stopping ads and posts in English and Québec French, made to test fast on Meta.', includes: ['Static and carousel ads', 'Event and webinar campaigns', 'Monthly social content', 'Creative testing variations'], proof: '1,500+ ELEV8 tickets sold with our creative' },
+    { icon: 'play', tag: 'Video', title: 'AI storytelling videos', text: 'Short videos with a hook, a story and a next step, produced with AI so you can test more angles.', includes: ['Scripts and hooks', 'AI-produced visuals and voice', 'Ad-ready edits for every format', 'Reels for organic and paid'] },
+    { icon: 'cursor', tag: 'Web', title: 'Websites and landing pages', text: 'Clean, fast pages where the design guides people to one clear action.', includes: ['Business and personal brand sites', 'Landing and sales pages', 'Mobile-first layouts', 'UI design for apps'], proof: 'Serujan.com, PlexAi and Xperto' },
+  ],
+  faq: [
+    { q: 'What are AI storytelling videos?', a: 'Short videos built around a hook, a story and a call to action, produced with AI tools for visuals and voice, then edited by our team for ads and reels.' },
+    { q: 'Can you design in French?', a: 'Yes. We create in English and Québec French, written for the market rather than translated word for word.' },
+    { q: 'How many ad variations do you make?', a: 'Enough to test properly. We agree the number per campaign so there are always fresh angles to compare.' },
+    { q: 'Do you only design, or also run the ads?', a: 'Both. Our marketing team runs the campaigns, so the design is shaped by what actually converts.' },
+  ],
+}

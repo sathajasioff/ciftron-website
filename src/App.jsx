@@ -5,10 +5,16 @@ import Nav from './components/Nav'
 import { Footer } from './components/Sections'
 import Home from './pages/Home'
 import About from './pages/About'
+import Marketing from './pages/Marketing'
+import Ai from './pages/Ai'
+import Design from './pages/Design'
 
 const TITLES = {
   '/': 'Ciftron | Marketing, AI and Design',
   '/about': 'About Ciftron | Marketing, AI and Design team',
+  '/marketing': 'Marketing | Meta & Google ads, websites, automation | Ciftron',
+  '/ai': 'AI products and automations | Ciftron',
+  '/design': 'Design | Brand, creatives and AI videos | Ciftron',
 }
 
 // Scroll to the top on page change, or to the #section in the link
@@ -64,6 +70,9 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/marketing" element={<Marketing />} />
+          <Route path="/ai" element={<Ai />} />
+          <Route path="/design" element={<Design />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

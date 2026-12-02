@@ -1,35 +1,18 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { FOUNDER, WHY_US, MILESTONES, FIT, FAQ, HERO_COLUMNS, PLEXAI_URL, INDUSTRIES } from '../data'
 import { SplitHeading, Reveal, Eyebrow, Icon } from '../components/Motion'
 import { Steps, FinalCta, BrandsGrid } from '../components/Sections'
-
-const ease = [0.16, 1, 0.3, 1]
+import { PageHero, Faq } from '../components/PageParts'
 
 function AboutHero() {
-  const reduce = useReducedMotion()
-  const tiles = HERO_COLUMNS.flat().slice(0, 18)
   return (
-    <section className="ab-hero" aria-label="About Ciftron">
-      <div className="ab-hero-bg" aria-hidden="true">
-        {tiles.map((src, i) => <img key={i} src={src} alt="" decoding="async" />)}
-      </div>
-      <div className="hero-shade" aria-hidden="true" />
-      <div className="container ab-hero-inner">
-        <Eyebrow>About Ciftron</Eyebrow>
-        <SplitHeading as="h1" immediate className="ab-title" parts={[{ text: 'We build growth systems.', br: true }, { text: 'Not just campaigns.', accent: true }]} />
-        <motion.p className="ab-sub" initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.5 }}>
-          Ciftron is a marketing, AI and design team based in Jaffna, Sri Lanka. We help event
-          brands, real estate and mortgage businesses, contractors and personal brands in Canada
-          and beyond turn attention into customers, in English and Québec French.
-        </motion.p>
-        <motion.div className="hero-actions ab-actions" initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.65 }}>
-          <a className="btn btn-grad btn-lg" href="#contact">Book a free strategy call <Icon name="arrow" /></a>
-          <Link className="btn btn-outline btn-lg" to="/#results">See client results</Link>
-        </motion.div>
-      </div>
-    </section>
+    <PageHero
+      eyebrow="About Ciftron"
+      title={[{ text: 'We build growth systems.', br: true }, { text: 'Not just campaigns.', accent: true }]}
+      sub="Ciftron is a marketing, AI and design team based in Jaffna, Sri Lanka. We help event brands, real estate and mortgage businesses, contractors and personal brands in Canada and beyond turn attention into customers, in English and Québec French."
+      tiles={HERO_COLUMNS.flat()}
+      secondary={{ label: 'See client results', to: '/#results' }}
+    />
   )
 }
 
@@ -182,41 +165,6 @@ function Team() {
   )
 }
 
-function Faq() {
-  const [open, setOpen] = useState(0)
-  return (
-    <section className="faq light" aria-label="Frequently asked questions">
-      <div className="container faq-inner">
-        <div>
-          <Eyebrow>FAQ</Eyebrow>
-          <SplitHeading className="h2" parts={['Straight', { text: 'answers.', accent: true }]} />
-          <Reveal as="p" className="section-aside faq-aside">Something else on your mind? Ask us on the call.</Reveal>
-        </div>
-        <ul className="faq-list">
-          {FAQ.map((f, i) => {
-            const isOpen = open === i
-            return (
-              <Reveal as="li" key={f.q} delay={i * 0.04} className={`faq-item ${isOpen ? 'is-open' : ''}`}>
-                <button aria-expanded={isOpen} aria-controls={`faq-${i}`} onClick={() => setOpen(isOpen ? -1 : i)}>
-                  <span>{f.q}</span>
-                  <span className="faq-plus" aria-hidden="true" />
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div id={`faq-${i}`} className="faq-a" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease }}>
-                      <p>{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </Reveal>
-            )
-          })}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
 export default function About() {
   return (
     <>
@@ -227,7 +175,7 @@ export default function About() {
       <Fit />
       <Team />
       <Steps />
-      <Faq />
+      <Faq items={FAQ} />
       <FinalCta />
     </>
   )
