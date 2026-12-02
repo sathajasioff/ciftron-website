@@ -28,12 +28,12 @@ export default function App() {
         <Hero />
         <Ticker />
         <Services />
-        <GrowthEngine />
-        <Industries />
         <PlexAi />
+        <GrowthEngine />
         <Results />
         <AdsWall />
         <Sites />
+        <Industries />
         <Testimonials />
         <Steps />
         <FinalCta />

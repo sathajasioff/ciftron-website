@@ -14,7 +14,6 @@ export const NAV = [
   { label: 'AI', href: '#ai' },
   { label: 'Design', href: '#design' },
   { label: 'Growth Engine', href: '#engine' },
-  { label: 'PlexAi', href: '#plexai' },
   { label: 'Results', href: '#results' },
 ]
 
@@ -203,10 +202,10 @@ export const CALL_GETS = [
 
 // Ciftron Growth Engine: four connected stages
 export const ENGINE = [
-  { stage: 'Attract', kicker: '01 · Get attention', title: 'Reach the right people', text: 'Meta and Google campaigns with creative that makes your offer clear, tested until it brings in qualified traffic.', tags: ['Meta & Google ads', 'Audience strategy', 'AI video creative'] },
-  { stage: 'Convert', kicker: '02 · Make it easy', title: 'Give every click a next step', text: 'Fast, mobile-first pages that match the ad, answer objections and make enquiring simple.', tags: ['Landing pages', 'Websites', 'Conversion tracking'] },
-  { stage: 'Nurture', kicker: '03 · Keep it moving', title: 'Follow up without forgetting', text: 'New leads go straight into your CRM with email, SMS and reminders, so no enquiry goes cold.', tags: ['CRM setup', 'Email & SMS', 'AI automations'] },
-  { stage: 'Improve', kicker: '04 · Learn and scale', title: 'Grow what actually works', text: 'Ad results and sales feedback in one view, so budget moves to the messages that close.', tags: ['Weekly reporting', 'Creative testing', 'Sales feedback'], hot: true },
+  { stage: 'Attract', icon: 'target', kicker: '01 · Get attention', title: 'Reach the right people', text: 'Meta and Google campaigns with creative that makes your offer clear, tested until it brings in qualified traffic.', tags: ['Meta & Google ads', 'Audience strategy', 'AI video creative'] },
+  { stage: 'Convert', icon: 'cursor', kicker: '02 · Make it easy', title: 'Give every click a next step', text: 'Fast, mobile-first pages that match the ad, answer objections and make enquiring simple.', tags: ['Landing pages', 'Websites', 'Conversion tracking'] },
+  { stage: 'Nurture', icon: 'loop', kicker: '03 · Keep it moving', title: 'Follow up without forgetting', text: 'New leads go straight into your CRM with email, SMS and reminders, so no enquiry goes cold.', tags: ['CRM setup', 'Email & SMS', 'AI automations'] },
+  { stage: 'Improve', icon: 'chart', kicker: '04 · Learn and scale', title: 'Grow what actually works', text: 'Ad results and sales feedback in one view, so budget moves to the messages that close.', tags: ['Weekly reporting', 'Creative testing', 'Sales feedback'], hot: true },
 ]
 
 export const ENGINE_STATS = [

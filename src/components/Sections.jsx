@@ -129,13 +129,21 @@ export function GrowthEngine() {
 
         <ol className="engine-row">
           {ENGINE.map((e, i) => (
-            <Reveal as="li" key={e.stage} delay={i * 0.1} className={`engine-card ${e.hot ? 'is-hot' : ''}`}>
-              <span className="engine-kicker">{e.kicker}</span>
+            <Reveal as="li" key={e.stage} delay={i * 0.12} className={`engine-card ${e.hot ? 'is-hot' : ''}`}>
+              <div className="engine-top">
+                <span className="engine-icon"><Icon name={e.icon} /></span>
+                <span className="engine-kicker">{e.kicker}</span>
+              </div>
               <span className="engine-stage">{e.stage}</span>
               <h3>{e.title}</h3>
               <p>{e.text}</p>
               <ul className="engine-tags">{e.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-              {i < ENGINE.length - 1 && <span className="engine-arrow" aria-hidden="true"><Icon name="arrow" /></span>}
+              {i < ENGINE.length - 1 && (
+                <span className="flow" aria-hidden="true" style={{ '--d': `${i * 0.35}s` }}>
+                  <i /><i /><i />
+                  <svg viewBox="0 0 12 12"><path d="M2 1.5 8 6l-6 4.5" /></svg>
+                </span>
+              )}
             </Reveal>
           ))}
         </ol>
@@ -180,13 +188,15 @@ export function Industries() {
         <div className="ind-grid">
           {INDUSTRIES.map((x, i) => (
             <Reveal as="article" key={x.name} delay={i * 0.08} className="ind">
-              <div className="ind-img"><img src={x.img} alt="" loading="lazy" /></div>
+              <div className="ind-img">
+                <img src={x.img} alt="" loading="lazy" />
+                <ul className="ind-tags">{x.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+              </div>
               <div className="ind-body">
                 <h3>{x.name}</h3>
                 <p>{x.text}</p>
-                <ul className="ind-tags">{x.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                <p className="ind-proof"><span className="tick"><Icon name="check" /></span>{x.proof}</p>
               </div>
+              <p className="ind-proof"><span className="tick"><Icon name="check" /></span>{x.proof}</p>
             </Reveal>
           ))}
         </div>
@@ -258,7 +268,7 @@ export function Results() {
   const [filter, setFilter] = useState('all')
   const show = (r) => filter === 'all' || r.cat === filter
   return (
-    <section className="results light" id="results" aria-label="Client results">
+    <section className="results" id="results" aria-label="Client results">
       <div className="container">
         <div className="section-head">
           <div>
