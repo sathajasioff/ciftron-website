@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 import Nav from './components/Nav'
-import Hero from './components/Hero'
-import { LogoBand, Results, Disciplines, Work, Testimonials, Process, Contact, Footer } from './components/Sections'
+import { Hero, Ticker } from './components/Hero'
+import { Services, Funnel, Cases, AdsWall, Sites, Testimonials, Steps, FinalCta, Footer } from './components/Sections'
 
 export default function App() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -88 } })
+    const lenis = new Lenis({ duration: 1.2, smoothWheel: true, anchors: { offset: -90 } })
     let id
     const raf = (t) => {
       lenis.raf(t)
@@ -26,13 +26,15 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <LogoBand />
-        <Disciplines />
-        <Results />
-        <Work />
+        <Ticker />
+        <Services />
+        <Funnel />
+        <Cases />
+        <AdsWall />
+        <Sites />
         <Testimonials />
-        <Process />
-        <Contact />
+        <Steps />
+        <FinalCta />
       </main>
       <Footer />
     </>
