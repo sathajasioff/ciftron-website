@@ -7,6 +7,7 @@ import {
 } from '../data'
 import { SplitHeading, Reveal, Eyebrow, Icon } from './Motion'
 import Logo from './Logo'
+import { Link } from 'react-router-dom'
 
 const YEAR = new Date().getFullYear()
 
@@ -352,6 +353,17 @@ export function Results() {
   )
 }
 
+/* ---------- Brands (black and white, colour on hover) ---------- */
+export function BrandsGrid() {
+  return (
+    <ul className="brands-grid">
+      {CLIENT_LOGOS.map((l, i) => (
+        <Reveal as="li" key={l.src} delay={i * 0.05}><img src={l.src} alt={l.name} loading="lazy" decoding="async" /></Reveal>
+      ))}
+    </ul>
+  )
+}
+
 /* ---------- Ads, AI videos and brands ---------- */
 function VideoCard({ v }) {
   const [playing, setPlaying] = useState(false)
@@ -408,11 +420,7 @@ export function AdsWall() {
 
       <div className="container brands">
         <p className="brands-label">Brands we’ve worked with</p>
-        <ul className="brands-grid">
-          {CLIENT_LOGOS.map((l, i) => (
-            <Reveal as="li" key={l.src} delay={i * 0.05}><img src={l.src} alt={l.name} loading="lazy" decoding="async" /></Reveal>
-          ))}
-        </ul>
+        <BrandsGrid />
       </div>
     </section>
   )
@@ -549,7 +557,7 @@ export function Footer() {
           </div>
           <div>
             <h4>Explore</h4>
-            {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+            {NAV.map((n) => <Link key={n.href} to={n.href}>{n.label}</Link>)}
           </div>
           <div>
             <h4>Get in touch</h4>

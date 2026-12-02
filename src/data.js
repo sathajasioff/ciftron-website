@@ -10,11 +10,12 @@ export const LOGO_DARK = `${I}/logo-ciftron-dark.png`
 export const LOGO_LIGHT = `${I}/logo-ciftron-light.png`
 
 export const NAV = [
-  { label: 'Marketing', href: '#marketing' },
-  { label: 'AI', href: '#ai' },
-  { label: 'Design', href: '#design' },
-  { label: 'Growth Engine', href: '#engine' },
-  { label: 'Results', href: '#results' },
+  { label: 'Marketing', href: '/#marketing' },
+  { label: 'AI', href: '/#ai' },
+  { label: 'Design', href: '/#design' },
+  { label: 'Growth Engine', href: '/#engine' },
+  { label: 'Results', href: '/#results' },
+  { label: 'About', href: '/about' },
 ]
 
 export const CALENDAR_EMBED =
@@ -227,4 +228,61 @@ export const SNAPSHOT = [
   { figure: '11.08×', label: 'return on private lending ads' },
   { figure: '1,500+', label: 'tickets sold for ELEV8 2025' },
   { figure: 'PlexAi', label: 'our own AI product, live in Québec' },
+]
+
+/* ---------------- About page ---------------- */
+export const FOUNDER = {
+  name: 'Jasinthan Ukaananthan',
+  role: 'Founder, Ciftron',
+  photo: `${I}/founder.jpg`, // add the photo to public/images/founder.jpg
+  bio: [
+    'Jasinthan started Ciftron to give growing businesses one team for everything between the ad and the sale. He has built more than five webinar systems, from capital raising to AI and low-ticket offers, and runs the Meta ad accounts behind them.',
+    'Today he leads a team in Jaffna, Sri Lanka, that plans the campaigns, designs the creative, builds the funnels and automations, and ships AI products like PlexAi for clients in Canada and beyond.',
+  ],
+  stats: [
+    { figure: '5+', label: 'Webinar systems built' },
+    { figure: 'CAD 130K+', label: 'Client revenue' },
+    { figure: '1', label: 'AI product, PlexAi' },
+  ],
+}
+
+export const WHY_US = [
+  { icon: 'spark', title: 'One team, no hand-offs', text: 'Strategy, ads, design, automation and AI under one roof, so nothing gets lost between agencies.' },
+  { icon: 'chart', title: 'Numbers you can check', text: 'Weekly reports on spend, leads, cost per lead and sales. We talk about revenue, not likes.' },
+  { icon: 'pen', title: 'English and Québec French', text: 'Ads, pages and emails written for the market you sell in, not translated as an afterthought.' },
+  { icon: 'target', title: 'We build what we sell', text: 'PlexAi is our own AI product. We use the same skills on your systems that we use on ours.' },
+]
+
+// Real dated milestones from client work
+export const MILESTONES = [
+  { when: 'Dec 2024', title: 'ELEV8 partnership begins', text: 'Landing pages, automation and Meta ads for a Montréal sales and real estate event.' },
+  { when: '2025', title: '1,500+ tickets sold for ELEV8', text: 'More than 4,000 leads and a reported 4.7× return on ad spend.' },
+  { when: 'Feb 2026', title: '700+ leads for Bâtisseur', text: 'A Québec real estate mini-conference filled at under $20 per lead.' },
+  { when: 'Apr 2026', title: 'Forward Media webinar funnel', text: 'About 1,000 registrations at CAD 15 each for a contractor marketing agency.' },
+  { when: 'Oct 2026', title: 'CAD 66,000 from one conference', text: 'Bâtisseur conference: 507 leads, 175 attendees, 12 sales, 4.73× return.' },
+  { when: 'Now', title: 'PlexAi live in Québec', text: 'Our own AI product for real estate investors, designed, built and marketed in-house.' },
+]
+
+export const FIT = {
+  yes: [
+    'You have an offer that already sells and want more of the right people seeing it',
+    'You run events, real estate, mortgage, contracting or a personal brand',
+    'You want ads, pages and follow-up working as one system',
+    'You will share sales numbers so we can optimise for revenue, not clicks',
+  ],
+  no: [
+    'You want the cheapest leads possible, whatever their quality',
+    'There is no one on your side to call leads back',
+    'You need results in days with no budget to test',
+  ],
+}
+
+export const FAQ = [
+  { q: 'Can we start with just one service?', a: 'Yes. Many clients start with ads, a landing page or automation, then add the rest once it is working. We will tell you which piece would move the needle first.' },
+  { q: 'What is the Ciftron Growth Engine?', a: 'It is how we connect the four parts of growth: attracting the right people, converting them on a clear page, following up automatically, and improving based on real sales data.' },
+  { q: 'Can you work with our current website or CRM?', a: 'Usually, yes. We review what you have on the first call and only rebuild what is holding you back.' },
+  { q: 'How much does it cost?', a: 'It depends on scope and ad budget. After a free strategy call we send a clear proposal with a fixed monthly fee and no hidden costs.' },
+  { q: 'How quickly can we launch?', a: 'Most campaigns go live within a few weeks of the strategy call, once creative, pages and tracking are approved.' },
+  { q: 'Do you guarantee results?', a: 'No honest agency can guarantee results, because they depend on your offer, market and follow-up. We do guarantee clear reporting and fast changes when something is not working.' },
+  { q: 'Do you work in French?', a: 'Yes. We write and run campaigns in English and Québec French.' },
 ]

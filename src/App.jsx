@@ -1,14 +1,47 @@
 import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Lenis from 'lenis'
 import Nav from './components/Nav'
-import { Hero, Ticker } from './components/Hero'
-import { Services, GrowthEngine, Industries, PlexAi, Results, AdsWall, Sites, Testimonials, Steps, FinalCta, Footer } from './components/Sections'
+import { Footer } from './components/Sections'
+import Home from './pages/Home'
+import About from './pages/About'
+
+const TITLES = {
+  '/': 'Ciftron | Marketing, AI and Design',
+  '/about': 'About Ciftron | Marketing, AI and Design team',
+}
+
+// Scroll to the top on page change, or to the #section in the link
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    document.title = TITLES[pathname] || TITLES['/']
+    const lenis = window.__lenis
+    if (hash) {
+      const go = (smooth) => {
+        const el = document.querySelector(hash)
+        if (!el) return
+        const top = el.getBoundingClientRect().top + window.scrollY - 90
+        if (lenis) lenis.scrollTo(top, smooth ? {} : { immediate: true })
+        else window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' })
+      }
+      // first jump, then settle once images and fonts above the section have laid out
+      const t1 = setTimeout(() => go(false), 50)
+      const t2 = setTimeout(() => go(true), 700)
+      return () => { clearTimeout(t1); clearTimeout(t2) }
+    }
+    if (lenis) lenis.scrollTo(0, { immediate: true })
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
+  return null
+}
 
 export default function App() {
   useEffect(() => {
     // Phones and tablets keep native momentum scrolling (smoother than any JS scroll there)
     if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return
     const lenis = new Lenis({ duration: 1.2, smoothWheel: true, anchors: { offset: -90 } })
+    window.__lenis = lenis
     let id
     const raf = (t) => {
       lenis.raf(t)
@@ -18,28 +51,23 @@ export default function App() {
     return () => {
       cancelAnimationFrame(id)
       lenis.destroy()
+      window.__lenis = null
     }
   }, [])
 
   return (
-    <>
+    <BrowserRouter>
+      <ScrollManager />
       <a href="#main" className="skip-link">Skip to content</a>
       <Nav />
       <main id="main">
-        <Hero />
-        <Ticker />
-        <Services />
-        <PlexAi />
-        <GrowthEngine />
-        <Results />
-        <AdsWall />
-        <Sites />
-        <Industries />
-        <Testimonials />
-        <Steps />
-        <FinalCta />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
       </main>
       <Footer />
-    </>
+    </BrowserRouter>
   )
 }

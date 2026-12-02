@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { NAV } from '../data'
 import Logo from './Logo'
 import { Icon } from './Motion'
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -24,13 +26,13 @@ export default function Nav() {
   return (
     <header className={`nav-wrap ${scrolled ? 'is-scrolled' : ''}`}>
       <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
-        <a href="#top" className="nav-logo" aria-label="Ciftron home">
+        <Link to="/" className="nav-logo" aria-label="Ciftron home" onClick={close}>
           <Logo light />
-        </a>
+        </Link>
         <ul className="nav-links">
           {NAV.map((item) => (
             <li key={item.href}>
-              <a href={item.href}>{item.label}</a>
+              <Link to={item.href} aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</Link>
             </li>
           ))}
         </ul>
@@ -44,9 +46,9 @@ export default function Nav() {
         </button>
         <div id="mobile-menu" className="nav-mobile" hidden={!open}>
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} onClick={close}>
+            <Link key={item.href} to={item.href} onClick={close}>
               {item.label}
-            </a>
+            </Link>
           ))}
           <a href="#contact" className="btn btn-grad" onClick={close}>
             Book a call <Icon name="arrow" />
