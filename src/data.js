@@ -13,9 +13,14 @@ export const NAV = [
   { label: 'Marketing', href: '#marketing' },
   { label: 'AI', href: '#ai' },
   { label: 'Design', href: '#design' },
+  { label: 'PlexAi', href: '#plexai' },
   { label: 'Results', href: '#results' },
   { label: 'Work', href: '#work' },
 ]
+
+export const CALENDAR_EMBED =
+  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0YoN428WO4LRYqHflIZk8VIio8oHKtRiHlmnOT1ixW_xdeEUcJM4P6Ot3HIdnO37OQA2wNS3CR?gv=true'
+export const PLEXAI_URL = 'https://plexai.ca'
 
 const n = (p) => ['01', '02', '03', '04', '05', '06', '07', '08'].map((x) => `${I}/${p}-${x}.webp`)
 export const ADS = { fmm: n('ad'), batisseur: n('ai'), elev8: n('elev8'), lending: n('pl') }
@@ -31,9 +36,9 @@ export const HERO_COLUMNS = [
 
 export const HERO_STATS = [
   { figure: 'CAD 130K+', label: 'Client revenue' },
-  { figure: '11.08×', label: 'Best return on ad spend' },
-  { figure: '1,500+', label: 'Event tickets sold' },
-  { figure: '5,000+', label: 'Leads generated' },
+  { figure: '11.08×', label: 'Return on ad spend' },
+  { figure: '3', label: 'Events marketed' },
+  { figure: '1', label: 'AI product, PlexAi' },
 ]
 
 export const TICKER = [
@@ -50,27 +55,27 @@ export const DISCIPLINES = [
     id: 'marketing',
     label: 'Core · 01',
     name: 'Marketing',
-    sub: 'Meta + Google · funnels · follow-up',
-    text: 'Ads that reach the right buyers, plus the funnel and follow-up that turn them into booked calls, tickets and sales.',
-    services: ['Meta and Google ads', 'Webinar and event funnels', 'Email and SMS follow-up in GoHighLevel'],
+    sub: 'Meta · Google · websites · automation',
+    text: 'Ads that reach the right buyers, websites that turn them into leads, and automated follow-up that turns leads into sales.',
+    services: ['Meta ads', 'Google ads', 'Websites and landing pages', 'Marketing automation'],
     icon: 'chart',
   },
   {
     id: 'ai',
     label: 'Core · 02',
     name: 'AI',
-    sub: 'AI video · automation · AI products',
-    text: 'Video that ships in days, CRMs that follow up on their own, and AI products your customers pay for, like PlexAi.',
-    services: ['AI video production', 'CRM and workflow automation', 'AI agents and custom AI apps'],
+    sub: 'AI products · AI automations',
+    text: 'We build AI products people pay for, like our own PlexAi, and AI automations that answer, qualify and follow up for you.',
+    services: ['AI products and SaaS, like PlexAi', 'AI automations and agents', 'AI chat and lead qualification'],
     icon: 'spark',
   },
   {
     id: 'design',
     label: 'Core · 03',
     name: 'Design',
-    sub: 'Brand · websites · landing pages',
-    text: 'Brand identity, websites and sales pages designed around one job: getting the right person to take the next step.',
-    services: ['Brand identity', 'Websites and landing pages', 'Ad creative and social content'],
+    sub: 'Brand · creatives · AI story videos',
+    text: 'Brand identity, ad creatives and AI storytelling videos in English and Québec French, made to stop the scroll.',
+    services: ['Brand identity', 'Ad creatives and social content', 'AI storytelling videos'],
     icon: 'pen',
   },
 ]
@@ -79,37 +84,83 @@ export const INCLUDED = [
   { title: 'Weekly reporting', text: 'Spend, leads, cost per lead and sales, every week.' },
   { title: 'One team', text: 'Strategy, ads, design, automation and AI under one roof.' },
   { title: 'Bilingual creative', text: 'English and Québec French ads, pages and emails.' },
-  { title: 'GoHighLevel setup', text: 'Pipelines, automations and calendars built for you.' },
+  { title: 'CRM setup', text: 'Pipelines, reminders and calendars built for you.' },
 ]
 
-// One real funnel: Bâtisseur conference, Oct 2026
-export const FUNNEL = [
-  { step: 'Leads', figure: '507', note: 'at CAD 27.49 each' },
-  { step: 'Attendees', figure: '175', note: '34.5% of leads showed up' },
-  { step: 'Sales', figure: '12', note: 'closed at the event' },
-  { step: 'Revenue', figure: 'CAD 66K', note: '4.73× return on ad spend', hot: true },
-]
+const L = (x) => `${I}/logo-${x}.webp`
 
-export const CASES = [
+// Results, in the style of work.ciftron.com
+export const FEATURED_RESULTS = [
   {
-    big: true,
-    from: 'CAD 13.9K',
-    to: 'CAD 66K',
-    text: 'Ad spend turned into revenue for one real estate conference: 507 leads, 175 attendees, 12 sales.',
-    client: 'Bâtisseur Immo',
-    place: 'Real estate education · Montréal',
-    img: ADS.batisseur[5],
+    logo: L('batisseur'),
+    cat: 'events',
+    meta: 'Client case study · Bâtisseur conference · Oct 4, 2026',
+    title: 'From event leads to CAD 66,000 in revenue',
+    big: [
+      { figure: 'CAD 66,000', label: 'Client-reported revenue' },
+      { figure: '4.73×', label: 'Return on ad spend', accent: true },
+    ],
+    stats: [
+      ['507', 'Leads'], ['CAD 27.49', 'Cost per lead'], ['175', 'Event attendees'],
+      ['34.52%', 'Lead-to-attendee rate'], ['12', 'Closed sales'], ['CAD 13,939', 'Ad spend'],
+    ],
+    note: 'Client-supplied results. Show-up rate assumes all 175 attendees came from the 507 leads. ROAS = revenue ÷ ad spend; it does not represent net profit.',
   },
-  { figure: '11.08×', text: 'Return on ad spend. CAD 5,778 in ads brought CAD 64,000 from 8 private lending deals.', client: 'Xperto Équipe Héritage', place: 'Private lending · Québec', img: ADS.lending[3] },
-  { figure: '1,500+', text: 'Tickets sold from 4,000+ leads, at a reported 4.7× return.', client: 'Serujan K.', place: 'ELEV8 Event 2025', img: ADS.elev8[4] },
-  { figure: '~1,000', text: 'Webinar registrations at CAD 15 each, with 80 to 100 front-end buyers.', client: 'Lucas Jensen', place: 'Forward Media Marketing', img: ADS.fmm[0] },
-  { figure: '<$20', text: 'Cost per lead across 700+ leads for a mini-conference.', client: 'Bâtisseur Immo', place: 'Feb 2026 campaign', img: ADS.batisseur[2] },
+  {
+    logo: L('xperto'),
+    cat: 'finance',
+    meta: 'Track record · Creative lending · Meta advertising',
+    title: 'Turning lending leads into closed deals',
+    big: [
+      { figure: 'CAD 64,000', label: 'Client-reported revenue from 8 deals' },
+      { figure: '11.08×', label: 'Return on ad spend', accent: true },
+    ],
+    stats: [
+      ['309', 'Leads'], ['CAD 18.70', 'Cost per lead'], ['8', 'Closed deals'],
+      ['2.59%', 'Lead-to-close rate'], ['CAD 722.25', 'Ad spend per close'], ['CAD 5,778', 'Ad spend'],
+    ],
+    note: 'Based on supplied campaign data and client-reported revenue; assumes all 8 deals came from the same 309-lead cohort. ROAS does not represent net profit.',
+  },
 ]
+
+export const MORE_RESULTS = [
+  { logo: L('elev8'), cat: 'events', meta: 'ELEV8 Event 2025 · Partner since Dec 2024', title: 'Turning event interest into ticket sales', stats: [['4,000+', 'Leads'], ['1,500+', 'Tickets sold'], ['4.7×', 'Reported ROAS']], foot: 'Landing pages · Marketing automation · Meta ads' },
+  { logo: L('forward-media'), cat: 'events', meta: 'Webinar funnel · Partner since Apr 2026', title: 'A webinar that sells a $497 offer', stats: [['~1,000', 'Registrations'], ['CAD 15', 'Cost per sign-up'], ['80–100', 'Front-end buyers']], foot: 'CAD 15K+ ad spend · Funnel build · Automation' },
+  { logo: L('batisseur'), cat: 'events', meta: 'Bâtisseur mini-conference · Feb 2026', title: 'Filling seats for a Québec conference', stats: [['700+', 'Leads'], ['<$20', 'Cost per lead'], ['150K+', 'Impressions']], foot: '$14.3K+ ad spend managed · Meta lead generation' },
+  { logo: L('batisseur'), cat: 'events', meta: 'Bâtisseur conference · Jun 9 – Jul 8, 2026', title: 'Building interest with Meta lead forms', stats: [['225', 'Leads'], ['$19.29', 'Cost per lead'], ['161,389', 'Impressions']], foot: '$4,341 ad spend · 56,808 people reached' },
+  { logo: L('batisseur'), cat: 'finance', meta: 'Bâtisseur · Investment calculator campaign', title: 'Turning a calculator into a lead engine', stats: [['88', 'Leads'], ['$23.67', 'Cost per lead'], ['5.68%', 'Lead-to-appointment']], foot: '$2,083 ad spend · 58,791 impressions · 5 appointments' },
+]
+
+export const RESULT_FILTERS = [
+  { id: 'all', label: 'All campaigns' },
+  { id: 'events', label: 'Events & webinars' },
+  { id: 'finance', label: 'Real estate & finance' },
+]
+
+// AI videos hosted on Google Drive (thumbnail shown, player loads on click)
+export const AI_VIDEOS = [
+  { id: '14N4cuiw0yfi6XbcH3QUtk40yk_rKDfzs', tag: 'Private lending', title: 'AI video ad' },
+  { id: '1PGl35v4JzoYZ6V7eGnTfUYF-VL2UYVXw', tag: 'Private lending', title: 'Video ad' },
+  { id: '1xaoWRei2V3mu-BAhxaD9QchF6hFMbOKR', tag: 'B-lending', title: 'AI reel' },
+  { id: '1e-wYaFT3723QmTSAz3bg9D3_GGgenQJn', tag: 'B-lending', title: 'AI reel 2' },
+  { id: '1Ngyt-lJ1Y_CeDX4YecAOkKxX9fOV343n', tag: 'Bâtisseur', title: 'AI story video' },
+]
+
+export const PLEXAI = {
+  shot: `${I}/plexai-smart-search.webp`,
+  tags: ['Product design', 'Web app development', 'AI features', 'Marketing site'],
+  features: [
+    { kicker: 'Smart search', title: 'Describe a property, find it', text: 'Search Québec listings in plain language instead of filters.', img: `${I}/plexai-search-results.webp` },
+    { kicker: 'Deep analysis', title: 'Underwrite a deal without the spreadsheet', text: 'Financing, revenue, expenses, valuation and projections in one view, with cash flow always visible.', img: `${I}/plexai-deep-analysis.webp` },
+    { kicker: 'Investment strategy', title: 'BRRRR, step by step', text: 'Buy, rehab, rent, refinance and repeat, with capital recovery made explicit.', img: `${I}/plexai-brrrr.webp` },
+    { kicker: 'AI verdict', title: 'A verdict next to the numbers', text: 'What’s working, what to watch and the next move, in plain language.', img: `${I}/plexai-ai-verdict.webp` },
+  ],
+}
 
 export const SITES = [
   { title: 'PlexAi', kind: 'AI SaaS product and marketing site', src: `${I}/plexai-landing.webp`, badge: 'AI build' },
   { title: 'Serujan.com', kind: 'Personal brand website', src: `${I}/serujan-site.webp`, badge: 'Website' },
-  { title: 'Forward Media Marketing', kind: 'Webinar funnel in GoHighLevel', src: `${I}/fmm-funnel-2.webp`, badge: 'Funnel' },
+  { title: 'Forward Media Marketing', kind: 'Webinar funnel and checkout', src: `${I}/fmm-funnel-2.webp`, badge: 'Funnel' },
   { title: 'Xperto', kind: 'Video sales page for Québec mortgages', src: `${I}/site-xperto-dettes.webp`, badge: 'Sales page' },
 ]
 

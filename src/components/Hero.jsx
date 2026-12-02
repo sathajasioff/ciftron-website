@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { HERO_COLUMNS, HERO_STATS, TICKER, BOOKING_URL } from '../data'
+import { HERO_COLUMNS, HERO_STATS, TICKER } from '../data'
 import { SplitHeading, Icon } from './Motion'
 
 const ease = [0.16, 1, 0.3, 1]
@@ -30,29 +30,27 @@ export function Hero() {
       <div className="container hero-inner">
         <motion.p className="hero-badge" {...fade(0)}>
           <span className="stars" aria-hidden="true">★★★★★</span>
-          <span><strong>CAD 130K+</strong> client revenue</span>
-          <span className="sep" aria-hidden="true" />
-          <span><strong>11.08×</strong> best ROAS</span>
+          <span>Marketing · AI · Design studio</span>
         </motion.p>
 
         <SplitHeading
           as="h1"
           immediate
           className="hero-title"
-          parts={[{ text: 'Marketing, AI & Design', accent: true, br: true }, 'that fills your calendar.']}
+          parts={[{ text: 'Grow Your Business with', br: true }, { text: 'Marketing, AI & Design', accent: true }]}
         />
 
         <motion.p className="hero-sub" {...fade(0.55)}>
-          Ads, funnels, automation and creative built to bring in leads and close sales, with every
-          dollar tracked from first click to signed deal.
+          We bring marketing, AI automation, and design together to help your business attract
+          customers, convert leads, and grow.
         </motion.p>
 
         <motion.div className="hero-actions" {...fade(0.7)}>
-          <a className="btn btn-grad btn-lg" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-grad btn-lg" href="#contact">
             Book my free strategy call <Icon name="arrow" />
           </a>
           <a className="btn btn-outline btn-lg" href="#results">
-            See client results
+            See our results
           </a>
         </motion.div>
 

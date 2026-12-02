@@ -1,50 +1,55 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
+import { useRef, useState } from 'react'
+import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'motion/react'
 import {
-  DISCIPLINES, INCLUDED, FUNNEL, CASES, ADS, SITES, LANDING_PAGES, CLIENT_LOGOS,
-  TESTIMONIALS, STEPS, CALL_GETS, BOOKING_URL, EMAIL, PHONE, PHONE_HREF, NAV,
+  DISCIPLINES, INCLUDED, FEATURED_RESULTS, MORE_RESULTS, RESULT_FILTERS, ADS, AI_VIDEOS, SITES,
+  LANDING_PAGES, CLIENT_LOGOS, TESTIMONIALS, STEPS, CALL_GETS, PLEXAI, PLEXAI_URL,
+  BOOKING_URL, CALENDAR_EMBED, EMAIL, PHONE, PHONE_HREF, NAV,
 } from '../data'
 import { SplitHeading, Reveal, Eyebrow, Icon } from './Motion'
 import Logo from './Logo'
 
 const YEAR = new Date().getFullYear()
 
-function BookCard({ compact = false }) {
+/* ---------- Live Google Calendar booking ---------- */
+function Calendar({ height = 620 }) {
+  const [loaded, setLoaded] = useState(false)
   return (
-    <div className={`book-card ${compact ? 'is-compact' : ''}`}>
+    <div className="book-card">
       <div className="book-head">
         <Logo />
         <div>
           <p className="book-title">Book your free strategy call</p>
-          <p className="book-meta"><span className="live-dot" aria-hidden="true" /> Live calendar · 30 min · free</p>
+          <p className="book-meta"><span className="live-dot" aria-hidden="true" /> Live calendar · 60 min · free · Google Meet</p>
         </div>
       </div>
-      <ul className="book-list">
-        {CALL_GETS.map((g) => (
-          <li key={g.title}>
-            <span className="tick"><Icon name="check" /></span>
-            <span><strong>{g.title}.</strong> {g.text}</span>
-          </li>
-        ))}
-      </ul>
-      <a className="btn btn-grad btn-block" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-        Pick a time <Icon name="arrow" />
-      </a>
-      <p className="book-foot">Or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      <div className="cal-frame" style={{ height }}>
+        {!loaded && <p className="cal-loading">Loading live calendar…</p>}
+        <iframe
+          src={CALENDAR_EMBED}
+          title="Book a call with Ciftron"
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          onLoad={() => setLoaded(true)}
+        />
+      </div>
+      <p className="book-foot">
+        Calendar not loading? <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Open it in a new tab</a>
+      </p>
     </div>
   )
 }
 
+/* ---------- Services ---------- */
 export function Services() {
   return (
-    <section className="services" aria-labelledby="services-title">
+    <section className="services" aria-label="What we do">
       <div className="container services-grid">
         <div className="services-main">
           <Eyebrow>What we do</Eyebrow>
           <SplitHeading parts={['Everything you need to grow.', { text: 'One partner.', accent: true }]} className="h2" />
           <Reveal as="p" className="lead">
-            Three things we do every day for clients in Canada, the US and Sri Lanka, plus the
-            reporting and setup that make them work together.
+            Marketing, AI and design from one team, so your ads, your systems and your brand are
+            built to work together.
           </Reveal>
 
           <div className="core-list">
@@ -63,6 +68,9 @@ export function Services() {
                   {d.services.map((s) => (
                     <li key={s}><span className="tick"><Icon name="check" /></span>{s}</li>
                   ))}
+                  {d.id === 'ai' && (
+                    <li><a className="core-link" href="#plexai">See PlexAi, our AI product <Icon name="arrow" /></a></li>
+                  )}
                 </ul>
               </Reveal>
             ))}
@@ -81,84 +89,173 @@ export function Services() {
           </Reveal>
         </div>
         <aside className="services-aside">
-          <BookCard />
+          <Calendar height={560} />
         </aside>
       </div>
     </section>
   )
 }
 
-export function Funnel() {
+/* ---------- PlexAi ---------- */
+export function PlexAi() {
+  const ref = useRef(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
+  const rotate = useTransform(scrollYProgress, [0, 1], [14, 0])
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1])
   return (
-    <section className="funnel light" id="results" aria-labelledby="funnel-title">
+    <section className="plexai" id="plexai" aria-label="PlexAi, our AI product">
+      <div className="plexai-glow" aria-hidden="true" />
       <div className="container">
-        <Eyebrow>One campaign, start to finish</Eyebrow>
-        <SplitHeading
-          className="h2 funnel-title"
-          parts={['For one conference, our ads turned', { text: 'CAD 13.9K into CAD 66K.', accent: true }]}
-        />
-        <ol className="funnel-row">
-          {FUNNEL.map((f, i) => (
-            <Reveal as="li" key={f.step} delay={i * 0.1} className={`funnel-card ${f.hot ? 'is-hot' : ''}`}>
-              <span className="funnel-step">{f.step}</span>
-              <span className="funnel-figure">{f.figure}</span>
-              <span className="funnel-note">{f.note}</span>
-              {i < FUNNEL.length - 1 && <span className="funnel-arrow" aria-hidden="true"><Icon name="arrow" /></span>}
+        <div className="plexai-head">
+          <div>
+            <Eyebrow>Our AI product</Eyebrow>
+            <SplitHeading className="h2 plexai-title" parts={['PlexAi: Québec real estate,', { text: 'analysed by AI.', accent: true }]} />
+          </div>
+          <Reveal className="plexai-intro">
+            <p>
+              Our own bilingual SaaS for property investors. Search listings in plain language,
+              underwrite a deal in minutes and get an AI verdict next to the numbers. We designed,
+              built and market it ourselves, and we can build the same for you.
+            </p>
+            <ul className="plexai-tags">
+              {PLEXAI.tags.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+            <div className="plexai-actions">
+              <a className="btn btn-grad" href={PLEXAI_URL} target="_blank" rel="noopener noreferrer">
+                Visit plexai.ca <Icon name="arrow" />
+              </a>
+              <a className="btn btn-outline" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Build an AI product with us
+              </a>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="plexai-stage" ref={ref}>
+          <motion.figure className="plexai-shot" style={reduce ? undefined : { rotateX: rotate, scale }}>
+            <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>plexai.ca/properties</span></div>
+            <img src={PLEXAI.shot} alt="PlexAi smart search: describe a property in plain language and analyse it" loading="lazy" />
+          </motion.figure>
+        </div>
+
+        <div className="plexai-features">
+          {PLEXAI.features.map((f, i) => (
+            <Reveal as="article" key={f.title} delay={i * 0.06} className="pf">
+              <div className="pf-img"><img src={f.img} alt={`PlexAi ${f.kicker.toLowerCase()} screen`} loading="lazy" /></div>
+              <p className="pf-kicker">{f.kicker}</p>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
             </Reveal>
           ))}
-        </ol>
-        <Reveal className="want-in">
-          <div>
-            <p className="want-title">Want numbers like these?</p>
-            <p>Book a call and we can have your first campaign live within a few weeks.</p>
-          </div>
-          <a className="btn btn-grad" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-            Book my call <Icon name="arrow" />
-          </a>
-        </Reveal>
-        <p className="funnel-source">Bâtisseur Immo conference, Montréal, October 2026. CAD 13,939 in Meta ad spend.</p>
+        </div>
       </div>
     </section>
   )
 }
 
-export function Cases() {
+/* ---------- Results (work.ciftron.com style) ---------- */
+export function Results() {
+  const [filter, setFilter] = useState('all')
+  const show = (r) => filter === 'all' || r.cat === filter
   return (
-    <section className="cases" aria-labelledby="cases-title">
+    <section className="results" id="results" aria-label="Client results">
       <div className="container">
         <div className="section-head">
           <div>
-            <Eyebrow>Client results</Eyebrow>
-            <SplitHeading className="h2" parts={['Real clients.', { text: 'Real numbers.', accent: true }]} />
+            <Eyebrow>Marketing results</Eyebrow>
+            <SplitHeading className="h2" parts={['Campaigns measured in', { text: 'seats, sales and revenue.', accent: true }]} />
           </div>
           <Reveal as="p" className="section-aside">
-            Every figure here comes from a campaign we ran: ad spend, leads and sales as reported by
-            the client. No made-up case studies.
+            Meta advertising, funnels and automation for events, education and financial services
+            brands. Figures are campaign data and client-reported outcomes.
           </Reveal>
         </div>
-        <div className="cases-grid">
-          {CASES.map((c, i) => (
-            <Reveal key={i} delay={i * 0.06} className={`case ${c.big ? 'case-big' : ''}`}>
-              <img src={c.img} alt="" loading="lazy" />
-              <span className="case-tag">Client story</span>
-              <div className="case-body">
-                {c.big ? (
-                  <p className="case-figure">
-                    <span className="case-from">{c.from}</span>
-                    <span className="case-arrow" aria-label="to"><Icon name="arrow" /></span>
-                    <span>{c.to}</span>
-                  </p>
-                ) : (
-                  <p className="case-figure">{c.figure}</p>
-                )}
-                <p className="case-text">{c.text}</p>
-                <p className="case-client"><strong>{c.client}</strong> {c.place}</p>
-              </div>
-            </Reveal>
+
+        <div className="filters" role="group" aria-label="Filter results">
+          {RESULT_FILTERS.map((f) => (
+            <button key={f.id} className={`filter ${filter === f.id ? 'is-active' : ''}`} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+              {f.label}
+            </button>
           ))}
         </div>
+
+        <motion.div layout className="results-list">
+          <AnimatePresence mode="popLayout">
+            {FEATURED_RESULTS.filter(show).map((r) => (
+              <motion.article layout key={r.title} className="r-feature" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.45 }}>
+                <header className="r-head">
+                  <span className="r-logo"><img src={r.logo} alt="" /></span>
+                  <div>
+                    <p className="r-meta">{r.meta}</p>
+                    <h3>{r.title}</h3>
+                  </div>
+                </header>
+                <div className="r-body">
+                  <div className="r-big">
+                    {r.big.map((b) => (
+                      <div key={b.label} className="r-tile r-tile-big">
+                        <strong className={b.accent ? 'grad-text' : ''}>{b.figure}</strong>
+                        <span>{b.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <ul className="r-stats">
+                    {r.stats.map(([v, l]) => (
+                      <li key={l} className="r-tile"><strong>{v}</strong><span>{l}</span></li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="r-note">{r.note}</p>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+          <div className="r-grid">
+            <AnimatePresence mode="popLayout">
+              {MORE_RESULTS.filter(show).map((r) => (
+                <motion.article layout key={r.title} className="r-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.45 }}>
+                  <span className="r-logo"><img src={r.logo} alt="" /></span>
+                  <p className="r-meta">{r.meta}</p>
+                  <h3>{r.title}</h3>
+                  <ul className="r-stats r-stats-3">
+                    {r.stats.map(([v, l]) => (
+                      <li key={l} className="r-tile"><strong>{v}</strong><span>{l}</span></li>
+                    ))}
+                  </ul>
+                  <p className="r-foot">{r.foot}</p>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </div>
+        </motion.div>
+
+        <Reveal className="want-in">
+          <div>
+            <p className="want-title">Want numbers like these?</p>
+            <p>Book a call and we can have your first campaign live within a few weeks.</p>
+          </div>
+          <a className="btn btn-grad" href="#contact">Book my call <Icon name="arrow" /></a>
+        </Reveal>
       </div>
     </section>
+  )
+}
+
+/* ---------- Ads, AI videos and brands ---------- */
+function VideoCard({ v }) {
+  const [playing, setPlaying] = useState(false)
+  return (
+    <div className={`vid ${playing ? 'is-playing' : ''}`}>
+      {playing ? (
+        <iframe src={`https://drive.google.com/file/d/${v.id}/preview`} title={`${v.tag}, ${v.title}`} allow="autoplay; fullscreen" allowFullScreen />
+      ) : (
+        <button onClick={() => setPlaying(true)} aria-label={`Play ${v.tag} ${v.title}`}>
+          <img src={`https://drive.google.com/thumbnail?id=${v.id}&sz=w600`} alt="" loading="lazy" referrerPolicy="no-referrer" />
+          <span className="vid-play"><Icon name="play" /></span>
+          <span className="vid-text"><em>{v.tag}</em><strong>{v.title}</strong></span>
+        </button>
+      )}
+    </div>
   )
 }
 
@@ -166,17 +263,28 @@ export function AdsWall() {
   const rowA = [...ADS.batisseur, ...ADS.fmm]
   const rowB = [...ADS.elev8, ...ADS.lending]
   return (
-    <section className="ads" aria-labelledby="ads-title">
+    <section className="ads" id="creative" aria-label="Ad creative and AI videos">
       <div className="container section-head">
         <div>
-          <Eyebrow>Ad creative</Eyebrow>
+          <Eyebrow>Ad creative · AI video</Eyebrow>
           <SplitHeading className="h2" parts={['The ads behind', { text: 'the results.', accent: true }]} />
         </div>
         <Reveal as="p" className="section-aside">
-          English and Québec French creative we wrote, designed and ran for real estate, lending,
-          events and education brands. Hover to pause.
+          English and Québec French creative and AI storytelling videos we wrote, designed and ran
+          for real estate, lending, events and education brands. Hover to see them in colour.
         </Reveal>
       </div>
+
+      <div className="container">
+        <div className="vid-head">
+          <p className="vid-label">AI storytelling videos</p>
+          <p className="vid-hint">Tap a video to play</p>
+        </div>
+        <div className="vid-row">
+          {AI_VIDEOS.map((v) => <VideoCard key={v.id} v={v} />)}
+        </div>
+      </div>
+
       {[rowA, rowB].map((row, r) => (
         <div className="ads-row" key={r}>
           <div className={`ads-track ${r ? 'is-reverse' : ''}`}>
@@ -186,17 +294,27 @@ export function AdsWall() {
           </div>
         </div>
       ))}
+
+      <div className="container brands">
+        <p className="brands-label">Brands we’ve worked with</p>
+        <ul className="brands-grid">
+          {CLIENT_LOGOS.map((l) => (
+            <li key={l.src}><img src={l.src} alt={l.name} loading="lazy" /></li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }
 
+/* ---------- Websites ---------- */
 export function Sites() {
   const ref = useRef(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const x = useTransform(scrollYProgress, [0, 1], ['4%', '-38%'])
   return (
-    <section className="sites" id="work" aria-labelledby="sites-title">
+    <section className="sites" id="work" aria-label="Websites and funnels">
       <div className="container section-head">
         <div>
           <Eyebrow>Websites and funnels</Eyebrow>
@@ -227,9 +345,10 @@ export function Sites() {
   )
 }
 
+/* ---------- Testimonials ---------- */
 export function Testimonials() {
   return (
-    <section className="testimonials light" aria-labelledby="t-title">
+    <section className="testimonials light" aria-label="What clients say">
       <div className="container">
         <Eyebrow>In their words</Eyebrow>
         <SplitHeading className="h2" parts={['Founders who', { text: 'grew with us.', accent: true }]} />
@@ -245,13 +364,6 @@ export function Testimonials() {
             </Reveal>
           ))}
         </div>
-        <div className="logo-marquee" aria-label="Clients">
-          <div className="logo-track">
-            {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((l, i) => (
-              <img key={i} src={l.src} alt={i < CLIENT_LOGOS.length ? l.name : ''} loading="lazy" />
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   )
@@ -259,7 +371,7 @@ export function Testimonials() {
 
 export function Steps() {
   return (
-    <section className="steps-sec light" aria-labelledby="steps-title">
+    <section className="steps-sec light" aria-label="How it works">
       <div className="container">
         <Eyebrow>How it works</Eyebrow>
         <SplitHeading className="h2" parts={['Three steps to', { text: 'more sales.', accent: true }]} />
@@ -277,9 +389,10 @@ export function Steps() {
   )
 }
 
+/* ---------- Final CTA with calendar ---------- */
 export function FinalCta() {
   return (
-    <section className="final" id="contact" aria-labelledby="final-title">
+    <section className="final" id="contact" aria-label="Book a call">
       <div className="final-glow" aria-hidden="true" />
       <div className="container">
         <div className="final-head">
@@ -289,7 +402,7 @@ export function FinalCta() {
         </div>
         <div className="final-grid">
           <Reveal className="final-list">
-            <p className="final-pill">Free · 30 minutes · no pressure</p>
+            <p className="final-pill">Free · 60 minutes · no pressure</p>
             <h3>Here’s what you walk away with</h3>
             <ul>
               {CALL_GETS.map((g, i) => (
@@ -303,24 +416,25 @@ export function FinalCta() {
               Prefer to talk now? <a href={PHONE_HREF}>{PHONE}</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </p>
           </Reveal>
-          <Reveal delay={0.1}><BookCard compact /></Reveal>
+          <Reveal delay={0.1}><Calendar height={680} /></Reveal>
         </div>
       </div>
     </section>
   )
 }
 
+/* ---------- Footer ---------- */
 export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <a className="footer-big" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-          Let’s grow <Icon name="arrow" />
+        <a className="footer-big" href="#contact">
+          Let’s build <Icon name="arrow" />
         </a>
         <div className="footer-grid">
           <div className="footer-brand">
             <Logo light />
-            <p>Marketing, AI and design for growing businesses. Ads, funnels, automation and creative built to close sales. Based in Jaffna, Sri Lanka.</p>
+            <p>Marketing, AI and design for growing businesses. Ads, websites, automation, AI products and creative, from one team. Based in Jaffna, Sri Lanka.</p>
           </div>
           <div>
             <h4>Explore</h4>
@@ -328,9 +442,10 @@ export function Footer() {
           </div>
           <div>
             <h4>Get in touch</h4>
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a call</a>
+            <a href="#contact">Book a call</a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <a href={PHONE_HREF}>{PHONE}</a>
+            <a href={PLEXAI_URL} target="_blank" rel="noopener noreferrer">plexai.ca</a>
             <span>Jaffna, Sri Lanka</span>
           </div>
         </div>

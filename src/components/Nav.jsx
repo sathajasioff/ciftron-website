@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NAV, BOOKING_URL } from '../data'
+import { NAV } from '../data'
 import Logo from './Logo'
 import { Icon } from './Motion'
 
@@ -34,7 +34,7 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-grad btn-sm nav-cta">
+        <a href="#contact" className="btn btn-grad btn-sm nav-cta">
           Book a call <Icon name="arrow" />
         </a>
         <button className="nav-toggle" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
@@ -48,7 +48,7 @@ export default function Nav() {
               {item.label}
             </a>
           ))}
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-grad" onClick={close}>
+          <a href="#contact" className="btn btn-grad" onClick={close}>
             Book a call <Icon name="arrow" />
           </a>
         </div>
