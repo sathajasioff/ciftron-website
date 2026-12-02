@@ -6,7 +6,8 @@ import { Services, GrowthEngine, Industries, PlexAi, Results, AdsWall, Sites, Te
 
 export default function App() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Phones and tablets keep native momentum scrolling (smoother than any JS scroll there)
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return
     const lenis = new Lenis({ duration: 1.2, smoothWheel: true, anchors: { offset: -90 } })
     let id
     const raf = (t) => {

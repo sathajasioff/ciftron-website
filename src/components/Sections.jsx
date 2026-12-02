@@ -27,7 +27,7 @@ function Calendar({ height = 620 }) {
         <iframe
           src={CALENDAR_EMBED}
           title="Book a call with Ciftron"
-          loading="lazy"
+          loading="lazy" decoding="async"
           referrerPolicy="strict-origin-when-cross-origin"
           onLoad={() => setLoaded(true)}
         />
@@ -191,7 +191,7 @@ export function Industries() {
           {INDUSTRIES.map((x, i) => (
             <Reveal as="article" key={x.name} delay={i * 0.08} className="ind">
               <div className="ind-img">
-                <img src={x.img} alt="" loading="lazy" />
+                <img src={x.img} alt="" loading="lazy" decoding="async" />
                 <ul className="ind-tags">{x.tags.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
               <div className="ind-body">
@@ -246,14 +246,14 @@ export function PlexAi() {
         <Reveal className="plexai-stage" ref={ref}>
           <motion.figure className="plexai-shot" style={reduce ? undefined : { rotateX: rotate, scale }}>
             <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>plexai.ca/properties</span></div>
-            <img src={PLEXAI.shot} alt="PlexAi smart search: describe a property in plain language and analyse it" loading="lazy" />
+            <img src={PLEXAI.shot} alt="PlexAi smart search: describe a property in plain language and analyse it" loading="lazy" decoding="async" />
           </motion.figure>
         </Reveal>
 
         <div className="plexai-features">
           {PLEXAI.features.map((f, i) => (
             <Reveal as="article" key={f.title} delay={i * 0.06} className="pf">
-              <div className="pf-img"><img src={f.img} alt={`PlexAi ${f.kicker.toLowerCase()} screen`} loading="lazy" /></div>
+              <div className="pf-img"><img src={f.img} alt={`PlexAi ${f.kicker.toLowerCase()} screen`} loading="lazy" decoding="async" /></div>
               <p className="pf-kicker">{f.kicker}</p>
               <h3>{f.title}</h3>
               <p>{f.text}</p>
@@ -361,7 +361,7 @@ function VideoCard({ v }) {
         <iframe src={`https://drive.google.com/file/d/${v.id}/preview`} title={`${v.tag}, ${v.title}`} allow="autoplay; fullscreen" allowFullScreen />
       ) : (
         <button onClick={() => setPlaying(true)} aria-label={`Play ${v.tag} ${v.title}`}>
-          <img src={`https://drive.google.com/thumbnail?id=${v.id}&sz=w600`} alt="" loading="lazy" referrerPolicy="no-referrer" />
+          <img src={`https://drive.google.com/thumbnail?id=${v.id}&sz=w600`} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
           <span className="vid-play"><Icon name="play" /></span>
           <span className="vid-text"><em>{v.tag}</em><strong>{v.title}</strong></span>
         </button>
@@ -400,7 +400,7 @@ export function AdsWall() {
         <Reveal className="ads-row" key={r} delay={r * 0.1}>
           <div className={`ads-track ${r ? 'is-reverse' : ''}`}>
             {[...row, ...row].map((src, i) => (
-              <img key={i} src={src} alt={i < row.length ? 'Ad creative by Ciftron' : ''} loading="lazy" />
+              <img key={i} src={src} alt={i < row.length ? 'Ad creative by Ciftron' : ''} loading="lazy" decoding="async" />
             ))}
           </div>
         </Reveal>
@@ -410,7 +410,7 @@ export function AdsWall() {
         <p className="brands-label">Brands we’ve worked with</p>
         <ul className="brands-grid">
           {CLIENT_LOGOS.map((l, i) => (
-            <Reveal as="li" key={l.src} delay={i * 0.05}><img src={l.src} alt={l.name} loading="lazy" /></Reveal>
+            <Reveal as="li" key={l.src} delay={i * 0.05}><img src={l.src} alt={l.name} loading="lazy" decoding="async" /></Reveal>
           ))}
         </ul>
       </div>
@@ -438,7 +438,7 @@ export function Sites() {
           <Reveal as="figure" key={s.title} delay={i * 0.06} className="browser">
             <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>{s.title.toLowerCase().replace(/\s+/g, '')}</span></div>
             <div className="browser-view" tabIndex={0}>
-              <img src={s.src} alt={`${s.title}, ${s.kind}`} loading="lazy" />
+              <img src={s.src} alt={`${s.title}, ${s.kind}`} loading="lazy" decoding="async" />
             </div>
             <figcaption>
               <div><strong>{s.title}</strong><span>{s.kind}</span></div>
@@ -449,7 +449,7 @@ export function Sites() {
       </div>
       <Reveal className="lp-strip" ref={ref} aria-hidden="true">
         <motion.div className="lp-track" style={{ x: reduce ? 0 : x }}>
-          {LANDING_PAGES.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}
+          {LANDING_PAGES.map((src) => <img key={src} src={src} alt="" loading="lazy" decoding="async" />)}
         </motion.div>
       </Reveal>
     </section>
