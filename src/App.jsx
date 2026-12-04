@@ -8,6 +8,7 @@ import About from './pages/About'
 import Marketing from './pages/Marketing'
 import Ai from './pages/Ai'
 import Design from './pages/Design'
+import GrowthEngine from './pages/GrowthEngine'
 
 const TITLES = {
   '/': 'Ciftron | Marketing, AI and Design',
@@ -15,6 +16,7 @@ const TITLES = {
   '/marketing': 'Marketing | Meta & Google ads, websites, automation | Ciftron',
   '/ai': 'AI products and automations | Ciftron',
   '/design': 'Design | Brand, creatives and AI videos | Ciftron',
+  '/growth-engine': 'Ciftron Growth Engine | Your marketing system, built and coached',
 }
 
 // Scroll to the top on page change, or to the #section in the link
@@ -73,6 +75,7 @@ export default function App() {
           <Route path="/marketing" element={<Marketing />} />
           <Route path="/ai" element={<Ai />} />
           <Route path="/design" element={<Design />} />
+          <Route path="/growth-engine" element={<GrowthEngine />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

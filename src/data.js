@@ -13,7 +13,7 @@ export const NAV = [
   { label: 'Marketing', href: '/marketing' },
   { label: 'AI', href: '/ai' },
   { label: 'Design', href: '/design' },
-  { label: 'Growth Engine', href: '/#engine' },
+  { label: 'Growth Engine', href: '/growth-engine' },
   { label: 'Results', href: '/#results' },
   { label: 'About', href: '/about' },
 ]
