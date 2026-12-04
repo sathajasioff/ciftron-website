@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'motion/react'
 import {
   DISCIPLINES, INCLUDED, FEATURED_RESULTS, MORE_RESULTS, RESULT_FILTERS, ADS, AI_VIDEOS, SITES,
-  LANDING_PAGES, CLIENT_LOGOS, TESTIMONIALS, STEPS, CALL_GETS, PLEXAI, PLEXAI_URL,
+  CLIENT_LOGOS, TESTIMONIALS, STEPS, CALL_GETS, PLEXAI, PLEXAI_URL,
   BOOKING_URL, CALENDAR_EMBED, EMAIL, PHONE, PHONE_HREF, NAV, ENGINE, ENGINE_STATS, INDUSTRIES, SNAPSHOT,
 } from '../data'
 import { SplitHeading, Reveal, Eyebrow, Icon } from './Motion'
@@ -438,10 +438,6 @@ export function AdsWall({
 
 /* ---------- Websites ---------- */
 export function Sites() {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const x = useTransform(scrollYProgress, [0, 1], ['4%', '-38%'])
   return (
     <section className="sites" id="work" aria-label="Websites and funnels">
       <div className="container section-head">
@@ -449,7 +445,7 @@ export function Sites() {
           <Eyebrow>Websites and funnels</Eyebrow>
           <SplitHeading className="h2" parts={['Pages built to', { text: 'convert.', accent: true }]} />
         </div>
-        <Reveal as="p" className="section-aside">Hover any browser to scroll the full page.</Reveal>
+        <Reveal as="p" className="section-aside">Every page is built to turn visitors into booked calls.</Reveal>
       </div>
       <div className="container sites-grid">
         {SITES.map((s, i) => (
@@ -465,11 +461,6 @@ export function Sites() {
           </Reveal>
         ))}
       </div>
-      <Reveal className="lp-strip" ref={ref} aria-hidden="true">
-        <motion.div className="lp-track" style={{ x: reduce ? 0 : x }}>
-          {LANDING_PAGES.map((src) => <img key={src} src={src} alt="" loading="lazy" decoding="async" />)}
-        </motion.div>
-      </Reveal>
     </section>
   )
 }
