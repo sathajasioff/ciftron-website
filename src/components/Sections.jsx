@@ -468,42 +468,60 @@ export function Sites() {
 }
 
 /* ---------- Academy (coming soon) ---------- */
-const COURSE_ICONS = {
-  creative: <><rect x="4" y="4" width="11" height="14" rx="2" /><rect x="9" y="7" width="11" height="14" rx="2" /></>,
-  meta: <><path d="M4 20V14M9.5 20V10M15 20V12M20.5 20V5" /></>,
-  video: <><circle cx="12" cy="12" r="8.5" /><path d="M10.2 8.8v6.4l5.2-3.2z" fill="currentColor" stroke="none" /></>,
-  funnel: <><path d="M3.5 5h17l-6.5 8v6l-4 1.5V13z" /></>,
-}
-
 export function Academy() {
+  const [active, setActive] = useState(0)
   const waitlist = `mailto:${EMAIL}?subject=${encodeURIComponent('Ciftron Academy waitlist')}`
+  const current = COURSES[active]
   return (
     <section className="academy" aria-label="Ciftron Academy courses, coming soon">
       <div className="container">
         <Reveal className="ac-panel">
           <div className="ac-lead">
             <Eyebrow>Ciftron Academy</Eyebrow>
-            <SplitHeading className="h2" parts={['Learn the systems', { text: 'behind the results.', accent: true }]} />
+            <SplitHeading className="h2" parts={['Growth systems for', { text: 'the AI era.', accent: true }]} />
             <p className="ac-intro">
-              We are packaging the playbooks our team uses on client accounts into short, practical courses. {COURSES_BUNDLE.title} brings them together with templates and SOPs.
+              AI changed how ads are made, tested and scaled. We are turning the systems our team runs on client accounts into short, practical courses, from AI video to funnels that book calls.
             </p>
-            <div className="ac-status"><span className="ac-dot" aria-hidden="true" />Launching soon</div>
+            <div className="ac-status"><span className="ac-dot" aria-hidden="true" />{COURSES_BUNDLE.title}: launching soon</div>
             <a className="btn btn-grad btn-lg" href={waitlist}>Join the waitlist</a>
           </div>
-          <ul className="ac-list">
-            {COURSES.map((c) => (
-              <li key={c.title} className="ac-row">
-                <span className="ac-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{COURSE_ICONS[c.art]}</svg>
-                </span>
-                <div className="ac-copy">
-                  <h3>{c.title} {c.accent}</h3>
-                  <p>{c.sub}</p>
-                </div>
-                <em className="ac-soon">Soon</em>
-              </li>
-            ))}
-          </ul>
+          <div className="ac-side">
+            <div className="ac-cover">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.img
+                  key={current.img}
+                  src={current.img}
+                  alt={`${current.title} ${current.accent} course cover`}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  decoding="async"
+                />
+              </AnimatePresence>
+              <em className="ac-cover-badge">Coming soon</em>
+            </div>
+            <ul className="ac-list">
+              {COURSES.map((c, i) => (
+                <li key={c.title}>
+                  <button
+                    type="button"
+                    className={`ac-row ${i === active ? 'is-active' : ''}`}
+                    aria-pressed={i === active}
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    onClick={() => setActive(i)}
+                  >
+                    <img className="ac-thumb" src={c.img} alt="" loading="lazy" decoding="async" />
+                    <span className="ac-copy">
+                      <strong>{c.title} {c.accent}</strong>
+                      <span>{c.sub}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
       </div>
     </section>

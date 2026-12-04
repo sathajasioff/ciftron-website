@@ -167,10 +167,10 @@ export const COURSES_BUNDLE = {
 }
 
 export const COURSES = [
-  { title: 'Ad Creative', accent: 'Studio', sub: 'Hooks, angles and statics that sell', art: 'creative' },
-  { title: 'Meta Ads', accent: 'Playbook', sub: 'Launch, test and scale with less waste', art: 'meta' },
-  { title: 'AI Video', accent: 'Lab', sub: 'Produce ad videos without a film crew', art: 'video' },
-  { title: 'Funnel', accent: 'Blueprint', sub: 'Pages and follow-up that turn clicks into calls', art: 'funnel' },
+  { title: 'Ad Creative', accent: 'Studio', sub: 'Hooks, angles and statics that sell', art: 'creative', img: `${I}/course-creative.webp` },
+  { title: 'Meta Ads', accent: 'Playbook', sub: 'Launch, test and scale with less waste', art: 'meta', img: `${I}/course-meta.webp` },
+  { title: 'AI Video', accent: 'Lab', sub: 'Produce ad videos without a film crew', art: 'video', img: `${I}/course-video.webp` },
+  { title: 'Funnel', accent: 'Blueprint', sub: 'Pages and follow-up that turn clicks into calls', art: 'funnel', img: `${I}/course-funnel.webp` },
 ]
 
 export const LANDING_PAGES = ['lp-01', 'lp-02', 'lp-03', 'lp-04', 'lp-05', 'lp-06', 'lp-07', 'lp-08', 'lp-09', 'lp-10', 'lp-11'].map((x) => `${I}/${x}.webp`)
