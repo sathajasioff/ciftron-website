@@ -275,11 +275,14 @@ function Markets() {
 
 /* 11b. Behind the scenes */
 const BTS = [
+  { src: '/images/bts-speaker-feedback.webp', cap: 'Client feedback on an event speaker creative', col: 0 },
+  { src: '/images/bts-slack-approval.webp', cap: 'A funnel signed off by the client in Slack', col: 0 },
   { src: '/images/bts-team-call.webp', cap: 'Weekly call with the team and a client', col: 1 },
   { src: '/images/bts-creative-review.webp', cap: 'Reviewing an AI video ad concept with a client', col: 1 },
-  { src: '/images/bts-slack-feedback.webp', cap: 'Client feedback in a shared Slack channel', col: 0 },
+  { src: '/images/bts-event-review.webp', cap: 'Walking a client through event creatives and follow-up emails', col: 1 },
+  { src: '/images/bts-client-message.webp', cap: 'A client after their project wrapped', col: 0 },
+  { src: '/images/bts-slack-feedback.webp', cap: 'Client feedback in a shared Slack channel', col: 2 },
   { src: '/images/bts-calendar.webp', cap: 'A planned week: standups, client work and focus time', col: 2 },
-  { src: '/images/bts-slack-approval.webp', cap: 'A funnel signed off by the client in Slack', col: 2 },
   { src: '/images/bts-meta.webp', cap: 'Live Meta Ads Manager reporting', col: 2 },
 ]
 
@@ -299,7 +302,7 @@ function BehindScenes() {
             <Eyebrow>Behind the scenes</Eyebrow>
             <SplitHeading className="h2" parts={['This is how we work', { text: 'with clients, every week.', accent: true }]} />
           </div>
-          <Reveal as="p" className="section-aside">Real calls, channels and dashboards. Names, faces and private details are hidden to protect our clients and team.</Reveal>
+          <Reveal as="p" className="section-aside">Real calls, messages and dashboards. Names, team faces and private details are hidden.</Reveal>
         </div>
         <div className="ge-bts-grid">
           {[0, 1, 2].map((c) => (
