@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'motion/react'
 import {
   DISCIPLINES, INCLUDED, FEATURED_RESULTS, MORE_RESULTS, RESULT_FILTERS, ADS, AI_VIDEOS, SITES,
-  CLIENT_LOGOS, TESTIMONIALS, STEPS, CALL_GETS, PLEXAI, PLEXAI_URL,
+  COURSES, COURSES_BUNDLE, CLIENT_LOGOS, TESTIMONIALS, STEPS, CALL_GETS, PLEXAI, PLEXAI_URL,
   BOOKING_URL, CALENDAR_EMBED, EMAIL, PHONE, PHONE_HREF, NAV, ENGINE, ENGINE_STATS, INDUSTRIES, SNAPSHOT,
 } from '../data'
 import { SplitHeading, Reveal, Eyebrow, Icon } from './Motion'
@@ -460,6 +460,48 @@ export function Sites() {
             </figcaption>
           </Reveal>
         ))}
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Academy (coming soon) ---------- */
+export function Academy() {
+  const waitlist = `mailto:${EMAIL}?subject=${encodeURIComponent('Ciftron Academy waitlist')}`
+  return (
+    <section className="academy" aria-label="Ciftron Academy courses, coming soon">
+      <div className="container section-head">
+        <div>
+          <Eyebrow>Ciftron Academy</Eyebrow>
+          <SplitHeading className="h2" parts={['Learn the systems', { text: 'behind the results.', accent: true }]} />
+          <Reveal as="p" className="academy-intro">
+            We are packaging the playbooks our team uses on client accounts into short, practical courses. Join the waitlist and you will hear first when the doors open.
+          </Reveal>
+        </div>
+        <Reveal><a className="btn btn-outline academy-wait" href={waitlist}>Join the waitlist</a></Reveal>
+      </div>
+      <div className="container academy-grid">
+        <Reveal className="academy-bundle">
+          <span className="academy-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none" /></svg>
+          </span>
+          <div>
+            <h3>{COURSES_BUNDLE.title} <span>(Coming soon)</span></h3>
+            <p>{COURSES_BUNDLE.text}</p>
+          </div>
+        </Reveal>
+        <Reveal className="academy-tiles" delay={0.08}>
+          {COURSES.map((c) => (
+            <article key={c.title} className={`course course--${c.art}`}>
+              <div className="course-art" aria-hidden="true" />
+              <em className="course-badge">Coming soon</em>
+              <div className="course-text">
+                <h4>{c.title} <span>{c.accent}</span></h4>
+                <p>{c.sub}</p>
+              </div>
+            </article>
+          ))}
+        </Reveal>
       </div>
     </section>
   )

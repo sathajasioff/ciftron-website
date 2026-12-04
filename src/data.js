@@ -157,7 +157,20 @@ export const PLEXAI = {
 }
 
 export const SITES = [
+  { title: 'Serujan', kind: 'Personal brand site for a founder and podcast host', src: `${I}/serujan-site.webp`, badge: 'Personal brand' },
   { title: 'Xperto', kind: 'Video sales page for Québec mortgages', src: `${I}/site-xperto-dettes.webp`, badge: 'Sales page' },
+]
+
+export const COURSES_BUNDLE = {
+  title: 'The Ciftron Growth Kit',
+  text: 'Training, templates and SOPs from the systems we run for clients every day: ad creative, Meta ads, AI video and funnels that book calls.',
+}
+
+export const COURSES = [
+  { title: 'Ad Creative', accent: 'Studio', sub: 'Hooks, angles and statics that sell', art: 'creative' },
+  { title: 'Meta Ads', accent: 'Playbook', sub: 'Launch, test and scale with less waste', art: 'meta' },
+  { title: 'AI Video', accent: 'Lab', sub: 'Produce ad videos without a film crew', art: 'video' },
+  { title: 'Funnel', accent: 'Blueprint', sub: 'Pages and follow-up that turn clicks into calls', art: 'funnel' },
 ]
 
 export const LANDING_PAGES = ['lp-01', 'lp-02', 'lp-03', 'lp-04', 'lp-05', 'lp-06', 'lp-07', 'lp-08', 'lp-09', 'lp-10', 'lp-11'].map((x) => `${I}/${x}.webp`)

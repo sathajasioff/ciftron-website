@@ -273,6 +273,55 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .browser figcaption { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding-top: 16px; }
 .browser figcaption strong { display: block; font-size: 1.1rem; font-weight: 700; }
 .browser figcaption span { color: var(--mute); font-size: 14.5px; }
+
+/* ---------- Academy (coming soon) ---------- */
+.academy { padding: clamp(80px, 10vw, 130px) 0; }
+.academy-intro { margin-top: 18px; color: var(--mute2); max-width: 62ch; line-height: 1.65; }
+.academy-wait { align-self: end; }
+.academy-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; }
+.academy-bundle { display: flex; gap: 16px; padding: 26px 26px 28px; border: 1px solid rgba(46, 230, 201, 0.45); border-radius: 16px; background: linear-gradient(160deg, rgba(46, 230, 201, 0.07), rgba(255, 255, 255, 0.02)); }
+.academy-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: rgba(46, 230, 201, 0.12); color: var(--mint); }
+.academy-bundle h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.academy-bundle h3 span { color: var(--mint); font-weight: 600; }
+.academy-bundle p { margin-top: 10px; color: var(--mute2); line-height: 1.6; }
+.academy-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border-radius: 18px; background: var(--line); overflow: hidden; }
+.course { position: relative; min-height: 190px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--navy); }
+.course:first-child { border-top-left-radius: 16px; }
+.course:nth-child(2) { border-top-right-radius: 16px; }
+.course:nth-child(3) { border-bottom-left-radius: 16px; }
+.course:last-child { border-bottom-right-radius: 16px; }
+.course-art { position: absolute; inset: 0; transition: transform 0.8s var(--ease); }
+.course:hover .course-art { transform: scale(1.06); }
+.course::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 16, 21, 0.1) 20%, rgba(6, 16, 21, 0.92) 100%); }
+.course-text, .course-badge { position: relative; z-index: 1; }
+.course-badge { position: absolute; top: 12px; right: 12px; padding: 4px 9px; border-radius: 6px; background: rgba(6, 16, 21, 0.7); border: 1px solid rgba(46, 230, 201, 0.4); color: var(--mint); font: 500 10.5px/1 var(--mono); font-style: normal; letter-spacing: 0.04em; }
+.course h4 { font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+.course h4 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.course p { margin-top: 6px; color: var(--mute2); font-size: 13.5px; line-height: 1.45; }
+/* Creative: stacked ad cards */
+.course--creative .course-art { background: radial-gradient(circle at 75% 20%, rgba(46, 230, 201, 0.35), transparent 55%), var(--navy); }
+.course--creative .course-art::before, .course--creative .course-art::after { content: ''; position: absolute; width: 38%; aspect-ratio: 4 / 5; top: 16%; left: 50%; border-radius: 10px; border: 1px solid rgba(46, 230, 201, 0.5); background: linear-gradient(160deg, rgba(46, 230, 201, 0.25), rgba(15, 157, 143, 0.05)); }
+.course--creative .course-art::before { transform: translateX(-80%) rotate(-10deg); }
+.course--creative .course-art::after { transform: translateX(-20%) rotate(8deg); background: linear-gradient(160deg, rgba(92, 242, 216, 0.35), rgba(10, 122, 112, 0.1)); }
+/* Meta: rising bars */
+.course--meta .course-art { background: radial-gradient(circle at 20% 15%, rgba(15, 157, 143, 0.4), transparent 55%), var(--navy); }
+.course--meta .course-art::before { content: ''; position: absolute; left: 14%; right: 14%; top: 18%; height: 42%; background: linear-gradient(to top, var(--teal) 0 30%, transparent 30%) 0 100% / 16% 100% no-repeat, linear-gradient(to top, var(--teal) 0 48%, transparent 48%) 28% 100% / 16% 100% no-repeat, linear-gradient(to top, var(--mint) 0 70%, transparent 70%) 56% 100% / 16% 100% no-repeat, linear-gradient(to top, #5cf2d8 0 100%, transparent 100%) 84% 100% / 16% 100% no-repeat; opacity: 0.55; }
+/* Video: play ring */
+.course--video .course-art { background: radial-gradient(circle at 50% 38%, rgba(46, 230, 201, 0.3), transparent 50%), var(--navy); }
+.course--video .course-art::before { content: ''; position: absolute; left: 50%; top: 36%; width: 70px; height: 70px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(92, 242, 216, 0.7); box-shadow: 0 0 0 14px rgba(46, 230, 201, 0.08), 0 0 0 30px rgba(46, 230, 201, 0.04); }
+.course--video .course-art::after { content: ''; position: absolute; left: calc(50% + 4px); top: 36%; transform: translate(-50%, -50%); border-left: 20px solid var(--mint); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+/* Funnel: narrowing steps */
+.course--funnel .course-art { background: radial-gradient(circle at 80% 80%, rgba(10, 122, 112, 0.45), transparent 55%), var(--navy); }
+.course--funnel .course-art::before { content: ''; position: absolute; left: 50%; top: 14%; width: 62%; height: 46%; transform: translateX(-50%); clip-path: polygon(0 0, 100% 0, 64% 100%, 36% 100%); background: repeating-linear-gradient(180deg, rgba(46, 230, 201, 0.45) 0 22%, transparent 22% 26%); }
+@media (max-width: 900px) {
+  .academy-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .academy-tiles { grid-template-columns: 1fr; }
+  .course { border-radius: 0 !important; min-height: 170px; }
+  .course:first-child { border-radius: 16px 16px 0 0 !important; }
+  .course:last-child { border-radius: 0 0 16px 16px !important; }
+}
 .browser figcaption em {
   font-style: normal; padding: 5px 10px; border: 1px solid rgba(46, 230, 201, 0.5); border-radius: 6px;
   font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); white-space: nowrap;

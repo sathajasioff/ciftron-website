@@ -1,5 +1,5 @@
 import { Hero, Ticker } from '../components/Hero'
-import { Services, GrowthEngine, Industries, PlexAi, Results, AdsWall, Sites, Testimonials, Steps, FinalCta } from '../components/Sections'
+import { Services, GrowthEngine, Industries, PlexAi, Results, AdsWall, Sites, Academy, Testimonials, Steps, FinalCta } from '../components/Sections'
 
 export default function Home() {
   return (
@@ -12,6 +12,7 @@ export default function Home() {
       <Results />
       <AdsWall />
       <Sites />
+      <Academy />
       <Industries />
       <Testimonials />
       <Steps />
