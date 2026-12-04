@@ -24,7 +24,7 @@ export default function Marketing() {
         videos={false}
         eyebrow="Ad creative"
         title={['Campaigns that', { text: 'stop the scroll.', accent: true }]}
-        aside="Real ads we wrote, designed and ran in English and Québec French. Hover to see them in colour."
+        aside="Real ads we wrote, designed and ran in English and Québec French."
       />
       <OtherServices current="/marketing" />
       <Faq items={P.faq} title={['Marketing', { text: 'questions.', accent: true }]} />

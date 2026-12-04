@@ -57,9 +57,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .container { width: min(100% - 48px, var(--wrap)); margin-inline: auto; }
 
 /* ================= Type helpers ================= */
-.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.split-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.split-word { display: inline-block; will-change: transform; }
+.grad-text { padding-bottom: 0.14em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.split-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.06em 0.2em; margin: -0.04em -0.06em -0.2em; }
+.split-word { display: inline-block; will-change: transform; padding: 0 0.04em 0.16em; margin: 0 -0.04em -0.16em; }
 .h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 750; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px;
@@ -912,4 +912,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .other-grid { grid-template-columns: 1fr; }
   .other-card { padding: 24px 76px 24px 24px; }
   .page-stats { margin-top: 44px; }
+}
+
+/* ===== Mobile polish: comfortable tap targets and readable small labels ===== */
+@media (max-width: 760px) {
+  .footer-grid a { padding: 10px 0; }
+  .final-contact a, .book-foot a { display: inline-block; padding: 12px 0; }
+  .core-link { padding-block: 11px; }
+  .snap-link { padding-block: 12px; margin-top: 4px; }
+  .r-meta, .snap-meta, .pf-kicker, .engine-kicker, .book-meta, .final-pill, .vid-text em { font-size: 11.5px; }
+  .hero-badge { font-size: 11px; }
+}
+/* Touch screens can't hover: show ads and brand logos in full colour */
+@media (hover: none) {
+  .ads-track img { filter: none; }
+  .brands-grid img { filter: none; opacity: 1; }
 }

@@ -394,7 +394,7 @@ export function AdsWall({
   brands = true,
   eyebrow = 'Ad creative · AI video',
   title = ['The ads behind', { text: 'the results.', accent: true }],
-  aside = 'English and Québec French creative and AI storytelling videos we wrote, designed and ran for real estate, lending, events and education brands. Hover to see them in colour.',
+  aside = 'English and Québec French creative and AI storytelling videos we wrote, designed and ran for real estate, lending, events and education brands.',
 }) {
   const rowA = [...ADS.batisseur, ...ADS.fmm]
   const rowB = [...ADS.elev8, ...ADS.lending]

@@ -16,7 +16,7 @@ export default function Design() {
         brands={false}
         eyebrow="AI video · ad creative"
         title={['Stories and ads', { text: 'people stop for.', accent: true }]}
-        aside="AI storytelling videos and campaign creative in English and Québec French. Tap a video to play, hover an ad to see it in colour."
+        aside="AI storytelling videos and campaign creative in English and Québec French. Tap a video to play it."
       />
       <OtherServices current="/design" />
       <Faq items={P.faq} title={['Design', { text: 'questions.', accent: true }]} />

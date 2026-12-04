@@ -275,15 +275,15 @@ function Markets() {
 
 /* 11b. Behind the scenes */
 const BTS = [
-  { src: '/images/bts-speaker-feedback.webp', cap: 'Client feedback on an event speaker creative', col: 0 },
-  { src: '/images/bts-slack-approval.webp', cap: 'A funnel signed off by the client in Slack', col: 0 },
-  { src: '/images/bts-team-call.webp', cap: 'Weekly call with the team and a client', col: 1 },
-  { src: '/images/bts-creative-review.webp', cap: 'Reviewing an AI video ad concept with a client', col: 1 },
-  { src: '/images/bts-event-review.webp', cap: 'Walking a client through event creatives and follow-up emails', col: 1 },
-  { src: '/images/bts-client-message.webp', cap: 'A client after their project wrapped', col: 0 },
-  { src: '/images/bts-slack-feedback.webp', cap: 'Client feedback in a shared Slack channel', col: 2 },
-  { src: '/images/bts-calendar.webp', cap: 'A planned week: standups, client work and focus time', col: 2 },
-  { src: '/images/bts-meta.webp', cap: 'Live Meta Ads Manager reporting', col: 2 },
+  { src: '/images/bts-speaker-feedback.webp', w: 945, h: 1370, cap: 'Client feedback on an event speaker creative', col: 0 },
+  { src: '/images/bts-slack-approval.webp', w: 1170, h: 540, cap: 'A funnel signed off by the client in Slack', col: 0 },
+  { src: '/images/bts-team-call.webp', w: 1200, h: 650, cap: 'Weekly call with the team and a client', col: 1 },
+  { src: '/images/bts-creative-review.webp', w: 1055, h: 840, cap: 'Reviewing an AI video ad concept with a client', col: 1 },
+  { src: '/images/bts-event-review.webp', w: 1200, h: 443, cap: 'Walking a client through event creatives and follow-up emails', col: 1 },
+  { src: '/images/bts-client-message.webp', w: 820, h: 370, cap: 'A client after their project wrapped', col: 0 },
+  { src: '/images/bts-slack-feedback.webp', w: 1170, h: 1583, cap: 'Client feedback in a shared Slack channel', col: 2 },
+  { src: '/images/bts-calendar.webp', w: 1200, h: 700, cap: 'A planned week: standups, client work and focus time', col: 2 },
+  { src: '/images/bts-meta.webp', w: 1200, h: 435, cap: 'Live Meta Ads Manager reporting', col: 2 },
 ]
 
 function BehindScenes() {
@@ -310,7 +310,7 @@ function BehindScenes() {
               {BTS.map((b, i) => b.col !== c ? null : (
                 <Reveal as="figure" key={b.src} delay={c * 0.06} className="ge-shot">
                   <button type="button" onClick={() => setOpen(i)} aria-label={`Enlarge: ${b.cap}`}>
-                    <img src={b.src} alt={b.cap} loading="lazy" decoding="async" />
+                    <img src={b.src} alt={b.cap} width={b.w} height={b.h} loading="lazy" decoding="async" />
                   </button>
                   <figcaption>{b.cap}</figcaption>
                 </Reveal>

@@ -175,3 +175,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ge-sticky { transition: none; }
 }
+@media (max-width: 760px) {
+  .ge-textlink { display: inline-block; padding-block: 11px; }
+  .ge-join { gap: 6px; }
+}
