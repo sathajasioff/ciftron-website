@@ -1,6 +1,6 @@
 import { MARKETING_PAGE as P, ENGINE } from '../data'
 import { PageHero, ServiceCards, FlowSection, Faq, OtherServices } from '../components/PageParts'
-import { FlowRow, Results, AdsWall, Sites, FinalCta } from '../components/Sections'
+import { FlowRow, Results, AdsWall, FinalCta } from '../components/Sections'
 
 export default function Marketing() {
   return (
@@ -26,7 +26,6 @@ export default function Marketing() {
         title={['Campaigns that', { text: 'stop the scroll.', accent: true }]}
         aside="Real ads we wrote, designed and ran in English and Québec French. Hover to see them in colour."
       />
-      <Sites />
       <OtherServices current="/marketing" />
       <Faq items={P.faq} title={['Marketing', { text: 'questions.', accent: true }]} />
       <FinalCta />

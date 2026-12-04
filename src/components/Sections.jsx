@@ -466,41 +466,42 @@ export function Sites() {
 }
 
 /* ---------- Academy (coming soon) ---------- */
+const COURSE_ICONS = {
+  creative: <><rect x="4" y="4" width="11" height="14" rx="2" /><rect x="9" y="7" width="11" height="14" rx="2" /></>,
+  meta: <><path d="M4 20V14M9.5 20V10M15 20V12M20.5 20V5" /></>,
+  video: <><circle cx="12" cy="12" r="8.5" /><path d="M10.2 8.8v6.4l5.2-3.2z" fill="currentColor" stroke="none" /></>,
+  funnel: <><path d="M3.5 5h17l-6.5 8v6l-4 1.5V13z" /></>,
+}
+
 export function Academy() {
   const waitlist = `mailto:${EMAIL}?subject=${encodeURIComponent('Ciftron Academy waitlist')}`
   return (
     <section className="academy" aria-label="Ciftron Academy courses, coming soon">
-      <div className="container section-head">
-        <div>
-          <Eyebrow>Ciftron Academy</Eyebrow>
-          <SplitHeading className="h2" parts={['Learn the systems', { text: 'behind the results.', accent: true }]} />
-          <Reveal as="p" className="academy-intro">
-            We are packaging the playbooks our team uses on client accounts into short, practical courses. Join the waitlist and you will hear first when the doors open.
-          </Reveal>
-        </div>
-        <Reveal><a className="btn btn-outline academy-wait" href={waitlist}>Join the waitlist</a></Reveal>
-      </div>
-      <div className="container academy-grid">
-        <Reveal className="academy-bundle">
-          <span className="academy-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none" /></svg>
-          </span>
-          <div>
-            <h3>{COURSES_BUNDLE.title} <span>(Coming soon)</span></h3>
-            <p>{COURSES_BUNDLE.text}</p>
+      <div className="container">
+        <Reveal className="ac-panel">
+          <div className="ac-lead">
+            <Eyebrow>Ciftron Academy</Eyebrow>
+            <SplitHeading className="h2" parts={['Learn the systems', { text: 'behind the results.', accent: true }]} />
+            <p className="ac-intro">
+              We are packaging the playbooks our team uses on client accounts into short, practical courses. {COURSES_BUNDLE.title} brings them together with templates and SOPs.
+            </p>
+            <div className="ac-status"><span className="ac-dot" aria-hidden="true" />Launching soon</div>
+            <a className="btn btn-grad btn-lg" href={waitlist}>Join the waitlist</a>
           </div>
-        </Reveal>
-        <Reveal className="academy-tiles" delay={0.08}>
-          {COURSES.map((c) => (
-            <article key={c.title} className={`course course--${c.art}`}>
-              <div className="course-art" aria-hidden="true" />
-              <em className="course-badge">Coming soon</em>
-              <div className="course-text">
-                <h4>{c.title} <span>{c.accent}</span></h4>
-                <p>{c.sub}</p>
-              </div>
-            </article>
-          ))}
+          <ul className="ac-list">
+            {COURSES.map((c) => (
+              <li key={c.title} className="ac-row">
+                <span className="ac-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{COURSE_ICONS[c.art]}</svg>
+                </span>
+                <div className="ac-copy">
+                  <h3>{c.title} {c.accent}</h3>
+                  <p>{c.sub}</p>
+                </div>
+                <em className="ac-soon">Soon</em>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>

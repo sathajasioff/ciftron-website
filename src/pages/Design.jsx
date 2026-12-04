@@ -1,6 +1,6 @@
 import { DESIGN_PAGE as P } from '../data'
 import { PageHero, ServiceCards, Faq, OtherServices } from '../components/PageParts'
-import { AdsWall, Sites, FinalCta } from '../components/Sections'
+import { AdsWall, FinalCta } from '../components/Sections'
 
 export default function Design() {
   return (
@@ -18,7 +18,6 @@ export default function Design() {
         title={['Stories and ads', { text: 'people stop for.', accent: true }]}
         aside="AI storytelling videos and campaign creative in English and Québec French. Tap a video to play, hover an ad to see it in colour."
       />
-      <Sites />
       <OtherServices current="/design" />
       <Faq items={P.faq} title={['Design', { text: 'questions.', accent: true }]} />
       <FinalCta />

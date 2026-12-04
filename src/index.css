@@ -276,52 +276,32 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- Academy (coming soon) ---------- */
 .academy { padding: clamp(80px, 10vw, 130px) 0; }
-.academy-intro { margin-top: 18px; color: var(--mute2); max-width: 62ch; line-height: 1.65; }
-.academy-wait { align-self: end; }
-.academy-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; }
-.academy-bundle { display: flex; gap: 16px; padding: 26px 26px 28px; border: 1px solid rgba(46, 230, 201, 0.45); border-radius: 16px; background: linear-gradient(160deg, rgba(46, 230, 201, 0.07), rgba(255, 255, 255, 0.02)); }
-.academy-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: rgba(46, 230, 201, 0.12); color: var(--mint); }
-.academy-bundle h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
-.academy-bundle h3 span { color: var(--mint); font-weight: 600; }
-.academy-bundle p { margin-top: 10px; color: var(--mute2); line-height: 1.6; }
-.academy-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border-radius: 18px; background: var(--line); overflow: hidden; }
-.course { position: relative; min-height: 190px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--navy); }
-.course:first-child { border-top-left-radius: 16px; }
-.course:nth-child(2) { border-top-right-radius: 16px; }
-.course:nth-child(3) { border-bottom-left-radius: 16px; }
-.course:last-child { border-bottom-right-radius: 16px; }
-.course-art { position: absolute; inset: 0; transition: transform 0.8s var(--ease); }
-.course:hover .course-art { transform: scale(1.06); }
-.course::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 16, 21, 0.1) 20%, rgba(6, 16, 21, 0.92) 100%); }
-.course-text, .course-badge { position: relative; z-index: 1; }
-.course-badge { position: absolute; top: 12px; right: 12px; padding: 4px 9px; border-radius: 6px; background: rgba(6, 16, 21, 0.7); border: 1px solid rgba(46, 230, 201, 0.4); color: var(--mint); font: 500 10.5px/1 var(--mono); font-style: normal; letter-spacing: 0.04em; }
-.course h4 { font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
-.course h4 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.course p { margin-top: 6px; color: var(--mute2); font-size: 13.5px; line-height: 1.45; }
-/* Creative: stacked ad cards */
-.course--creative .course-art { background: radial-gradient(circle at 75% 20%, rgba(46, 230, 201, 0.35), transparent 55%), var(--navy); }
-.course--creative .course-art::before, .course--creative .course-art::after { content: ''; position: absolute; width: 38%; aspect-ratio: 4 / 5; top: 16%; left: 50%; border-radius: 10px; border: 1px solid rgba(46, 230, 201, 0.5); background: linear-gradient(160deg, rgba(46, 230, 201, 0.25), rgba(15, 157, 143, 0.05)); }
-.course--creative .course-art::before { transform: translateX(-80%) rotate(-10deg); }
-.course--creative .course-art::after { transform: translateX(-20%) rotate(8deg); background: linear-gradient(160deg, rgba(92, 242, 216, 0.35), rgba(10, 122, 112, 0.1)); }
-/* Meta: rising bars */
-.course--meta .course-art { background: radial-gradient(circle at 20% 15%, rgba(15, 157, 143, 0.4), transparent 55%), var(--navy); }
-.course--meta .course-art::before { content: ''; position: absolute; left: 14%; right: 14%; top: 18%; height: 42%; background: linear-gradient(to top, var(--teal) 0 30%, transparent 30%) 0 100% / 16% 100% no-repeat, linear-gradient(to top, var(--teal) 0 48%, transparent 48%) 28% 100% / 16% 100% no-repeat, linear-gradient(to top, var(--mint) 0 70%, transparent 70%) 56% 100% / 16% 100% no-repeat, linear-gradient(to top, #5cf2d8 0 100%, transparent 100%) 84% 100% / 16% 100% no-repeat; opacity: 0.55; }
-/* Video: play ring */
-.course--video .course-art { background: radial-gradient(circle at 50% 38%, rgba(46, 230, 201, 0.3), transparent 50%), var(--navy); }
-.course--video .course-art::before { content: ''; position: absolute; left: 50%; top: 36%; width: 70px; height: 70px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(92, 242, 216, 0.7); box-shadow: 0 0 0 14px rgba(46, 230, 201, 0.08), 0 0 0 30px rgba(46, 230, 201, 0.04); }
-.course--video .course-art::after { content: ''; position: absolute; left: calc(50% + 4px); top: 36%; transform: translate(-50%, -50%); border-left: 20px solid var(--mint); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
-/* Funnel: narrowing steps */
-.course--funnel .course-art { background: radial-gradient(circle at 80% 80%, rgba(10, 122, 112, 0.45), transparent 55%), var(--navy); }
-.course--funnel .course-art::before { content: ''; position: absolute; left: 50%; top: 14%; width: 62%; height: 46%; transform: translateX(-50%); clip-path: polygon(0 0, 100% 0, 64% 100%, 36% 100%); background: repeating-linear-gradient(180deg, rgba(46, 230, 201, 0.45) 0 22%, transparent 22% 26%); }
+.ac-panel { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; overflow: hidden; background: radial-gradient(120% 90% at 0% 0%, rgba(46, 230, 201, 0.16), transparent 55%), var(--card); border: 1px solid var(--line); }
+.ac-panel::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(100deg, #000 0%, transparent 55%); }
+.ac-lead { position: relative; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; align-items: flex-start; }
+.ac-intro { margin-top: 18px; color: var(--mute2); max-width: 46ch; line-height: 1.65; }
+.ac-status { display: inline-flex; align-items: center; gap: 10px; margin: 28px 0 18px; font-size: 14px; color: var(--mint); font-weight: 600; }
+.ac-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(46, 230, 201, 0.6); animation: ac-pulse 2.2s infinite; }
+@keyframes ac-pulse { 0% { box-shadow: 0 0 0 0 rgba(46, 230, 201, 0.55); } 70% { box-shadow: 0 0 0 10px rgba(46, 230, 201, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 230, 201, 0); } }
+.ac-list { position: relative; list-style: none; margin: 0; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center; background: rgba(6, 16, 21, 0.55); border-left: 1px solid var(--line); }
+.ac-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 22px 16px; border-radius: 16px; transition: background 0.35s var(--ease); }
+.ac-row + .ac-row { border-top: 1px solid var(--line); }
+.ac-row:hover { background: rgba(46, 230, 201, 0.06); }
+.ac-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: var(--mint); background: rgba(46, 230, 201, 0.1); border: 1px solid rgba(46, 230, 201, 0.25); transition: transform 0.35s var(--ease); }
+.ac-row:hover .ac-ico { transform: rotate(-6deg) scale(1.05); }
+.ac-copy h3 { font-size: 1.08rem; font-weight: 700; }
+.ac-copy p { margin-top: 4px; color: var(--mute); font-size: 14.5px; line-height: 1.45; }
+.ac-soon { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--mute2); padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--line2); }
 @media (max-width: 900px) {
-  .academy-grid { grid-template-columns: 1fr; }
+  .ac-panel { grid-template-columns: 1fr; }
+  .ac-list { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 520px) {
-  .academy-tiles { grid-template-columns: 1fr; }
-  .course { border-radius: 0 !important; min-height: 170px; }
-  .course:first-child { border-radius: 16px 16px 0 0 !important; }
-  .course:last-child { border-radius: 0 0 16px 16px !important; }
+  .ac-row { grid-template-columns: auto 1fr; padding: 18px 6px; }
+  .ac-soon { grid-column: 2; justify-self: start; }
 }
+@media (prefers-reduced-motion: reduce) { .ac-dot { animation: none; } }
+
 .browser figcaption em {
   font-style: normal; padding: 5px 10px; border: 1px solid rgba(46, 230, 201, 0.5); border-radius: 6px;
   font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); white-space: nowrap;
