@@ -277,11 +277,14 @@ function Markets() {
 const BTS = [
   { src: '/images/bts-speaker-feedback.webp', w: 945, h: 1370, cap: 'Client feedback on an event speaker creative', col: 0 },
   { src: '/images/bts-slack-approval.webp', w: 1170, h: 540, cap: 'A funnel signed off by the client in Slack', col: 0 },
+  { src: '/images/bts-slide-deck.webp', w: 1200, h: 676, cap: 'Building a client\'s webinar slide deck', col: 0 },
+  { src: '/images/bts-client-message.webp', w: 820, h: 370, cap: 'A client after their project wrapped', col: 0 },
   { src: '/images/bts-team-call.webp', w: 1200, h: 650, cap: 'Weekly call with the team and a client', col: 1 },
   { src: '/images/bts-creative-review.webp', w: 1055, h: 840, cap: 'Reviewing an AI video ad concept with a client', col: 1 },
+  { src: '/images/bts-onboarding-call.webp', w: 1200, h: 1010, cap: 'Live onboarding call: setting up a client\'s channels', col: 1 },
   { src: '/images/bts-event-review.webp', w: 1200, h: 443, cap: 'Walking a client through event creatives and follow-up emails', col: 1 },
-  { src: '/images/bts-client-message.webp', w: 820, h: 370, cap: 'A client after their project wrapped', col: 0 },
   { src: '/images/bts-slack-feedback.webp', w: 1170, h: 1583, cap: 'Client feedback in a shared Slack channel', col: 2 },
+  { src: '/images/bts-challenge-funnel.webp', w: 1197, h: 552, cap: 'A 3-day challenge funnel we built, in preview', col: 2 },
   { src: '/images/bts-calendar.webp', w: 1200, h: 700, cap: 'A planned week: standups, client work and focus time', col: 2 },
   { src: '/images/bts-meta.webp', w: 1200, h: 435, cap: 'Live Meta Ads Manager reporting', col: 2 },
 ]
@@ -331,20 +334,35 @@ function BehindScenes() {
 }
 
 /* 12. Founding spots */
+const PERKS = [
+  'Pilot pricing locked for as long as you stay',
+  'A weekly call with me or my team',
+  'Done-for-you CRM, funnel and follow-up setup',
+  'Your Growth Engine AI agents and the Ciftron Growth Method',
+  'A private Slack channel with our team',
+]
+
 function Founding() {
   return (
     <section className="ge-founding" id="contact" aria-label="Founding pilot spots">
       <div className="container">
         <Reveal className="ge-found-card">
-          <div>
+          <div className="ge-found-pitch">
+            <p className="ge-found-status"><span className="live-dot" aria-hidden="true" />Founding pilot · now open</p>
             <SplitHeading className="h2" parts={['Founding pilot spots', { text: 'are limited.', accent: true }]} />
             <p>Every client gets a weekly call with me or my team, so we can only take {GE.spots ? <strong>{GE.spots} founding members</strong> : 'a small number of founding members'} right now.</p>
-            <p>Founding members get pilot pricing for as long as they stay. When the pilot closes, the price goes up for new members.</p>
+            <p>Founding members keep pilot pricing for as long as they stay. When the pilot closes, the price goes up for new members.</p>
+            <p className="ge-found-sign">Jasinthan, founder of Ciftron</p>
           </div>
-          <div className="ge-found-actions">
+          <div className="ge-found-offer">
             {GE.spots ? <p className="ge-spots"><span>{GE.spots}</span>founding spots</p> : null}
-            <a className="btn btn-grad btn-lg" href={GE.joinUrl} {...ext}>Claim a founding spot <Icon name="arrow" /></a>
-            <a className="ge-textlink" href={GE.callUrl} {...ext}>Book a discovery call</a>
+            <p className="ge-found-offer-title">What founding members get</p>
+            <ul className="ge-perks">
+              {PERKS.map((p) => <li key={p}><span className="tick"><Icon name="check" /></span>{p}</li>)}
+            </ul>
+            {GE.price ? <p className="ge-found-price"><strong>{GE.price}</strong>/month · founding price</p> : null}
+            <a className="btn btn-grad btn-lg btn-block" href={GE.joinUrl} {...ext}>Claim a founding spot <Icon name="arrow" /></a>
+            <a className="ge-textlink" href={GE.callUrl} {...ext}>Not sure yet? Book a discovery call</a>
           </div>
         </Reveal>
       </div>

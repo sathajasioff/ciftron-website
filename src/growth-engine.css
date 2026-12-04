@@ -133,12 +133,25 @@
 
 /* 12. Founding */
 .ge-founding { padding: clamp(70px, 9vw, 110px) 0; }
-.ge-found-card { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding: clamp(30px, 5vw, 60px); border-radius: 28px; border: 1px solid rgba(46, 230, 201, 0.4); background: radial-gradient(90% 120% at 100% 100%, rgba(46, 230, 201, 0.16), transparent 60%), var(--card); }
-.ge-found-card p { margin-top: 16px; color: var(--mute2); line-height: 1.65; max-width: 58ch; }
-.ge-found-card strong { color: var(--white); }
-.ge-found-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.ge-found-card { display: grid; grid-template-columns: 1.15fr 1fr; border-radius: 28px; overflow: hidden; border: 1px solid rgba(46, 230, 201, 0.4); background: radial-gradient(80% 120% at 0% 0%, rgba(46, 230, 201, 0.14), transparent 60%), var(--card); box-shadow: 0 40px 90px -50px rgba(46, 230, 201, 0.5); }
+.ge-found-pitch { padding: clamp(30px, 5vw, 60px); display: flex; flex-direction: column; justify-content: center; }
+.ge-found-status { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--mint); font-size: 14px; font-weight: 650; }
+.ge-found-pitch > p:not(.ge-found-status):not(.ge-found-sign) { margin-top: 16px; color: var(--mute2); line-height: 1.7; max-width: 52ch; font-size: 1.02rem; }
+.ge-found-pitch strong { color: var(--white); }
+.ge-found-sign { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--line2); color: var(--white); font-weight: 650; font-size: 15px; }
+.ge-found-offer { padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 14px; background: rgba(6, 16, 21, 0.6); border-left: 1px solid var(--line); }
+.ge-found-offer-title { font-weight: 750; font-size: 1.1rem; }
+.ge-perks { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 12px; }
+.ge-perks li { display: flex; align-items: flex-start; gap: 12px; color: var(--mute2); line-height: 1.5; }
+.ge-found-price { color: var(--mute2); }
+.ge-found-price strong { font-size: 1.6rem; color: var(--white); letter-spacing: -0.02em; }
+.ge-found-offer .ge-textlink { align-self: center; }
 .ge-spots { display: flex; align-items: baseline; gap: 10px; color: var(--mute2); }
 .ge-spots span { font-size: 3.4rem; font-weight: 800; letter-spacing: -0.04em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; }
+@media (max-width: 960px) {
+  .ge-found-card { grid-template-columns: 1fr; }
+  .ge-found-offer { border-left: 0; border-top: 1px solid var(--line); }
+}
 
 /* Final */
 .ge-final { padding: clamp(60px, 8vw, 100px) 0 20px; text-align: center; }
@@ -151,7 +164,7 @@
 
 @media (max-width: 960px) {
   .ge-bts-grid { grid-template-columns: 1fr; }
-  .ge-hero-grid, .ge-foryou-grid, .ge-idea-grid, .ge-found-card, .ge-box--agents { grid-template-columns: 1fr; }
+  .ge-hero-grid, .ge-foryou-grid, .ge-idea-grid, .ge-box--agents { grid-template-columns: 1fr; }
   .ge-letter-grid { grid-template-columns: 1fr; }
   .ge-letter-side { position: static; }
   .ge-author { flex-direction: row; align-items: center; }
