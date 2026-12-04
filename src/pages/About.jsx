@@ -1,18 +1,29 @@
 import { useState } from 'react'
-import { FOUNDER, WHY_US, MILESTONES, FIT, FAQ, HERO_COLUMNS, PLEXAI_URL, INDUSTRIES } from '../data'
+import { FOUNDER, WHY_US, FIT, INDUSTRIES, PLEXAI_URL, BOOKING_URL } from '../data'
 import { SplitHeading, Reveal, Eyebrow, Icon } from '../components/Motion'
-import { Steps, FinalCta, BrandsGrid } from '../components/Sections'
-import { PageHero, Faq } from '../components/PageParts'
+import { FinalCta, BrandsGrid } from '../components/Sections'
 
 function AboutHero() {
   return (
-    <PageHero
-      eyebrow="About Ciftron"
-      title={[{ text: 'We build growth systems.', br: true }, { text: 'Not just campaigns.', accent: true }]}
-      sub="Ciftron is a marketing, AI and design team based in Jaffna, Sri Lanka. We help event brands, real estate and mortgage businesses, contractors and personal brands in Canada and beyond turn attention into customers, in English and Québec French."
-      tiles={HERO_COLUMNS.flat()}
-      secondary={{ label: 'See client results', to: '/#results' }}
-    />
+    <section className="about-hero" aria-label="About Ciftron">
+      <div className="container">
+        <Reveal className="about-hero-inner">
+          <Eyebrow>About Ciftron</Eyebrow>
+          <SplitHeading
+            className="h1"
+            parts={[
+              { text: 'We build growth systems.' },
+              { text: 'Not just campaigns.', accent: true },
+            ]}
+          />
+          <p className="about-hero-sub">
+            Ciftron is a marketing, AI and design team based in Jaffna, Sri Lanka. We help
+            event brands, real estate and mortgage businesses, contractors and personal brands
+            in Canada and beyond turn attention into customers — in English and Québec French.
+          </p>
+        </Reveal>
+      </div>
+    </section>
   )
 }
 
@@ -43,8 +54,12 @@ function Founder() {
               ))}
             </dl>
             <div className="founder-actions">
-              <a className="btn btn-grad" href="#contact">Talk to our team <Icon name="arrow" /></a>
-              <a className="btn btn-outline" href={PLEXAI_URL} target="_blank" rel="noopener noreferrer">See PlexAi</a>
+              <a className="btn btn-grad" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Book a call <Icon name="arrow" />
+              </a>
+              <a className="btn btn-outline" href={PLEXAI_URL} target="_blank" rel="noopener noreferrer">
+                See PlexAi
+              </a>
             </div>
           </div>
         </Reveal>
@@ -53,7 +68,7 @@ function Founder() {
   )
 }
 
-function WhyUs() {
+function Values() {
   return (
     <section className="why" aria-label="Why Ciftron">
       <div className="container">
@@ -63,8 +78,8 @@ function WhyUs() {
             <SplitHeading className="h2" parts={['A growth partner,', { text: 'not another agency.', accent: true }]} />
           </div>
           <Reveal as="p" className="section-aside">
-            We stay with you after launch. The people who plan your campaign are the ones who build
-            it, report on it and improve it.
+            We stay with you after launch. The people who plan your campaign are the ones
+            who build it, report on it and improve it.
           </Reveal>
         </div>
         <div className="why-grid">
@@ -76,32 +91,6 @@ function WhyUs() {
             </Reveal>
           ))}
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Journey() {
-  return (
-    <section className="journey light" aria-label="Our journey">
-      <div className="container">
-        <div className="section-head">
-          <div>
-            <Eyebrow>Our journey so far</Eyebrow>
-            <SplitHeading className="h2" parts={['Built one result', { text: 'at a time.', accent: true }]} />
-          </div>
-          <Reveal as="p" className="section-aside">Real campaigns, real dates. Here is how the work has grown.</Reveal>
-        </div>
-        <ol className="timeline">
-          {MILESTONES.map((m, i) => (
-            <Reveal as="li" key={m.title} delay={i * 0.06} className={`tl-item ${i === MILESTONES.length - 1 ? 'is-now' : ''}`}>
-              <span className="tl-dot" aria-hidden="true" />
-              <span className="tl-when">{m.when}</span>
-              <h3>{m.title}</h3>
-              <p>{m.text}</p>
-            </Reveal>
-          ))}
-        </ol>
       </div>
     </section>
   )
@@ -139,27 +128,14 @@ function Fit() {
   )
 }
 
-function Team() {
+function AboutBrands() {
   return (
-    <section className="team" aria-label="Our team">
-      <div className="container team-inner">
-        <div>
-          <Eyebrow>The team behind your growth</Eyebrow>
-          <SplitHeading className="h2" parts={['Strategists, designers', { text: 'and builders.', accent: true }]} />
-          <Reveal as="p" className="lead">
-            Media buyers, designers, video editors, developers and automation builders working
-            from Jaffna, Sri Lanka, on Canadian and North American time. One focus: the sales your
-            marketing brings in.
-          </Reveal>
-          <Reveal className="team-roles">
-            {['Strategy', 'Meta & Google ads', 'Design & video', 'Web development', 'Automation', 'AI products'].map((r) => <span key={r}>{r}</span>)}
-          </Reveal>
-          <Reveal><a className="btn btn-grad" href="#contact">Meet us on a call <Icon name="arrow" /></a></Reveal>
-        </div>
-        <div className="team-brands">
-          <p className="brands-label">Brands we’ve worked with</p>
+    <section className="about-brands" aria-label="Brands we've worked with">
+      <div className="container">
+        <Reveal>
+          <p className="brands-label">Brands we've worked with</p>
           <BrandsGrid />
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -170,12 +146,9 @@ export default function About() {
     <>
       <AboutHero />
       <Founder />
-      <WhyUs />
-      <Journey />
+      <Values />
       <Fit />
-      <Team />
-      <Steps />
-      <Faq items={FAQ} />
+      <AboutBrands />
       <FinalCta />
     </>
   )

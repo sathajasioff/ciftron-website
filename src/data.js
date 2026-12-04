@@ -125,7 +125,6 @@ export const FEATURED_RESULTS = [
 
 export const MORE_RESULTS = [
   { logo: L('elev8'), cat: 'events', meta: 'ELEV8 Event 2025 · Partner since Dec 2024', title: 'Turning event interest into ticket sales', stats: [['4,000+', 'Leads'], ['1,500+', 'Tickets sold'], ['4.7×', 'Reported ROAS']], foot: 'Landing pages · Marketing automation · Meta ads' },
-  { logo: L('forward-media'), cat: 'events', meta: 'Webinar funnel · Partner since Apr 2026', title: 'A webinar that sells a $497 offer', stats: [['~1,000', 'Registrations'], ['CAD 15', 'Cost per sign-up'], ['80–100', 'Front-end buyers']], foot: 'CAD 15K+ ad spend · Funnel build · Automation' },
   { logo: L('batisseur'), cat: 'events', meta: 'Bâtisseur mini-conference · Feb 2026', title: 'Filling seats for a Québec conference', stats: [['700+', 'Leads'], ['<$20', 'Cost per lead'], ['150K+', 'Impressions']], foot: '$14.3K+ ad spend managed · Meta lead generation' },
   { logo: L('batisseur'), cat: 'events', meta: 'Bâtisseur conference · Jun 9 – Jul 8, 2026', title: 'Building interest with Meta lead forms', stats: [['225', 'Leads'], ['$19.29', 'Cost per lead'], ['161,389', 'Impressions']], foot: '$4,341 ad spend · 56,808 people reached' },
   { logo: L('batisseur'), cat: 'finance', meta: 'Bâtisseur · Investment calculator campaign', title: 'Turning a calculator into a lead engine', stats: [['88', 'Leads'], ['$23.67', 'Cost per lead'], ['5.68%', 'Lead-to-appointment']], foot: '$2,083 ad spend · 58,791 impressions · 5 appointments' },
@@ -158,9 +157,6 @@ export const PLEXAI = {
 }
 
 export const SITES = [
-  { title: 'PlexAi', kind: 'AI SaaS product and marketing site', src: `${I}/plexai-landing.webp`, badge: 'AI build' },
-  { title: 'Serujan.com', kind: 'Personal brand website', src: `${I}/serujan-site.webp`, badge: 'Website' },
-  { title: 'Forward Media Marketing', kind: 'Webinar funnel and checkout', src: `${I}/fmm-funnel-2.webp`, badge: 'Funnel' },
   { title: 'Xperto', kind: 'Video sales page for Québec mortgages', src: `${I}/site-xperto-dettes.webp`, badge: 'Sales page' },
 ]
 
@@ -173,7 +169,6 @@ export const CLIENT_LOGOS = [
   { name: 'DeFi Capital Raising', src: `${I}/logo-defi.webp` },
   { name: 'Les Architectes Hypothécaires', src: `${I}/logo-architectes.webp` },
   { name: 'Bâtisseur', src: `${I}/logo-batisseur.webp` },
-  { name: 'Client', src: `${I}/logo-lion.webp` },
 ]
 
 export const TESTIMONIALS = [
@@ -217,10 +212,10 @@ export const ENGINE_STATS = [
 ]
 
 export const INDUSTRIES = [
-  { name: 'Events', text: 'Ticket sales, webinar registrations and full rooms, from first ad to doors opening.', proof: '1,500+ tickets sold for ELEV8', img: `${I}/elev8-02.webp`, tags: ['Conferences', 'Webinars', 'Live events'] },
-  { name: 'Real estate & mortgage brokers', text: 'Bilingual Québec campaigns that turn homeowners and investors into booked calls and closed deals.', proof: '11.08× return on private lending ads', img: `${I}/pl-01.webp`, tags: ['Brokers', 'Private lending', 'Real estate education'] },
-  { name: 'Contractor business owners', text: 'Ads, quote funnels and follow-up for trades that want a steady flow of booked estimates.', proof: '~1,000 sign-ups for a contractor marketing webinar', img: `${I}/fmm-funnel-1.webp`, tags: ['Painting', 'Home services', 'Trades'] },
-  { name: 'Personal branding', text: 'Websites, content and creative that make founders and experts the obvious choice in their market.', proof: 'Serujan.com, a founder and speaker brand', img: `${I}/serujan-site.webp`, tags: ['Founders', 'Speakers', 'Coaches'] },
+  { name: 'Events', text: 'Ticket sales, webinar registrations and full rooms, from first ad to doors opening.', proof: '1,500+ tickets sold for ELEV8', visual: 'events', tags: ['Conferences', 'Webinars', 'Live events'] },
+  { name: 'Real estate & mortgage brokers', text: 'Bilingual Québec campaigns that turn homeowners and investors into booked calls and closed deals.', proof: '11.08× return on private lending ads', visual: 'realestate', tags: ['Brokers', 'Private lending', 'Real estate education'] },
+  { name: 'Contractor business owners', text: 'Ads, quote funnels and follow-up for trades that want a steady flow of booked estimates.', proof: '~1,000 sign-ups for a contractor marketing webinar', visual: 'contractor', tags: ['Painting', 'Home services', 'Trades'] },
+  { name: 'Personal branding', text: 'Websites, content and creative that make founders and experts the obvious choice in their market.', proof: 'Serujan.com, a founder and speaker brand', visual: 'personal', tags: ['Founders', 'Speakers', 'Coaches'] },
 ]
 
 export const SNAPSHOT = [
