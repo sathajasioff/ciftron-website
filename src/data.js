@@ -227,7 +227,7 @@ export const ENGINE_STATS = [
 export const INDUSTRIES = [
   { name: 'Events', text: 'Ticket sales, webinar registrations and full rooms, from first ad to doors opening.', proof: '1,500+ tickets sold for ELEV8', visual: 'events', img: `${I}/ind-events.webp`, tags: ['Conferences', 'Webinars', 'Live events'] },
   { name: 'Real estate & mortgage brokers', text: 'Bilingual Québec campaigns that turn homeowners and investors into booked calls and closed deals.', proof: '11.08× return on private lending ads', visual: 'realestate', img: `${I}/ind-realestate.webp`, tags: ['Brokers', 'Private lending', 'Real estate education'] },
-  { name: 'Contractor business owners', text: 'Ads, quote funnels and follow-up for trades that want a steady flow of booked estimates.', proof: '~1,000 sign-ups for a contractor marketing webinar', visual: 'contractor', tags: ['Painting', 'Home services', 'Trades'] },
+  { name: 'Contractor business owners', text: 'Ads, quote funnels and follow-up for trades that want a steady flow of booked estimates.', proof: '~1,000 sign-ups for a contractor marketing webinar', visual: 'contractor', img: `${I}/ind-contractor.webp`, tags: ['Painting', 'Home services', 'Trades'] },
   { name: 'Personal branding', text: 'Websites, content and creative that make founders and experts the obvious choice in their market.', proof: 'Serujan.com, a founder and speaker brand', visual: 'personal', img: `${I}/ind-personal.webp`, tags: ['Founders', 'Speakers', 'Coaches'] },
 ]
 
