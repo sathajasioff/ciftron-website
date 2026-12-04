@@ -90,8 +90,8 @@
 .ge-box--method { grid-column: span 3; }
 .ge-box--setup { grid-column: span 3; }
 .ge-box--slack { grid-column: span 3; }
-.ge-box-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; margin-bottom: 22px; border: 1px solid var(--line); background: var(--ink); }
-.ge-box--agents .ge-box-img { aspect-ratio: 2 / 1; margin-bottom: 0; order: 2; }
+.ge-box-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; margin-bottom: 22px; border: 1px solid var(--line); background: var(--ink); }
+.ge-box--agents .ge-box-img { margin-bottom: 0; order: 2; }
 .ge-agenda, .ge-setup { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .ge-agenda li, .ge-setup li { display: flex; align-items: center; gap: 10px; font-weight: 650; }
 .ge-box .ge-plus { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line2); font-size: 14.5px; color: var(--mute2); }
