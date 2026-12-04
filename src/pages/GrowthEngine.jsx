@@ -162,7 +162,6 @@ function BigIdea() {
 }
 
 /* 6–7. Offer */
-const AGENTS = ['Research', 'Offers', 'Hooks & scripts', 'Ad copy', 'Email & WhatsApp follow-up']
 const METHOD = ['Research', 'Offer', 'Creative', 'Funnel', 'Follow-up', 'Optimise']
 
 function Offer() {
@@ -180,17 +179,11 @@ function Offer() {
               <h3>Your Growth Engine AI agents</h3>
               <p>Specialist agents for research, offers, hooks and scripts, ad copy, and email and WhatsApp follow-up. Each one reads your brand profile, your offer and your audience, and draws on Ciftron’s library of real campaigns before it answers. Every idea you approve is saved to your concepts board, from idea to live ad.</p>
             </div>
-            <div className="ge-board" aria-hidden="true">
-              <ul className="ge-agents">{AGENTS.map((a) => <li key={a}><span className="live-dot" />{a}</li>)}</ul>
-              <div className="ge-cols">
-                {[['Idea', 3], ['Approved', 2], ['Live ad', 1]].map(([c, n]) => (
-                  <div key={c} className="ge-col"><span>{c}</span>{Array.from({ length: n }).map((_, j) => <i key={j} />)}</div>
-                ))}
-              </div>
-            </div>
+            <img className="ge-box-img" src="/images/ge-agents.webp" alt="" loading="lazy" decoding="async" />
           </Reveal>
 
           <Reveal as="article" className="ge-box ge-box--call" delay={0.05}>
+            <img className="ge-box-img" src="/images/ge-call.webp" alt="" loading="lazy" decoding="async" />
             <h3>A weekly call with a Ciftron strategist</h3>
             <p>Every week we review your numbers, your ads and your funnel together. You’ll leave each call knowing exactly what to fix, what to test and what to scale.</p>
             <ul className="ge-agenda" aria-label="Each call">
@@ -200,25 +193,23 @@ function Offer() {
           </Reveal>
 
           <Reveal as="article" className="ge-box ge-box--method">
+            <img className="ge-box-img" src="/images/ge-method.webp" alt="" loading="lazy" decoding="async" />
             <h3>The Ciftron Growth Method, SOPs and templates</h3>
             <p>Our six-step method with the same SOPs, templates and checklists our own team uses for clients.</p>
             <ol className="ge-method">{METHOD.map((m) => <li key={m}>{m}</li>)}</ol>
           </Reveal>
 
           <Reveal as="article" className="ge-box ge-box--setup" delay={0.05}>
+            <img className="ge-box-img" src="/images/ge-setup.webp" alt="" loading="lazy" decoding="async" />
             <h3>Done-for-you setup</h3>
             <p>We set up your CRM, funnel and follow-up automations from our tested templates, so you start with a working system, not a blank page.</p>
             <ul className="ge-setup">{['CRM', 'Funnel', 'Follow-up automations'].map((x) => <li key={x}><span className="tick"><Icon name="check" /></span>{x}</li>)}</ul>
           </Reveal>
 
-          <Reveal as="article" className="ge-box ge-box--wa" delay={0.1}>
-            <h3>WhatsApp support</h3>
-            <p>Send questions, screenshots or voice notes between calls, and get answers from our team.</p>
-            <div className="ge-chat" aria-hidden="true">
-              <span className="ge-bubble me">📷 Screenshot</span>
-              <span className="ge-bubble me ge-voice"><i /><i /><i /><i /><i /><i /> 0:42</span>
-              <span className="ge-bubble them">Ciftron team replied</span>
-            </div>
+          <Reveal as="article" className="ge-box ge-box--slack" delay={0.1}>
+            <img className="ge-box-img" src="/images/ge-slack.webp" alt="" loading="lazy" decoding="async" />
+            <h3>A private Slack channel</h3>
+            <p>Your own Slack channel with our team. Send questions, screenshots or quick screen recordings between calls, and get answers without waiting for the next call.</p>
           </Reveal>
         </div>
 
