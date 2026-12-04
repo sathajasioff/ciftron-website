@@ -196,8 +196,10 @@ export function Industries() {
         <div className="ind-grid">
           {INDUSTRIES.map((x, i) => (
             <Reveal as="article" key={x.name} delay={i * 0.08} className="ind">
-              <div className={`ind-img ind-visual ind-visual--${x.visual}`} aria-hidden="true">
-                <div className="ind-visual-art" />
+              <div className={x.img ? 'ind-img' : `ind-img ind-visual ind-visual--${x.visual}`} aria-hidden="true">
+                {x.img
+                  ? <img src={x.img} alt="" loading="lazy" decoding="async" />
+                  : <div className="ind-visual-art" />}
                 <ul className="ind-tags">{x.tags.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
               <div className="ind-body">
