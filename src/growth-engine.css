@@ -116,6 +116,21 @@
 .ge-market-grid strong { font-size: 1.15rem; }
 .ge-market-grid span { color: var(--mute); line-height: 1.55; }
 
+/* 11b. Behind the scenes */
+.ge-bts { padding: clamp(80px, 10vw, 130px) 0 clamp(30px, 5vw, 60px); border-top: 1px solid var(--line); }
+.ge-bts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+.ge-bts-col { display: flex; flex-direction: column; gap: 18px; }
+.ge-shot { margin: 0; }
+.ge-shot button { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); cursor: zoom-in; }
+.ge-shot img { display: block; width: 100%; height: auto; transition: transform 0.6s var(--ease); }
+.ge-shot button:hover img { transform: scale(1.03); }
+.ge-shot button:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.ge-shot figcaption { margin-top: 10px; color: var(--mute2); font-size: 14px; }
+.ge-lightbox { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 5vw; background: rgba(3, 9, 12, 0.92); backdrop-filter: blur(6px); cursor: zoom-out; }
+.ge-lightbox img { max-width: 100%; max-height: 82vh; border-radius: 14px; }
+.ge-lightbox p { color: var(--mute2); font-size: 15px; }
+.ge-lightbox-x { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); background: var(--ink2); color: var(--white); font-size: 26px; line-height: 1; cursor: pointer; }
+
 /* 12. Founding */
 .ge-founding { padding: clamp(70px, 9vw, 110px) 0; }
 .ge-found-card { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding: clamp(30px, 5vw, 60px); border-radius: 28px; border: 1px solid rgba(46, 230, 201, 0.4); background: radial-gradient(90% 120% at 100% 100%, rgba(46, 230, 201, 0.16), transparent 60%), var(--card); }
@@ -135,6 +150,7 @@
 .ge-sticky.is-on { transform: translate(-50%, 0); opacity: 1; }
 
 @media (max-width: 960px) {
+  .ge-bts-grid { grid-template-columns: 1fr; }
   .ge-hero-grid, .ge-foryou-grid, .ge-idea-grid, .ge-found-card, .ge-box--agents { grid-template-columns: 1fr; }
   .ge-letter-grid { grid-template-columns: 1fr; }
   .ge-letter-side { position: static; }
