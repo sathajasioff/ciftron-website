@@ -322,7 +322,7 @@ function StudioPanel({ k }) {
   )
 }
 
-export function DesignStudio() {
+export function DesignStudio({ more = true }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const reduce = useReducedMotion()
@@ -349,7 +349,7 @@ export function DesignStudio() {
               </button>
             </li>
           ))}
-          <li><Link className="core-link studio-more" to="/design">Explore design <Icon name="arrow" /></Link></li>
+          {more && <li><Link className="core-link studio-more" to="/design">Explore design <Icon name="arrow" /></Link></li>}
         </ul>
         <div className="studio-panel" aria-hidden="true">
           <div className="studio-glow" />

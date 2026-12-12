@@ -1,6 +1,6 @@
 import { DESIGN_PAGE as P } from '../data'
 import { PageHero, ServiceCards, Faq, OtherServices } from '../components/PageParts'
-import { AdsWall, FinalCta } from '../components/Sections'
+import { DesignStudio, AdsWall, FinalCta } from '../components/Sections'
 
 export default function Design() {
   return (
@@ -12,6 +12,7 @@ export default function Design() {
         aside="Everything we design is made to be tested and measured, so it gets better every month."
         items={P.services}
       />
+      <DesignStudio more={false} />
       <AdsWall
         brands={false}
         eyebrow="AI video · ad creative"
