@@ -1,6 +1,6 @@
 import { AI_PAGE as P } from '../data'
-import { PageHero, ServiceCards, FlowSection, Faq, OtherServices } from '../components/PageParts'
-import { FlowRow, PlexAi, FinalCta } from '../components/Sections'
+import { PageHero, ServiceCards, Faq, OtherServices } from '../components/PageParts'
+import { AiAgents, PlexAi, FinalCta } from '../components/Sections'
 
 export default function Ai() {
   return (
@@ -13,13 +13,7 @@ export default function Ai() {
         items={P.services}
       />
       <PlexAi />
-      <FlowSection
-        eyebrow="An AI automation in action"
-        title={['Every lead answered.', { text: 'Even at 3 a.m.', accent: true }]}
-        aside="Here is how an AI lead assistant works for a real estate or event business."
-      >
-        <FlowRow steps={P.flow} />
-      </FlowSection>
+      <AiAgents />
       <OtherServices current="/ai" />
       <Faq items={P.faq} title={['AI', { text: 'questions.', accent: true }]} />
       <FinalCta />
