@@ -127,7 +127,7 @@ export const FEATURED_RESULTS = [
 export const CASES = [
   {
     logo: L('elev8'), brand: 'ELEV8 Event', when: 'Montréal · 2025 · Partner since Dec 2024',
-    title: 'Turning event interest into ticket sales',
+    title: 'Turning event interest into ticket sales', line: '1,500+ tickets sold for a Montréal event.',
     goal: 'Sell tickets for a three-day real estate, sales and marketing event in Montréal.',
     did: 'Landing pages, marketing automation and Meta ads, in English and French.',
     hero: ['1,500+', 'Tickets sold'], stats: [['4,000+', 'Leads'], ['4.7×', 'ROAS']],
@@ -135,7 +135,7 @@ export const CASES = [
   },
   {
     logo: L('batisseur'), brand: 'Bâtisseur', when: 'Québec mini-conference · Feb 2026',
-    title: 'Filling seats for a Québec conference',
+    title: 'Filling seats for a Québec conference', line: '700+ leads to fill a Québec conference.',
     goal: 'Fill the room for a Québec real estate mini-conference.',
     did: 'Meta lead generation campaigns, with $14.3K+ in ad spend managed.',
     hero: ['700+', 'Leads'], stats: [['<$20', 'Cost per lead'], ['150K+', 'Impressions']],
@@ -143,7 +143,7 @@ export const CASES = [
   },
   {
     logo: L('batisseur'), brand: 'Bâtisseur', when: 'Conference campaign · Jun 9 – Jul 8, 2026',
-    title: 'Building interest with Meta lead forms',
+    title: 'Building interest with Meta lead forms', line: '225 leads from Meta lead forms.',
     goal: 'Build a list of interested attendees months before the event.',
     did: 'Meta instant lead forms, reaching 56,808 people on a $4,341 budget.',
     hero: ['225', 'Leads'], stats: [['$19.29', 'Cost per lead'], ['161,389', 'Impressions']],
@@ -151,7 +151,7 @@ export const CASES = [
   },
   {
     logo: L('batisseur'), brand: 'Bâtisseur', when: 'Investment calculator campaign',
-    title: 'Turning a calculator into a lead engine',
+    title: 'Turning a calculator into a lead engine', line: '88 leads from an investment calculator.',
     goal: 'Turn a real estate investment calculator into leads and booked appointments.',
     did: 'Meta ads driving to the calculator: $2,083 spend, 58,791 impressions.',
     hero: ['88', 'Leads'], stats: [['$23.67', 'Cost per lead'], ['5', 'Appointments']],

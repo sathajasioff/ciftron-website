@@ -40,41 +40,6 @@ function Calendar({ height = 620 }) {
   )
 }
 
-/* ---------- Track record (sidebar box) ---------- */
-function TrackBox() {
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const reduce = useReducedMotion()
-  useEffect(() => {
-    if (paused || reduce) return
-    const t = setInterval(() => setActive((i) => (i + 1) % SNAPSHOT.length), 3200)
-    return () => clearInterval(t)
-  }, [paused, reduce])
-  return (
-    <Reveal className="tbox" onMouseLeave={() => setPaused(false)}>
-      <p className="tbox-meta"><span className="live-dot" aria-hidden="true" /> Track record</p>
-      <p className="tbox-title">Results we’ve delivered</p>
-      <ul className="tbox-list">
-        {SNAPSHOT.map((x, i) => (
-          <li key={x.name}>
-            <button type="button" className={`tbox-row ${i === active ? 'is-active' : ''}`} aria-pressed={i === active}
-              onMouseEnter={() => { setPaused(true); setActive(i) }} onFocus={() => { setPaused(true); setActive(i) }} onClick={() => { setPaused(true); setActive(i) }}>
-              <img src={x.img} alt="" className={x.top ? 'is-top' : ''} loading="lazy" decoding="async" />
-              <span><strong>{x.figure}</strong><em>{x.label}</em></span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <blockquote className="tbox-quote">
-        <p>“Ciftron didn’t just market Elev8, they sold it out.”</p>
-        <footer>Serujan K., Founder, ELEV8 Event</footer>
-      </blockquote>
-      <a className="btn btn-grad btn-block" href="#contact">Book a free strategy call <Icon name="arrow" /></a>
-      <a className="tbox-link" href="#results">See all results</a>
-    </Reveal>
-  )
-}
-
 /* ---------- Your week (app-style mockup) ---------- */
 const WEEK = [
   { t: 'Approve 3 new ad creatives', state: 'open', tools: true },
@@ -84,37 +49,30 @@ const WEEK = [
   { t: 'Send email newsletter', state: 'open' },
 ]
 
-export function YourWeek() {
+function WeekCard() {
   return (
-    <section className="week" aria-label="A week with Ciftron">
-      <div className="container week-head">
-        <Reveal as="p" className="track-pill">Your week</Reveal>
-        <SplitHeading className="h2" parts={['Your marketing,', { text: 'handled every week.', accent: true }]} />
-        <Reveal as="p" className="week-sub">Ads, creatives, follow-up and a strategy call. You see every task, approve what goes live, and our team does the rest.</Reveal>
-      </div>
-      <Reveal className="week-stage">
-        <div className="week-glow" aria-hidden="true" />
-        <div className="week-app" role="img" aria-label="Example weekly checklist: approve creatives, launch ads, follow up leads, strategy call done, send newsletter">
-          <div className="week-bar">
-            <span className="week-btn" aria-hidden="true">←</span>
-            <strong>This week</strong>
-            <span className="week-btn" aria-hidden="true">+</span>
-          </div>
-          <ul>
-            {WEEK.map((w) => (
-              <li key={w.t} className={`week-row is-${w.state}`}>
-                <span className="week-check" />
-                <span className="week-text">{w.t}</span>
-                {w.tools && <span className="week-tools" aria-hidden="true"><i /><i /></span>}
-                <span className="week-grip" aria-hidden="true" />
-                {w.state === 'drag' && <span className="week-cursor" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 1l12 6-5 1.5L7 14z" fill="#e7fffa" /></svg><b>Ciftron team</b></span>}
-              </li>
-            ))}
-          </ul>
-          <p className="week-foot"><span className="week-spin" aria-hidden="true" />Completed 1/5</p>
+    <Reveal className="week-stage week-stage--side">
+      <div className="week-glow" aria-hidden="true" />
+      <div className="week-app" role="img" aria-label="Example weekly checklist: approve creatives, launch ads, follow up leads, strategy call done, send newsletter">
+        <div className="week-bar">
+          <span className="week-btn" aria-hidden="true">←</span>
+          <strong>This week</strong>
+          <span className="week-btn" aria-hidden="true">+</span>
         </div>
-      </Reveal>
-    </section>
+        <ul>
+          {WEEK.map((w) => (
+            <li key={w.t} className={`week-row is-${w.state}`}>
+              <span className="week-check" />
+              <span className="week-text">{w.t}</span>
+              {w.tools && <span className="week-tools" aria-hidden="true"><i /><i /></span>}
+              <span className="week-grip" aria-hidden="true" />
+              {w.state === 'drag' && <span className="week-cursor" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 1l12 6-5 1.5L7 14z" fill="#e7fffa" /></svg><b>Ciftron team</b></span>}
+            </li>
+          ))}
+        </ul>
+        <p className="week-foot"><span className="week-spin" aria-hidden="true" />Completed 1/5</p>
+      </div>
+    </Reveal>
   )
 }
 
@@ -166,7 +124,7 @@ export function Services() {
           </Reveal>
         </div>
         <aside className="services-aside">
-          <TrackBox />
+          <WeekCard />
         </aside>
       </div>
     </section>
@@ -339,25 +297,27 @@ export function PlexAi() {
 
 /* ---------- Results (work.ciftron.com style) ---------- */
 export function Results() {
+  const loop = [...CASES, ...CASES]
   return (
     <section className="results" id="results" aria-label="Client case studies">
-      <div className="container track-head">
+      <div className="container rs-head">
         <Reveal as="p" className="track-pill">Case studies</Reveal>
-        <SplitHeading className="h2" parts={['Results that', { text: 'speak for themselves.', accent: true }]} />
-        <Reveal as="p" className="week-sub">Events, real estate and lead generation campaigns. Figures are campaign data and client-reported outcomes.</Reveal>
+        <Reveal as="h2" className="rs-title">Results speak for <em>themselves.</em></Reveal>
+        <Reveal as="p" className="rs-sub">We’ve worked across events, real estate and finance, and achieved real results with some incredible people and brands.</Reveal>
       </div>
-      <div className="track-row" role="list">
-        {CASES.map((c, i) => (
-          <Reveal key={c.title} role="listitem" delay={i * 0.06} className="tcard">
-            <img src={c.shots[0]} alt="" loading="lazy" decoding="async" />
-            <div className="tcard-body">
-              <span className="tcard-name">{c.brand}</span>
-              <strong>{c.hero[0]} <small>{c.hero[1].toLowerCase()}</small></strong>
-              <p>{c.title}</p>
-              <ul>{c.stats.map(([v, l]) => <li key={l}>{v} {l}</li>)}</ul>
-            </div>
-          </Reveal>
-        ))}
+      <div className="rs-window">
+        <ul className="rs-track">
+          {loop.map((c, i) => (
+            <li key={i} className="rs-card" aria-hidden={i >= CASES.length}>
+              <img src={c.shots[0]} alt="" loading="lazy" decoding="async" />
+              <div className="rs-body">
+                <h3>{c.brand}</h3>
+                <p>{c.line}</p>
+                <ul>{c.stats.map(([v, l]) => <li key={l}>{v} {l}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="container">
         <Reveal className="want-in">
