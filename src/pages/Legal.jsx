@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Motion'
 import { EMAIL, PHONE, PHONE_HREF } from '../data'
@@ -72,24 +71,6 @@ function Blocks({ blocks }) {
 export default function Legal({ doc }) {
   const d = DOCS[doc]
   const { intro, sections } = build(d.items)
-  const [active, setActive] = useState(sections[0]?.id)
-  const wide = typeof window === 'undefined' || window.matchMedia('(min-width: 901px)').matches
-  const [, setTocOpen] = useState(wide)
-  useEffect(() => {
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) })
-    }, { rootMargin: '-20% 0px -70% 0px' })
-    sections.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el) })
-    return () => io.disconnect()
-  }, [doc])
-  const go = (e, id) => {
-    e.preventDefault()
-    const el = document.getElementById(id)
-    if (!el) return
-    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -100 })
-    else el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    history.replaceState(null, '', `#${id}`)
-  }
   return (
     <div className="lg">
       <header className="lg-hero">
@@ -100,21 +81,6 @@ export default function Legal({ doc }) {
         </div>
       </header>
       <div className="container lg-grid">
-        <aside className="lg-toc" aria-label="On this page">
-          <details open={wide} onToggle={(e) => setTocOpen(e.currentTarget.open)}>
-          <summary>On this page <em>{sections.length} sections</em></summary>
-          <ol>
-            {sections.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className={active === s.id ? 'is-on' : ''} onClick={(e) => go(e, s.id)}>
-                  <span>{s.num}</span>{s.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-          </details>
-          <Link className="lg-other" to={d.other.to}>Read our {d.other.label} →</Link>
-        </aside>
         <article className="lg-body">
           {intro.length > 0 && <div className="lg-intro"><Blocks blocks={intro} /></div>}
           {sections.map((s) => (
@@ -123,7 +89,7 @@ export default function Legal({ doc }) {
               <Blocks blocks={s.blocks} />
             </section>
           ))}
-          <p className="lg-foot">© 2026 Ciftron (Private) Limited. All Rights Reserved.</p>
+          <p className="lg-foot">© 2026 Ciftron (Private) Limited. All Rights Reserved. <Link to={d.other.to}>Read our {d.other.label}</Link></p>
         </article>
       </div>
     </div>
