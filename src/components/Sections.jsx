@@ -321,14 +321,14 @@ function StudioPanel({ k }) {
   )
   return (
     <div className="st-card">
-      <div className="st-video">
-        <img src={ADS.batisseur[7]} alt="" />
-        <span className="st-play" aria-hidden="true"><Icon name="play" /></span>
+      <div className="st-models"><span className="is-on">Seedance</span><span>Higgsfield</span><span>Kling</span><em>8s · 1080p</em></div>
+      <p className="st-prompt">Cinematic shot of a packed Montréal real estate conference, speaker walks on stage, warm light, slow push-in<i /></p>
+      <div className="st-frames">
+        {AI_VIDEOS.slice(0, 3).map((v) => (
+          <span key={v.id} className="st-frame"><img src={`https://drive.google.com/thumbnail?id=${v.id}&sz=w400`} alt="" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = 'none' }} /></span>
+        ))}
       </div>
-      <div className="st-timeline" aria-hidden="true">
-        {[ADS.batisseur[1], ADS.batisseur[3], ADS.batisseur[5], ADS.batisseur[2], ADS.batisseur[4]].map((src) => <img key={src} src={src} alt="" />)}
-        <span className="st-head" />
-      </div>
+      <div className="st-render"><span><b style={{ width: '72%' }} /></span>Rendering 72%</div>
     </div>
   )
 }
@@ -372,10 +372,110 @@ export function DesignStudio() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={cur.k} className="st-float" initial={{ opacity: 0, y: 16, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
               <StudioPanel k={cur.k} />
-              <div className="st-task"><span className="st-dot"><Icon name="check" /></span>{cur.k === 'brand' ? 'Brand kit approved' : cur.k === 'ads' ? '8 new ad creatives ready for review' : 'AI story video rendered'}</div>
+              <div className="st-task"><span className="st-dot"><Icon name="check" /></span>{cur.k === 'brand' ? 'Brand kit approved' : cur.k === 'ads' ? '8 new ad creatives ready for review' : 'AI story video sent for review'}</div>
             </motion.div>
           </AnimatePresence>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- AI agents (workflow diagram) ---------- */
+const FLOWS = [
+  {
+    k: 'auto', tab: 'Marketing automation', agent: 'Follow-up agent', doing: 'Drafting a personalised reply in French',
+    skills: ['Reason', 'CRM', 'Memory', 'Human approval'],
+    ins: [['Meta lead form', 'New lead · Québec'], ['Website form', 'Calculator request'], ['Instagram DM', '+3 conversations']],
+    outs: [['Update CRM', 'Pipeline · new lead'], ['Book a call', 'Calendar · Thu'], ['Notify team', 'Slack · #leads']],
+    log: 'Reply sent · call booked for Thursday',
+  },
+  {
+    k: 'design', tab: 'Design models', agent: 'Creative agent', doing: 'Generating 12 ad variations from your brand kit',
+    skills: ['Brand kit', 'Image models', 'Seedance video', 'Human approval'],
+    ins: [['Brand kit', 'Logo · colours · fonts'], ['Offer brief', 'Free conference · Oct 4'], ['Past winners', 'Top ads by cost per lead']],
+    outs: [['Static ads', '4:5 · 1:1 · 9:16'], ['AI story video', 'Seedance · 8s clip'], ['Review board', 'Sent for approval']],
+    log: '12 variations ready · EN and FR',
+  },
+  {
+    k: 'meta', tab: 'Meta ads', agent: 'Ads agent', doing: 'Pausing 2 ads above target cost per lead',
+    skills: ['Ads Manager', 'Lead quality', 'Budget rules', 'Human approval'],
+    ins: [['Ads Manager', 'Yesterday’s results'], ['CRM', 'Lead quality scores'], ['Creative library', 'New variations']],
+    outs: [['Shift budget', 'To the best ad set'], ['Launch test', '3 new hooks'], ['Weekly report', 'Monday · 9:00']],
+    log: 'Budget moved to winning ad set',
+  },
+]
+
+const FLOW_ICONS = {
+  in: <path d="M4 6h16v12H4z M4 7l8 6 8-6" />,
+  agent: <><path d="M8 7v10M12 4v16M16 7v10" /></>,
+  out: <path d="M5 12h14M13 6l6 6-6 6" />,
+}
+
+export function AiAgents() {
+  const [tab, setTab] = useState(0)
+  const [hot, setHot] = useState(0)
+  const reduce = useReducedMotion()
+  useEffect(() => {
+    if (reduce) return
+    const t = setInterval(() => setHot((h) => (h + 1) % 3), 2200)
+    return () => clearInterval(t)
+  }, [reduce])
+  const f = FLOWS[tab]
+  const ys = [30, 130, 230]
+  return (
+    <section className="agents" aria-label="How we use AI agents">
+      <div className="container rs-head">
+        <Reveal as="p" className="track-pill">AI</Reveal>
+        <Reveal as="h2" className="rs-title">AI agents that do the <em>busy work.</em></Reveal>
+        <Reveal as="p" className="rs-sub">We build agents that follow up leads, produce creatives and manage Meta ads. Your team approves, the agents do the rest.</Reveal>
+      </div>
+      <div className="container">
+        <div className="ag-tabs" role="tablist" aria-label="Agent workflows">
+          {FLOWS.map((x, i) => (
+            <button key={x.k} role="tab" aria-selected={i === tab} className={`ag-tab ${i === tab ? 'is-on' : ''}`} onClick={() => setTab(i)}>{x.tab}</button>
+          ))}
+        </div>
+        <Reveal className="ag-board">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={f.k} className="ag-canvas" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+              <svg className="ag-lines" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+                {ys.map((y, i) => <path key={'i' + i} className={i === hot ? 'is-hot' : ''} d={`M240 ${y} C290 ${y} 290 130 340 130`} />)}
+                {ys.map((y, i) => <path key={'o' + i} className={i === (hot + 1) % 3 ? 'is-hot' : ''} d={`M660 130 C710 130 710 ${y} 760 ${y}`} />)}
+              </svg>
+              <ul className="ag-col ag-in">
+                {f.ins.map(([t, d], i) => (
+                  <li key={t} className={`ag-node ${i === hot ? 'is-hot' : ''}`}>
+                    <span className="ag-ico"><svg viewBox="0 0 24 24">{FLOW_ICONS.in}</svg></span>
+                    <span><strong>{t}</strong><em>{d}</em></span>
+                  </li>
+                ))}
+              </ul>
+              <div className="ag-agent">
+                <div className="ag-agent-top">
+                  <span className="ag-logo"><svg viewBox="0 0 24 24">{FLOW_ICONS.agent}</svg></span>
+                  <strong>{f.agent}</strong>
+                  <span className="ag-run"><i />Running</span>
+                </div>
+                <p className="ag-doing">→ {f.doing}<b className="ag-caret" /></p>
+                <span className="ag-progress"><i /></span>
+                <ul className="ag-skills">{f.skills.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+              <ul className="ag-col ag-out">
+                {f.outs.map(([t, d], i) => (
+                  <li key={t} className={`ag-node ${i === (hot + 1) % 3 ? 'is-hot' : ''}`}>
+                    <span className="ag-ico"><svg viewBox="0 0 24 24">{FLOW_ICONS.out}</svg></span>
+                    <span><strong>{t}</strong><em>{d}</em></span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
+          <div className="ag-status">
+            <span><i className="live-dot" />{f.log}</span>
+            <span className="ag-meta">Human approval <b>On</b><span>Languages <b>EN · FR</b></span><span>Runs <b>24/7</b></span></span>
+          </div>
+        </Reveal>
       </div>
     </section>
   )
