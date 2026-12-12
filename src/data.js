@@ -208,13 +208,13 @@ export const COURSES = [
 export const LANDING_PAGES = ['lp-01', 'lp-02', 'lp-03', 'lp-04', 'lp-05', 'lp-06', 'lp-07', 'lp-08', 'lp-09', 'lp-10', 'lp-11'].map((x) => `${I}/${x}.webp`)
 
 export const CLIENT_LOGOS = [
-  { name: 'ELEV8 Event', src: '/images/brand-elev8.png', h: 30 },
-  { name: 'Xperto Équipe Héritage', src: '/images/brand-xperto.png', h: 38 },
-  { name: 'PlexAi', src: '/images/brand-plexai.png', h: 30, word: 'PlexAi' },
-  { name: 'DeFi Capital Raising', src: '/images/brand-defi.png', h: 26 },
-  { name: 'Bâtisseur', src: '/images/brand-batisseur.png', h: 30 },
-  { name: 'Les Architectes Hypothécaires', src: '/images/brand-architectes.png', h: 26 },
-  { name: 'Forward Media Marketing', src: '/images/brand-forward-media.png', h: 30 },
+  { name: 'ELEV8 Event', src: '/images/brand-elev8.png', h: 40 },
+  { name: 'Xperto Équipe Héritage', src: '/images/brand-xperto.png', h: 51 },
+  { name: 'PlexAi', src: '/images/brand-plexai.png', h: 40, word: 'PlexAi' },
+  { name: 'DeFi Capital Raising', src: '/images/brand-defi.png', h: 35 },
+  { name: 'Bâtisseur', src: '/images/brand-batisseur.png', h: 40 },
+  { name: 'Les Architectes Hypothécaires', src: '/images/brand-architectes.png', h: 35 },
+  { name: 'Forward Media Marketing', src: '/images/brand-forward-media.png', h: 40 },
 ]
 
 export const TESTIMONIALS = [
