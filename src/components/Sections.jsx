@@ -162,39 +162,70 @@ export function FlowRow({ steps }) {
 
 /* ---------- Ciftron Growth Engine ---------- */
 export function GrowthEngine() {
+  const [attract, convert, nurture, improve] = ENGINE
   return (
-    <section className="engine light" id="engine" aria-label="The Ciftron Growth Engine">
+    <section className="engine" id="engine" aria-label="The Ciftron Growth Engine">
       <div className="container">
-        <div className="section-head">
+        <div className="eg-head">
           <div>
-            <Eyebrow>The Ciftron Growth Engine</Eyebrow>
-            <SplitHeading className="h2 engine-title" parts={['Four moving parts.', { text: 'One connected system.', accent: true }]} />
+            <Reveal as="p" className="track-pill">The Ciftron Growth Engine</Reveal>
+            <SplitHeading className="h2" parts={['Four moving parts.', { text: 'One connected system.', accent: true }]} />
           </div>
-          <Reveal as="p" className="section-aside">
-            Most businesses have ads, a website and follow-up that don’t talk to each other. We
-            connect them, so more of the attention you pay for turns into customers.
+          <Reveal className="eg-aside">
+            <p>Ads, pages and follow-up that talk to each other, so more of the attention you pay for turns into customers.</p>
+            <a className="btn btn-grad" href="#contact">Map my growth engine <Icon name="arrow" /></a>
           </Reveal>
         </div>
 
-        <FlowRow steps={ENGINE} />
-
-        <Reveal className="want-in">
-          <div>
-            <p className="want-title">Want this running for your business?</p>
-            <p>Start with the piece you’re missing, or let us connect the whole engine.</p>
-            <p className="want-meta"><span className="live-dot" aria-hidden="true" /> AI speeds up the work. Strategy and people make the decisions.</p>
-          </div>
-          <a className="btn btn-grad" href="#contact">Map my growth engine <Icon name="arrow" /></a>
-        </Reveal>
-
-        <Reveal as="dl" className="engine-stats">
-          {ENGINE_STATS.map((x) => (
-            <div key={x.label}>
-              <dt>{x.label}</dt>
-              <dd className={x.accent ? 'grad-text' : ''}>{x.figure}</dd>
+        <div className="eg-bento">
+          <Reveal as="article" className="eg-tile eg-attract">
+            <p className="eg-text"><strong>{attract.stage}.</strong> {attract.text}</p>
+            <div className="eg-mock eg-ads" aria-hidden="true">
+              {[ADS.batisseur[0], ADS.elev8[4], ADS.lending[0]].map((src) => <img key={src} src={src} alt="" loading="lazy" />)}
+              <span className="eg-chip">Meta · Google</span>
             </div>
-          ))}
-        </Reveal>
+          </Reveal>
+
+          <Reveal as="article" className="eg-tile eg-convert" delay={0.05}>
+            <p className="eg-text"><strong>{convert.stage}.</strong> {convert.text}</p>
+            <div className="eg-mock eg-window" aria-hidden="true">
+              <div className="eg-wbar"><span>Landing page</span><i /><i /><i /></div>
+              <div className="eg-search"><span className="eg-spin" />Checking the page…</div>
+              <p className="eg-sub">Conversion checklist</p>
+              <ul className="eg-toggles">
+                {[['Matches the ad', 1], ['Mobile-first', 1], ['Answers objections', 1], ['Short form', 1], ['Conversion tracking', 0], ['Thank-you page', 0]].map(([t, on]) => (
+                  <li key={t}>{t}<span className={on ? 'is-on' : ''} /></li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
+          <Reveal as="article" className="eg-tile eg-nurture" delay={0.1}>
+            <p className="eg-text"><strong>{nurture.stage}.</strong> {nurture.text}</p>
+            <div className="eg-mock eg-steps" aria-hidden="true">
+              {[['New lead', 'done'], ['Add to CRM', 'done'], ['Email + SMS', 'run']].map(([t, st]) => (
+                <div key={t} className={`eg-step is-${st}`}><span className="eg-sico" />{t}<b /></div>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal as="article" className="eg-tile eg-improve">
+            <p className="eg-text"><strong>{improve.stage}.</strong> {improve.text}</p>
+            <div className="eg-mock eg-chart" aria-hidden="true">
+              <div className="eg-ctop"><span>Leads · Jun 9 – Jul 8</span><strong>225</strong></div>
+              <svg viewBox="0 0 300 80" preserveAspectRatio="none"><path className="eg-area" d="M0 70 L30 60 L60 64 L95 44 L130 50 L165 30 L200 36 L235 18 L270 22 L300 8 L300 80 L0 80Z" /><path className="eg-line" d="M0 70 L30 60 L60 64 L95 44 L130 50 L165 30 L200 36 L235 18 L270 22 L300 8" /></svg>
+              <ul className="eg-bars">{[['Ad set A', 86], ['Ad set B', 58], ['Ad set C', 34]].map(([t, w]) => <li key={t}><span>{t}</span><i style={{ width: `${w}%` }} /></li>)}</ul>
+            </div>
+          </Reveal>
+
+          <Reveal as="article" className="eg-tile eg-stats" delay={0.1}>
+            <dl>
+              {ENGINE_STATS.map((x) => (
+                <div key={x.label}><dd className={x.accent ? 'grad-text' : ''}>{x.figure}</dd><dt>{x.label}</dt></div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
       </div>
     </section>
   )
@@ -239,52 +270,28 @@ export function Industries() {
 
 /* ---------- PlexAi ---------- */
 export function PlexAi() {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
-  const rotate = useTransform(scrollYProgress, [0, 1], [14, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1])
+  const feats = [PLEXAI.features[0], PLEXAI.features[1], PLEXAI.features[3]]
   return (
     <section className="plexai" id="plexai" aria-label="PlexAi, our AI product">
-      <div className="plexai-glow" aria-hidden="true" />
       <div className="container">
-        <div className="plexai-head">
+        <div className="eg-head">
           <div>
-            <Eyebrow>Our AI product</Eyebrow>
-            <SplitHeading className="h2 plexai-title" parts={['PlexAi: Québec real estate,', { text: 'analysed by AI.', accent: true }]} />
+            <Reveal as="p" className="track-pill">Our AI product</Reveal>
+            <SplitHeading className="h2" parts={['PlexAi: Québec real estate,', { text: 'analysed by AI.', accent: true }]} />
           </div>
-          <Reveal className="plexai-intro">
-            <p>
-              Our own bilingual SaaS for property investors. Search listings in plain language,
-              underwrite a deal in minutes and get an AI verdict next to the numbers. We designed,
-              built and market it ourselves, and we can build the same for you.
-            </p>
-            <ul className="plexai-tags">
-              {PLEXAI.tags.map((t) => <li key={t}>{t}</li>)}
-            </ul>
+          <Reveal className="eg-aside">
+            <p>A bilingual SaaS for property investors, designed, built and marketed by us. We can build the same for you.</p>
             <div className="plexai-actions">
-              <a className="btn btn-grad" href={PLEXAI_URL} target="_blank" rel="noopener noreferrer">
-                Visit plexai.ca <Icon name="arrow" />
-              </a>
-              <a className="btn btn-outline" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                Build an AI product with us
-              </a>
+              <a className="btn btn-grad" href={PLEXAI_URL} target="_blank" rel="noopener noreferrer">Visit plexai.ca <Icon name="arrow" /></a>
+              <a className="btn btn-outline" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Build an AI product with us</a>
             </div>
           </Reveal>
         </div>
-
-        <Reveal className="plexai-stage" ref={ref}>
-          <motion.figure className="plexai-shot" style={reduce ? undefined : { rotateX: rotate, scale }}>
-            <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>plexai.ca/properties</span></div>
-            <img src={PLEXAI.shot} alt="PlexAi smart search: describe a property in plain language and analyse it" loading="lazy" decoding="async" />
-          </motion.figure>
-        </Reveal>
-
-        <div className="plexai-features">
-          {PLEXAI.features.map((f, i) => (
-            <Reveal as="article" key={f.title} delay={i * 0.06} className="pf">
-              <div className="pf-img"><img src={f.img} alt={`PlexAi ${f.kicker.toLowerCase()} screen`} loading="lazy" decoding="async" /></div>
-              <p className="pf-kicker">{f.kicker}</p>
+        <div className="px-cards">
+          {feats.map((f, i) => (
+            <Reveal as="article" key={f.title} delay={i * 0.06} className="px-card">
+              <span className="px-tab">{f.kicker}</span>
+              <div className="px-shot"><img src={f.img} alt={`PlexAi ${f.kicker.toLowerCase()} screen`} loading="lazy" decoding="async" /></div>
               <h3>{f.title}</h3>
               <p>{f.text}</p>
             </Reveal>
