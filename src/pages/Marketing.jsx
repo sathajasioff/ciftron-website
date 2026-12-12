@@ -1,6 +1,6 @@
-import { MARKETING_PAGE as P, ENGINE } from '../data'
-import { PageHero, ServiceCards, FlowSection, Faq, OtherServices } from '../components/PageParts'
-import { FlowRow, Results, AdsWall, FinalCta } from '../components/Sections'
+import { MARKETING_PAGE as P } from '../data'
+import { PageHero, ServiceCards, Faq, OtherServices } from '../components/PageParts'
+import { GrowthEngine, Results, AdsWall, FinalCta } from '../components/Sections'
 
 export default function Marketing() {
   return (
@@ -12,13 +12,7 @@ export default function Marketing() {
         aside="Most marketing leaks between the ad and the sale. We build every step, so nothing falls through the gaps."
         items={P.services}
       />
-      <FlowSection
-        eyebrow="How a campaign runs"
-        title={['From first click', { text: 'to closed deal.', accent: true }]}
-        aside="The Ciftron Growth Engine: four connected stages we set up and improve every week."
-      >
-        <FlowRow steps={ENGINE} />
-      </FlowSection>
+      <GrowthEngine />
       <Results />
       <AdsWall
         videos={false}
