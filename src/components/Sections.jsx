@@ -296,6 +296,91 @@ export function PlexAi() {
 }
 
 /* ---------- Results (work.ciftron.com style) ---------- */
+/* ---------- Design studio (list + live panel) ---------- */
+const STUDIO = [
+  { k: 'brand', title: 'Brand identity', text: 'Logos, colours and type that make you look as good as the service you deliver.' },
+  { k: 'ads', title: 'Ad creatives', text: 'Scroll-stopping statics in every format, in English and Québec French.' },
+  { k: 'video', title: 'AI story videos', text: 'Cinematic ad videos made with AI, without a film crew or studio days.' },
+]
+const SWATCHES = ['#2ee6c9', '#0f9d8f', '#0a7a70', '#0d151c', '#eef4f4', '#f5c451', '#e8665a', '#7c8cff']
+
+function StudioPanel({ k }) {
+  if (k === 'brand') return (
+    <div className="st-card">
+      <div className="st-tools" aria-hidden="true">
+        <span className="st-tool is-on">Aa</span><span className="st-tool">◐</span><span className="st-tool">▢</span><span className="st-tool">◇</span><span className="st-tool">✦</span><span className="st-tool">⌘</span>
+      </div>
+      <div className="st-swatches">{SWATCHES.map((c, i) => <i key={c} style={{ background: c }} className={i === 0 ? 'is-on' : ''} />)}</div>
+    </div>
+  )
+  if (k === 'ads') return (
+    <div className="st-card">
+      <div className="st-ads">{[ADS.batisseur[0], ADS.elev8[4], ADS.lending[0], ADS.batisseur[6]].map((src) => <img key={src} src={src} alt="" />)}</div>
+      <div className="st-formats"><span className="is-on">4:5 Feed</span><span>1:1</span><span>9:16 Story</span><span>FR · EN</span></div>
+    </div>
+  )
+  return (
+    <div className="st-card">
+      <div className="st-video">
+        <img src={ADS.batisseur[7]} alt="" />
+        <span className="st-play" aria-hidden="true"><Icon name="play" /></span>
+      </div>
+      <div className="st-timeline" aria-hidden="true">
+        {[ADS.batisseur[1], ADS.batisseur[3], ADS.batisseur[5], ADS.batisseur[2], ADS.batisseur[4]].map((src) => <img key={src} src={src} alt="" />)}
+        <span className="st-head" />
+      </div>
+    </div>
+  )
+}
+
+export function DesignStudio() {
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const reduce = useReducedMotion()
+  useEffect(() => {
+    if (paused || reduce) return
+    const t = setInterval(() => setActive((i) => (i + 1) % STUDIO.length), 4000)
+    return () => clearInterval(t)
+  }, [paused, reduce])
+  const cur = STUDIO[active]
+  return (
+    <section className="studio" aria-label="Design">
+      <div className="container rs-head">
+        <Reveal as="p" className="track-pill">Design</Reveal>
+        <Reveal as="h2" className="rs-title">Design that makes people <em>stop.</em></Reveal>
+      </div>
+      <div className="container studio-grid">
+        <ul className="studio-list" onMouseLeave={() => setPaused(false)}>
+          {STUDIO.map((x, i) => (
+            <li key={x.k}>
+              <button type="button" className={`studio-item ${i === active ? 'is-active' : ''}`} aria-pressed={i === active}
+                onMouseEnter={() => { setPaused(true); setActive(i) }} onFocus={() => { setPaused(true); setActive(i) }} onClick={() => { setPaused(true); setActive(i) }}>
+                <strong>{x.title}</strong>
+                <span>{x.text}</span>
+              </button>
+            </li>
+          ))}
+          <li><Link className="core-link studio-more" to="/design">Explore design <Icon name="arrow" /></Link></li>
+        </ul>
+        <div className="studio-panel" aria-hidden="true">
+          <div className="studio-glow" />
+          <div className="st-base">
+            <div className="st-search"><span>⌕</span> Search assets…<b>+</b></div>
+            <div className="st-row"><span className="st-ico" />Brand kit<b>12</b></div>
+            <div className="st-row"><span className="st-ico" />Campaign assets<b>48</b></div>
+          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={cur.k} className="st-float" initial={{ opacity: 0, y: 16, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+              <StudioPanel k={cur.k} />
+              <div className="st-task"><span className="st-dot"><Icon name="check" /></span>{cur.k === 'brand' ? 'Brand kit approved' : cur.k === 'ads' ? '8 new ad creatives ready for review' : 'AI story video rendered'}</div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function Results() {
   const loop = [...CASES, ...CASES]
   return (

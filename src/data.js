@@ -134,6 +134,14 @@ export const CASES = [
     shots: [ADS.elev8[1], ADS.elev8[4], ADS.elev8[3]],
   },
   {
+    logo: L('xperto'), brand: 'Xperto', when: 'Québec · Private lending',
+    title: 'Turning lending leads into closed deals', line: 'CAD 64,000 in revenue from 8 closed deals.',
+    goal: 'Generate qualified private lending leads for Québec homeowners.',
+    did: 'French Meta ad creatives, lead forms and follow-up.',
+    hero: ['CAD 64,000', 'Client-reported revenue'], stats: [['309', 'Leads'], ['11.08×', 'ROAS']],
+    shots: [ADS.lending[0], ADS.lending[2], ADS.lending[4]],
+  },
+  {
     logo: L('batisseur'), brand: 'Bâtisseur', when: 'Québec mini-conference · Feb 2026',
     title: 'Filling seats for a Québec conference', line: '700+ leads to fill a Québec conference.',
     goal: 'Fill the room for a Québec real estate mini-conference.',
