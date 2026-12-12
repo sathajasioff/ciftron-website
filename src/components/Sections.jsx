@@ -417,14 +417,20 @@ export function Results() {
   )
 }
 
-/* ---------- Brands (black and white, colour on hover) ---------- */
+/* ---------- Brands (white logo marquee) ---------- */
 export function BrandsGrid() {
+  const loop = [...CLIENT_LOGOS, ...CLIENT_LOGOS]
   return (
-    <ul className="brands-grid">
-      {CLIENT_LOGOS.map((l, i) => (
-        <Reveal as="li" key={l.src} delay={i * 0.05}><img src={l.src} alt={l.name} loading="lazy" decoding="async" /></Reveal>
-      ))}
-    </ul>
+    <div className="logo-window">
+      <ul className="logo-track">
+        {loop.map((l, i) => (
+          <li key={i} aria-hidden={i >= CLIENT_LOGOS.length}>
+            <img src={l.src} alt={i < CLIENT_LOGOS.length ? l.name : ''} style={{ height: l.h }} loading="lazy" decoding="async" />
+            {l.word && <span>{l.word}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
