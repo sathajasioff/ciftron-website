@@ -9,6 +9,7 @@ import Marketing from './pages/Marketing'
 import Ai from './pages/Ai'
 import Design from './pages/Design'
 import GrowthEngine from './pages/GrowthEngine'
+import Legal from './pages/Legal'
 
 const TITLES = {
   '/': 'Ciftron | Marketing, AI and Design',
@@ -16,6 +17,9 @@ const TITLES = {
   '/marketing': 'Marketing | Meta & Google ads, websites, automation | Ciftron',
   '/ai': 'AI products and automations | Ciftron',
   '/design': 'Design | Brand, creatives and AI videos | Ciftron',
+  '/privacy-policy': 'Privacy Policy | Ciftron',
+  '/privacy-policy-2': 'Privacy Policy | Ciftron',
+  '/terms-and-conditions': 'Terms and Conditions | Ciftron',
   '/growth-engine': 'Ciftron Growth Engine | Your marketing system, built and coached',
 }
 
@@ -76,6 +80,9 @@ export default function App() {
           <Route path="/ai" element={<Ai />} />
           <Route path="/design" element={<Design />} />
           <Route path="/growth-engine" element={<GrowthEngine />} />
+          <Route path="/privacy-policy" element={<Legal doc="privacy" />} />
+          <Route path="/privacy-policy-2" element={<Legal doc="privacy" />} />
+          <Route path="/terms-and-conditions" element={<Legal doc="terms" />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

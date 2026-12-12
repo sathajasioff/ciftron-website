@@ -787,7 +787,7 @@ export function Footer() {
         <p className="footer-note">Results shown are from specific Ciftron clients and are not a guarantee of your results. Outcomes vary with market, offer, ad spend and follow-up.</p>
         <div className="footer-base">
           <span>© {YEAR} Ciftron. All rights reserved.</span>
-          <span>Marketing · AI · Design</span>
+          <span className="footer-legal"><Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms-and-conditions">Terms and Conditions</Link></span>
         </div>
       </div>
     </footer>
