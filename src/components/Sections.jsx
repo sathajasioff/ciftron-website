@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'motion/react'
 import {
-  DISCIPLINES, INCLUDED, FEATURED_RESULTS, MORE_RESULTS, RESULT_FILTERS, ADS, AI_VIDEOS, SITES,
+  DISCIPLINES, INCLUDED, CASES, ADS, AI_VIDEOS, SITES,
   COURSES, COURSES_BUNDLE, CLIENT_LOGOS, TESTIMONIALS, STEPS, CALL_GETS, PLEXAI, PLEXAI_URL,
   BOOKING_URL, CALENDAR_EMBED, EMAIL, PHONE, PHONE_HREF, NAV, ENGINE, ENGINE_STATS, INDUSTRIES, SNAPSHOT,
 } from '../data'
@@ -274,79 +274,55 @@ export function PlexAi() {
 }
 
 /* ---------- Results (work.ciftron.com style) ---------- */
-export function Results({ initial = 'all' }) {
-  const [filter, setFilter] = useState(initial)
-  const show = (r) => filter === 'all' || r.cat === filter
+export function Results() {
   return (
-    <section className="results" id="results" aria-label="Client results">
+    <section className="results" id="results" aria-label="Client case studies">
       <div className="container">
         <div className="section-head">
           <div>
-            <Eyebrow>Marketing results</Eyebrow>
-            <SplitHeading className="h2" parts={['Campaigns measured in', { text: 'seats, sales and revenue.', accent: true }]} />
+            <Eyebrow>Case studies</Eyebrow>
+            <SplitHeading className="h2" parts={['Campaigns measured in', { text: 'leads, seats and sales.', accent: true }]} />
           </div>
           <Reveal as="p" className="section-aside">
-            Meta advertising, funnels and automation for events, education and financial services
-            brands. Figures are campaign data and client-reported outcomes.
+            What the client needed, what we built and what it produced. Figures are campaign data and client-reported outcomes.
           </Reveal>
         </div>
 
-        <div className="filters" role="group" aria-label="Filter results">
-          {RESULT_FILTERS.map((f) => (
-            <button key={f.id} className={`filter ${filter === f.id ? 'is-active' : ''}`} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        <motion.div layout className="results-list">
-          <AnimatePresence mode="popLayout">
-            {FEATURED_RESULTS.filter(show).map((r) => (
-              <motion.article layout key={r.title} className="r-feature" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-8% 0px' }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
-                <header className="r-head">
-                  <span className="r-logo"><img src={r.logo} alt="" /></span>
+        <div className="cases">
+          {CASES.map((c, i) => (
+            <Reveal as="article" key={c.title} className={`case ${i % 2 ? 'case--flip' : ''}`}>
+              <div className="case-story">
+                <header className="case-head">
+                  <span className="case-logo"><img src={c.logo} alt="" /></span>
                   <div>
-                    <p className="r-meta">{r.meta}</p>
-                    <h3>{r.title}</h3>
+                    <strong>{c.brand}</strong>
+                    <span>{c.when}</span>
                   </div>
                 </header>
-                <div className="r-body">
-                  <div className="r-big">
-                    {r.big.map((b) => (
-                      <div key={b.label} className="r-tile r-tile-big">
-                        <strong className={b.accent ? 'grad-text' : ''}>{b.figure}</strong>
-                        <span>{b.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <ul className="r-stats">
-                    {r.stats.map(([v, l]) => (
-                      <li key={l} className="r-tile"><strong>{v}</strong><span>{l}</span></li>
-                    ))}
-                  </ul>
+                <h3>{c.title}</h3>
+                <dl className="case-steps">
+                  <div><dt>The goal</dt><dd>{c.goal}</dd></div>
+                  <div><dt>What we did</dt><dd>{c.did}</dd></div>
+                </dl>
+              </div>
+              <div className="case-panel">
+                <div className="case-hero">
+                  <strong className="grad-text">{c.hero[0]}</strong>
+                  <span>{c.hero[1]}</span>
                 </div>
-                <p className="r-note">{r.note}</p>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-          <div className="r-grid">
-            <AnimatePresence mode="popLayout">
-              {MORE_RESULTS.filter(show).map((r) => (
-                <motion.article layout key={r.title} className="r-card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-8% 0px' }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
-                  <span className="r-logo"><img src={r.logo} alt="" /></span>
-                  <p className="r-meta">{r.meta}</p>
-                  <h3>{r.title}</h3>
-                  <ul className="r-stats r-stats-3">
-                    {r.stats.map(([v, l]) => (
-                      <li key={l} className="r-tile"><strong>{v}</strong><span>{l}</span></li>
-                    ))}
-                  </ul>
-                  <p className="r-foot">{r.foot}</p>
-                </motion.article>
-              ))}
-            </AnimatePresence>
-          </div>
-        </motion.div>
+                <ul className="case-stats">
+                  {c.stats.map(([v, l]) => <li key={l}><strong>{v}</strong><span>{l}</span></li>)}
+                </ul>
+                <figure className="case-shots" aria-label={`Ads we designed for ${c.brand}`}>
+                  <div className="case-fan" aria-hidden="true">
+                    {c.shots.map((src) => <img key={src} src={src} alt="" loading="lazy" decoding="async" />)}
+                  </div>
+                  <figcaption>Ads we designed for {c.brand}</figcaption>
+                </figure>
+              </div>
+            </Reveal>
+          ))}
+        </div>
 
         <Reveal className="want-in">
           <div>

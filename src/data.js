@@ -123,18 +123,42 @@ export const FEATURED_RESULTS = [
   },
 ]
 
-export const MORE_RESULTS = [
-  { logo: L('elev8'), cat: 'events', meta: 'ELEV8 Event 2025 · Partner since Dec 2024', title: 'Turning event interest into ticket sales', stats: [['4,000+', 'Leads'], ['1,500+', 'Tickets sold'], ['4.7×', 'Reported ROAS']], foot: 'Landing pages · Marketing automation · Meta ads' },
-  { logo: L('batisseur'), cat: 'events', meta: 'Bâtisseur mini-conference · Feb 2026', title: 'Filling seats for a Québec conference', stats: [['700+', 'Leads'], ['<$20', 'Cost per lead'], ['150K+', 'Impressions']], foot: '$14.3K+ ad spend managed · Meta lead generation' },
-  { logo: L('batisseur'), cat: 'events', meta: 'Bâtisseur conference · Jun 9 – Jul 8, 2026', title: 'Building interest with Meta lead forms', stats: [['225', 'Leads'], ['$19.29', 'Cost per lead'], ['161,389', 'Impressions']], foot: '$4,341 ad spend · 56,808 people reached' },
-  { logo: L('batisseur'), cat: 'finance', meta: 'Bâtisseur · Investment calculator campaign', title: 'Turning a calculator into a lead engine', stats: [['88', 'Leads'], ['$23.67', 'Cost per lead'], ['5.68%', 'Lead-to-appointment']], foot: '$2,083 ad spend · 58,791 impressions · 5 appointments' },
+// Case studies shown in the Results section (figures are campaign data and client-reported outcomes)
+export const CASES = [
+  {
+    logo: L('elev8'), brand: 'ELEV8 Event', when: 'Montréal · 2025 · Partner since Dec 2024',
+    title: 'Turning event interest into ticket sales',
+    goal: 'Sell tickets for a three-day real estate, sales and marketing event in Montréal.',
+    did: 'Landing pages, marketing automation and Meta ads, in English and French.',
+    hero: ['1,500+', 'Tickets sold'], stats: [['4,000+', 'Leads'], ['4.7×', 'Reported ROAS']],
+    shots: [ADS.elev8[1], ADS.elev8[4], ADS.elev8[3]],
+  },
+  {
+    logo: L('batisseur'), brand: 'Bâtisseur', when: 'Québec mini-conference · Feb 2026',
+    title: 'Filling seats for a Québec conference',
+    goal: 'Fill the room for a Québec real estate mini-conference.',
+    did: 'Meta lead generation campaigns, with $14.3K+ in ad spend managed.',
+    hero: ['700+', 'Leads'], stats: [['<$20', 'Cost per lead'], ['150K+', 'Impressions']],
+    shots: [ADS.batisseur[0], ADS.batisseur[2], ADS.batisseur[7]],
+  },
+  {
+    logo: L('batisseur'), brand: 'Bâtisseur', when: 'Conference campaign · Jun 9 – Jul 8, 2026',
+    title: 'Building interest with Meta lead forms',
+    goal: 'Build a list of interested attendees months before the event.',
+    did: 'Meta instant lead forms, reaching 56,808 people on a $4,341 budget.',
+    hero: ['225', 'Leads'], stats: [['$19.29', 'Cost per lead'], ['161,389', 'Impressions']],
+    shots: [ADS.batisseur[1], ADS.batisseur[3], ADS.batisseur[4]],
+  },
+  {
+    logo: L('batisseur'), brand: 'Bâtisseur', when: 'Investment calculator campaign',
+    title: 'Turning a calculator into a lead engine',
+    goal: 'Turn a real estate investment calculator into leads and booked appointments.',
+    did: 'Meta ads driving to the calculator: $2,083 spend, 58,791 impressions.',
+    hero: ['88', 'Leads'], stats: [['$23.67', 'Cost per lead'], ['5', 'Appointments booked']],
+    shots: [ADS.batisseur[5], ADS.batisseur[6], ADS.batisseur[7]],
+  },
 ]
 
-export const RESULT_FILTERS = [
-  { id: 'all', label: 'All campaigns' },
-  { id: 'events', label: 'Events & webinars' },
-  { id: 'finance', label: 'Real estate & finance' },
-]
 
 // AI videos hosted on Google Drive (thumbnail shown, player loads on click)
 export const AI_VIDEOS = [
