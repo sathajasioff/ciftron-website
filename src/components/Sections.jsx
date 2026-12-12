@@ -161,8 +161,18 @@ export function FlowRow({ steps }) {
 }
 
 /* ---------- Ciftron Growth Engine ---------- */
+const ENGINE_STEPS = [
+  { name: 'Attract', text: 'Meta and Google ads that reach the right buyers.', win: 'Campaign', sub: 'Meta and Google ads',
+    rows: [['Audience', 'Homeowners · Québec', 'ok'], ['Creative', '3 ads in test', 'ok'], ['Reach', '56,808 people', 'ok'], ['Budget', 'Moving to the winner', 'dim']] },
+  { name: 'Convert', text: 'Pages that match the ad and make enquiring easy.', win: 'Landing page', sub: 'Built to match the ad',
+    rows: [['', 'Matches the ad', 'ok'], ['', 'Mobile-first', 'ok'], ['', 'Short form', 'ok'], ['', 'Conversion tracking', 'dim']] },
+  { name: 'Nurture', text: 'Every lead gets followed up, so none go cold.', win: 'Follow-up', sub: 'Every lead, every time',
+    rows: [['', 'New lead', 'ok'], ['', 'Added to CRM', 'ok'], ['', 'Email + SMS sent', 'run'], ['', 'Call booked', 'dim']] },
+  { name: 'Improve', text: 'Weekly results, so budget moves to what sells.', win: 'Weekly report', sub: 'What to scale next',
+    rows: [['Ad set A', 'Scale', 'ok'], ['Ad set B', 'Keep testing', 'run'], ['Ad set C', 'Pause', 'dim'], ['Cost per lead', '$19.29', 'dim']] },
+]
+
 export function GrowthEngine() {
-  const [attract, convert, nurture, improve] = ENGINE
   return (
     <section className="engine" id="engine" aria-label="The Ciftron Growth Engine">
       <div className="container">
@@ -177,54 +187,26 @@ export function GrowthEngine() {
           </Reveal>
         </div>
 
-        <div className="eg-bento">
-          <Reveal as="article" className="eg-tile eg-attract">
-            <p className="eg-text"><strong>{attract.stage}.</strong> {attract.text}</p>
-            <div className="eg-mock eg-ads" aria-hidden="true">
-              {[ADS.batisseur[0], ADS.elev8[4], ADS.lending[0]].map((src) => <img key={src} src={src} alt="" loading="lazy" />)}
-              <span className="eg-chip">Meta · Google</span>
-            </div>
-          </Reveal>
-
-          <Reveal as="article" className="eg-tile eg-convert" delay={0.05}>
-            <p className="eg-text"><strong>{convert.stage}.</strong> {convert.text}</p>
-            <div className="eg-mock eg-window" aria-hidden="true">
-              <div className="eg-wbar"><span>Landing page</span><i /><i /><i /></div>
-              <div className="eg-search"><span className="eg-spin" />Checking the page…</div>
-              <p className="eg-sub">Conversion checklist</p>
-              <ul className="eg-toggles">
-                {[['Matches the ad', 1], ['Mobile-first', 1], ['Answers objections', 1], ['Short form', 1], ['Conversion tracking', 0], ['Thank-you page', 0]].map(([t, on]) => (
-                  <li key={t}>{t}<span className={on ? 'is-on' : ''} /></li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal as="article" className="eg-tile eg-nurture" delay={0.1}>
-            <p className="eg-text"><strong>{nurture.stage}.</strong> {nurture.text}</p>
-            <div className="eg-mock eg-steps" aria-hidden="true">
-              {[['New lead', 'done'], ['Add to CRM', 'done'], ['Email + SMS', 'run']].map(([t, st]) => (
-                <div key={t} className={`eg-step is-${st}`}><span className="eg-sico" />{t}<b /></div>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal as="article" className="eg-tile eg-improve">
-            <p className="eg-text"><strong>{improve.stage}.</strong> {improve.text}</p>
-            <div className="eg-mock eg-chart" aria-hidden="true">
-              <div className="eg-ctop"><span>Leads · Jun 9 – Jul 8</span><strong>225</strong></div>
-              <svg viewBox="0 0 300 80" preserveAspectRatio="none"><path className="eg-area" d="M0 70 L30 60 L60 64 L95 44 L130 50 L165 30 L200 36 L235 18 L270 22 L300 8 L300 80 L0 80Z" /><path className="eg-line" d="M0 70 L30 60 L60 64 L95 44 L130 50 L165 30 L200 36 L235 18 L270 22 L300 8" /></svg>
-              <ul className="eg-bars">{[['Ad set A', 86], ['Ad set B', 58], ['Ad set C', 34]].map(([t, w]) => <li key={t}><span>{t}</span><i style={{ width: `${w}%` }} /></li>)}</ul>
-            </div>
-          </Reveal>
-
-          <Reveal as="article" className="eg-tile eg-stats" delay={0.1}>
-            <dl>
-              {ENGINE_STATS.map((x) => (
-                <div key={x.label}><dd className={x.accent ? 'grad-text' : ''}>{x.figure}</dd><dt>{x.label}</dt></div>
-              ))}
-            </dl>
-          </Reveal>
+        <div className="es-grid">
+          {ENGINE_STEPS.map((st, i) => (
+            <Reveal as="article" key={st.name} delay={i * 0.06} className="es-card">
+              <span className="px-tab">Step {i + 1}.</span>
+              <div className="es-win" aria-hidden="true">
+                <p className="es-wt">{st.win}</p>
+                <p className="es-ws">{st.sub}</p>
+                <ul>
+                  {st.rows.map(([k, v, state]) => (
+                    <li key={v} className={state === 'dim' ? 'is-dim' : ''}>
+                      <span className={`es-dot ${state === 'ok' ? 'is-ok' : state === 'run' ? 'is-run' : ''}`} />
+                      <span>{k && <em>{k}</em>}{v}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <h3>{st.name}</h3>
+              <p>{st.text}</p>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
