@@ -79,7 +79,7 @@ function WeekCard() {
 /* ---------- Services ---------- */
 export function Services() {
   return (
-    <section className="services" aria-label="What we do">
+    <section className="services light" aria-label="What we do">
       <div className="container services-grid">
         <div className="services-main">
           <Eyebrow>What we do</Eyebrow>

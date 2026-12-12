@@ -1230,3 +1230,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .es-card > p { margin-top: 6px; color: var(--mute); font-size: 14.5px; line-height: 1.5; }
 @media (max-width: 1000px) { .es-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .es-grid { grid-template-columns: 1fr; } }
+
+/* ===== What we do: light theme ===== */
+.services.light .core { background: #fff; border-color: rgba(15, 26, 34, 0.08); box-shadow: 0 20px 40px -30px rgba(10, 60, 55, 0.35); }
+.services.light .core:hover { border-color: rgba(15, 157, 143, 0.45); }
+.services.light .core h3, .services.light .included-item h4, .services.light .included-head { color: var(--text); }
+.services.light .core-label { color: #6b7c83; }
+.services.light .core-sub { color: var(--teal-deep); }
+.services.light .core-text, .services.light .core-right li { color: #3e5058; }
+.services.light .core-link { color: var(--teal-deep); }
+.services.light .included { border-top-color: rgba(15, 26, 34, 0.1); }
+.services.light .included-item { background: #fff; border-color: rgba(15, 26, 34, 0.08); }
+.services.light .included-item p { color: #5b6d74; }
+.services.light .eyebrow-inline { color: var(--teal-deep); }
+.services.light .grad-text { background: linear-gradient(100deg, var(--teal-deep), var(--teal)); -webkit-background-clip: text; background-clip: text; }
+.services.light .week-glow { opacity: 0.35; }
+.services.light .week-app { background: linear-gradient(160deg, #18292f, #0b171c); box-shadow: 0 0 0 10px rgba(13, 21, 28, 0.06), 0 40px 80px -30px rgba(6, 30, 32, 0.55); }
+.services.light .week-app, .services.light .week-app strong { color: #fff; }
