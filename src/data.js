@@ -130,7 +130,7 @@ export const CASES = [
     title: 'Turning event interest into ticket sales',
     goal: 'Sell tickets for a three-day real estate, sales and marketing event in Montréal.',
     did: 'Landing pages, marketing automation and Meta ads, in English and French.',
-    hero: ['1,500+', 'Tickets sold'], stats: [['4,000+', 'Leads'], ['4.7×', 'Reported ROAS']],
+    hero: ['1,500+', 'Tickets sold'], stats: [['4,000+', 'Leads'], ['4.7×', 'ROAS']],
     shots: [ADS.elev8[1], ADS.elev8[4], ADS.elev8[3]],
   },
   {
@@ -147,15 +147,15 @@ export const CASES = [
     goal: 'Build a list of interested attendees months before the event.',
     did: 'Meta instant lead forms, reaching 56,808 people on a $4,341 budget.',
     hero: ['225', 'Leads'], stats: [['$19.29', 'Cost per lead'], ['161,389', 'Impressions']],
-    shots: [ADS.batisseur[1], ADS.batisseur[3], ADS.batisseur[4]],
+    shots: [ADS.batisseur[3], ADS.batisseur[1], ADS.batisseur[4]],
   },
   {
     logo: L('batisseur'), brand: 'Bâtisseur', when: 'Investment calculator campaign',
     title: 'Turning a calculator into a lead engine',
     goal: 'Turn a real estate investment calculator into leads and booked appointments.',
     did: 'Meta ads driving to the calculator: $2,083 spend, 58,791 impressions.',
-    hero: ['88', 'Leads'], stats: [['$23.67', 'Cost per lead'], ['5', 'Appointments booked']],
-    shots: [ADS.batisseur[5], ADS.batisseur[6], ADS.batisseur[7]],
+    hero: ['88', 'Leads'], stats: [['$23.67', 'Cost per lead'], ['5', 'Appointments']],
+    shots: [ADS.batisseur[6], ADS.batisseur[5], ADS.batisseur[7]],
   },
 ]
 
