@@ -44,7 +44,7 @@ function Calendar({ height = 620 }) {
 export function Services() {
   return (
     <section className="services" aria-label="What we do">
-      <div className="container services-grid">
+      <div className="container services-solo">
         <div className="services-main">
           <Eyebrow>What we do</Eyebrow>
           <SplitHeading parts={['Everything you need to grow.', { text: 'One partner.', accent: true }]} className="h2" />
@@ -87,28 +87,50 @@ export function Services() {
             </div>
           </Reveal>
         </div>
-        <aside className="services-aside">
-          <Reveal className="snap">
-            <p className="snap-meta"><span className="live-dot" aria-hidden="true" /> Track record</p>
-            <p className="snap-title">Results we’ve delivered</p>
-            <ul className="snap-list">
-              {SNAPSHOT.map((x) => (
-                <li key={x.label}><strong>{x.figure}</strong><span>{x.label}</span></li>
-              ))}
-            </ul>
-            <blockquote className="snap-quote">
-              <p>“Ciftron didn’t just market Elev8, they sold it out.”</p>
-              <footer>Serujan K., Founder, ELEV8 Event</footer>
-            </blockquote>
-            <a className="btn btn-grad btn-block" href="#contact">Book a free strategy call <Icon name="arrow" /></a>
-            <a className="snap-link" href="#results">See all results</a>
-          </Reveal>
-        </aside>
       </div>
     </section>
   )
 }
 
+
+/* ---------- Track record ---------- */
+export function TrackRecord() {
+  return (
+    <section className="track" aria-label="Track record">
+      <div className="container">
+        <div className="track-head">
+          <Reveal as="p" className="track-pill"><span className="live-dot" aria-hidden="true" />Track record</Reveal>
+          <SplitHeading className="h2" parts={['Results we’ve', { text: 'delivered.', accent: true }]} />
+        </div>
+      </div>
+      <div className="track-row" role="list">
+        {SNAPSHOT.map((x, i) => (
+          <Reveal key={x.name} role="listitem" delay={i * 0.06} className="tcard">
+            <img className={x.top ? 'is-top' : ''} src={x.img} alt="" loading="lazy" decoding="async" />
+            <div className="tcard-body">
+              <span className="tcard-name">{x.name}</span>
+              <strong>{x.figure === x.name ? x.name : x.figure}</strong>
+              <p>{x.label}</p>
+              <ul>{x.chips.map((c) => <li key={c}>{c}</li>)}</ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <div className="container">
+        <Reveal className="track-foot">
+          <blockquote>
+            <p>“Ciftron didn’t just market Elev8, they sold it out.”</p>
+            <footer>Serujan K., Founder, ELEV8 Event</footer>
+          </blockquote>
+          <div className="track-ctas">
+            <a className="btn btn-grad" href="#contact">Book a free strategy call <Icon name="arrow" /></a>
+            <a className="btn btn-ghost" href="#results">See all results</a>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
 
 /* ---------- Flow of connected cards (used by Growth Engine and service pages) ---------- */
 export function FlowRow({ steps }) {
@@ -274,6 +296,42 @@ export function PlexAi() {
 }
 
 /* ---------- Results (work.ciftron.com style) ---------- */
+function CaseExplorer() {
+  const [active, setActive] = useState(0)
+  const c = CASES[active]
+  return (
+    <div className="cx">
+      <ul className="cx-list">
+        {CASES.map((x, i) => (
+          <li key={x.title}>
+            <button type="button" className={`cx-item ${i === active ? 'is-active' : ''}`} aria-pressed={i === active}
+              onClick={() => setActive(i)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+              <span className="cx-brand">{x.brand}</span>
+              <strong>{x.title}</strong>
+              <span className="cx-goal">{x.did}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="cx-panel" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={c.title} className="cx-inner"
+            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
+            <div className="cx-top">
+              <span className="case-logo"><img src={c.logo} alt="" /></span>
+              <span className="cx-when">{c.when}</span>
+            </div>
+            <div className="cx-hero"><strong className="grad-text">{c.hero[0]}</strong><span>{c.hero[1]}</span></div>
+            <ul className="cx-stats">{c.stats.map(([v, l]) => <li key={l}><strong>{v}</strong><span>{l}</span></li>)}</ul>
+            <div className="cx-ads" aria-hidden="true">{c.shots.map((src) => <img key={src} src={src} alt="" decoding="async" />)}</div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  )
+}
+
 export function Results() {
   return (
     <section className="results" id="results" aria-label="Client case studies">
@@ -288,41 +346,7 @@ export function Results() {
           </Reveal>
         </div>
 
-        <div className="cases">
-          {CASES.map((c, i) => (
-            <Reveal as="article" key={c.title} className={`case ${i % 2 ? 'case--flip' : ''}`}>
-              <div className="case-story">
-                <header className="case-head">
-                  <span className="case-logo"><img src={c.logo} alt="" /></span>
-                  <div>
-                    <strong>{c.brand}</strong>
-                    <span>{c.when}</span>
-                  </div>
-                </header>
-                <h3>{c.title}</h3>
-                <dl className="case-steps">
-                  <div><dt>The goal</dt><dd>{c.goal}</dd></div>
-                  <div><dt>What we did</dt><dd>{c.did}</dd></div>
-                </dl>
-              </div>
-              <div className="case-panel">
-                <div className="case-hero">
-                  <strong className="grad-text">{c.hero[0]}</strong>
-                  <span>{c.hero[1]}</span>
-                </div>
-                <ul className="case-stats">
-                  {c.stats.map(([v, l]) => <li key={l}><strong>{v}</strong><span>{l}</span></li>)}
-                </ul>
-                <figure className="case-shots" aria-label={`Ads we designed for ${c.brand}`}>
-                  <div className="case-fan" aria-hidden="true">
-                    {c.shots.map((src) => <img key={src} src={src} alt="" loading="lazy" decoding="async" />)}
-                  </div>
-                  <figcaption>Ads we designed for {c.brand}</figcaption>
-                </figure>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <CaseExplorer />
 
         <Reveal className="want-in">
           <div>

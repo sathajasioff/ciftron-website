@@ -256,10 +256,10 @@ export const INDUSTRIES = [
 ]
 
 export const SNAPSHOT = [
-  { figure: 'CAD 66,000', label: 'from one real estate conference' },
-  { figure: '11.08×', label: 'return on private lending ads' },
-  { figure: '1,500+', label: 'tickets sold for ELEV8 2025' },
-  { figure: 'PlexAi', label: 'our own AI product, live in Québec' },
+  { name: 'Bâtisseur', figure: 'CAD 66,000', label: 'from one real estate conference', img: `${I}/ai-01.webp`, chips: ['507 leads', '4.73× ROAS'] },
+  { name: 'Xperto', figure: '11.08×', label: 'return on private lending ads', img: `${I}/pl-01.webp`, chips: ['309 leads', '8 deals closed'] },
+  { name: 'ELEV8 Event', figure: '1,500+', label: 'tickets sold for ELEV8 2025', img: `${I}/elev8-05.webp`, chips: ['4,000+ leads', '4.7× ROAS'] },
+  { name: 'PlexAi', figure: 'PlexAi', label: 'our own AI product, live in Québec', img: `${I}/plexai-landing.webp`, chips: ['Product design', 'AI web app'], top: true },
 ]
 
 /* ---------------- About page ---------------- */
