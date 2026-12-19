@@ -1,23 +1,297 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/aimarketing",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/services/website-development",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/socialmediamarketing-services",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/paid-advertising",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/funnel-design",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/branding-creative-design",
+      "destination": "/design",
+      "permanent": true
+    },
+    {
+      "source": "/services/uiux-design",
+      "destination": "/design",
+      "permanent": true
+    },
+    {
+      "source": "/services/digital-marketing",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/ciftron-growth-engine",
+      "destination": "/growth-engine",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/our-team",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/our-team/:path*",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/faqs",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/our-pricing",
+      "destination": "/growth-engine",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy-2",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/project-category/:path*",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/our-gallery",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/video-gallery",
+      "destination": "/design",
+      "permanent": true
+    },
+    {
+      "source": "/testimonial",
+      "destination": "/#results",
+      "permanent": true
+    },
+    {
+      "source": "/home-image",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-slider",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/elementskit-content/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/membership-account/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/membership-account",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/membership-checkout/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/membership-checkout",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/membership-levels",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hello-world",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-craft-engaging-content-for-instagram",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-myths-you-need-to-ignore",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/effective-hashtag-strategies-to-increase-reach",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-choose-the-right-it-company-for-your-brand",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/navigating-the-digital-landscape-tips-for-small-businesses",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/web-development-essentials-what-every-business-needs",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/feed",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/:name(page|post|category|post_tag|awaiken-project|awaiken-project-category|post-archive|elementskit_content|elementskit_template)-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://drive.google.com https://*.googleusercontent.com; frame-src https://calendar.google.com https://drive.google.com; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://drive.google.com https://*.googleusercontent.com; frame-src https://calendar.google.com https://drive.google.com; font-src 'self' data:; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }
