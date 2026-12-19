@@ -10,6 +10,8 @@ function AboutHero() {
         <Reveal className="about-hero-inner">
           <Eyebrow>About Ciftron</Eyebrow>
           <SplitHeading
+            as="h1"
+            immediate
             className="h1"
             parts={[
               { text: 'We build growth systems.' },

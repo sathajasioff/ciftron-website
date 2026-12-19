@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Reveal } from '../components/Motion'
 import { EMAIL, PHONE, PHONE_HREF } from '../data'
 import privacy from '../legal/privacy.json'
@@ -11,7 +11,7 @@ const DOCS = {
 
 // Turn plain text into text with email and Privacy Policy links
 function Rich({ text }) {
-  const self = typeof window !== 'undefined' && window.location.pathname.startsWith('/privacy')
+  const self = useLocation().pathname.startsWith('/privacy')
   const parts = text.split(/(info@ciftron\.com|Privacy Policy(?=[\s.]|$))/g)
   return parts.map((p, i) => {
     if (p === 'info@ciftron.com') return <a key={i} href={`mailto:${EMAIL}`}>{p}</a>

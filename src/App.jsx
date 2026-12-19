@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Lenis from 'lenis'
 import Nav from './components/Nav'
 import { Footer } from './components/Sections'
@@ -10,24 +10,14 @@ import Ai from './pages/Ai'
 import Design from './pages/Design'
 import GrowthEngine from './pages/GrowthEngine'
 import Legal from './pages/Legal'
-
-const TITLES = {
-  '/': 'Ciftron | Marketing, AI and Design',
-  '/about': 'About Ciftron | Marketing, AI and Design team',
-  '/marketing': 'Marketing | Meta & Google ads, websites, automation | Ciftron',
-  '/ai': 'AI products and automations | Ciftron',
-  '/design': 'Design | Brand, creatives and AI videos | Ciftron',
-  '/privacy-policy': 'Privacy Policy | Ciftron',
-  '/privacy-policy-2': 'Privacy Policy | Ciftron',
-  '/terms-and-conditions': 'Terms and Conditions | Ciftron',
-  '/growth-engine': 'Ciftron Growth Engine | Your marketing system, built and coached',
-}
+import NotFound from './pages/NotFound'
+import { applyMeta } from './seo'
 
 // Scroll to the top on page change, or to the #section in the link
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    document.title = TITLES[pathname] || TITLES['/']
+    applyMeta(pathname)
     const lenis = window.__lenis
     if (hash) {
       const go = (smooth) => {
@@ -68,7 +58,7 @@ export default function App() {
   }, [])
 
   return (
-    <BrowserRouter>
+    <>
       <ScrollManager />
       <a href="#main" className="skip-link">Skip to content</a>
       <Nav />
@@ -81,12 +71,11 @@ export default function App() {
           <Route path="/design" element={<Design />} />
           <Route path="/growth-engine" element={<GrowthEngine />} />
           <Route path="/privacy-policy" element={<Legal doc="privacy" />} />
-          <Route path="/privacy-policy-2" element={<Legal doc="privacy" />} />
           <Route path="/terms-and-conditions" element={<Legal doc="terms" />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
-    </BrowserRouter>
+    </>
   )
 }
